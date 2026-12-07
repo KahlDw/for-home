@@ -278,7 +278,30 @@ svg.rep.stage{height:100%;width:100%}
 .rep-wrap{max-width:640px;margin-left:auto;margin-right:auto}
 
 /* ---- oven additions ---- */
-#player .seg2,#p-replica{display:none!important}
+/* oven panel replica */
+.rep.oven{--hl:#ff8a3d;--lcd1:#eef5ff}
+.rep.oven .hlring{stroke-width:4}
+.rep.oven .btn.hl2 .hlring{stroke-width:2.2;stroke-dasharray:6 5}
+.rep.oven .btn.hl .hit{fill:color-mix(in srgb,var(--hl) 24%,transparent)}
+.rep.oven .btn.hl .cap{filter:drop-shadow(0 0 3px color-mix(in srgb,var(--hl) 70%,transparent))}
+.rep.oven .btn{cursor:pointer}
+.rep.oven .btn .cap{transform-box:fill-box;transform-origin:center}
+.rep.oven .ptr{transform-box:fill-box;transform-origin:center;transition:transform .55s cubic-bezier(.3,.7,.2,1)}
+.rep.oven .dt{font:500 29px Inter,system-ui,sans-serif;letter-spacing:.04em;fill:#f4f9ff;stroke:#3b4650;stroke-width:1.4px;paint-order:stroke;pointer-events:none}
+.rep.oven .dt.sm{font-size:20px}
+.rep.oven .dt.xs{font-size:15.5px}
+.rep.oven .dt .blink{animation:bk 1s step-end infinite}
+@keyframes bk{50%{opacity:.15}}
+.rep.oven.lamp .dt{opacity:.9}
+.rep.oven [data-id=knob]{cursor:pointer}
+.rep.oven [data-id=knob].hl{stroke:var(--hl);stroke-width:3;stroke-dasharray:8 6;fill:color-mix(in srgb,var(--hl) 10%,transparent);animation:hlp 1.1s ease-in-out infinite}
+.rep.oven .btn.shake{animation:none}
+.rep.oven .btn.shake .cap{animation:shake .35s}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}
+.chips .chip{padding:6px 12px;font-size:.82rem}
+.p-replica .chips{margin-top:6px}
+.p-replica{padding-bottom:6px}
+.knobtip{margin-top:8px;font-size:.88rem}
 .p-card .say{font-size:1.04rem}
 .disp{margin-top:12px;padding:10px 14px;border-radius:12px;background:var(--lcd);color:var(--lcd-ink);font:600 1.5rem/1.2 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.04em;text-align:center}
 .disp small{display:block;font:600 .68rem/1.4 "Inter Variable",Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.65;margin-bottom:2px}
@@ -342,17 +365,22 @@ details.mode>summary .pill{white-space:nowrap}
     <h2>What do you need to do?</h2>
     <p class="lede">A plain-English guide to your oven: what each mode is for, how to reset the clock, and cooking tips from the manual.</p>
   </div>
+  <div class="card">
+    <div class="stage-bar"><h3 id="stage-title">Your oven</h3><span class="spacer"></span><button class="btn sm ghost" id="stage-back" style="display:none">← Whole oven</button></div>
+    <div class="rep-wrap" style="margin-top:10px"><div id="start-rep"></div></div>
+    <div class="chips" id="stage-chips" hidden></div>
+    <div id="part-cap" class="part-cap" aria-live="polite"></div>
+    <p class="note" style="margin-top:10px">Original drawing based on your photos, not Miele artwork. The display shows the manual’s wording where I know it; some menu text is approximate.</p>
+  </div>
   <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="search-in" type="search" placeholder="Search: clock, chicken, grill…" autocomplete="off" aria-label="Search the guide"></div>
   <div id="results" class="results" style="margin-top:-6px"></div>
   <div class="tiles" id="tiles"></div>
   <div class="card">
-    <h3>Your oven at a glance</h3>
+    <h3>Good to know</h3>
     <div class="kv" style="margin-top:10px">
-      <div><small>Controls</small>A function dial, a display, and four touch sensors under the display: <kbd>≡ Settings</kbd> <kbd>↩ Back</kbd> <kbd>OK</kbd> <kbd>⏲ Timer</kbd>. A rotary selector changes values.</div>
       <div><small>Shelf levels</small>1 to 5 counted from the bottom, marked on the front frame. FlexiClip runners fit levels 1 to 3.</div>
       <div><small>Your accessories</small>Universal tray, rack, FlexiClip telescopic runners, grilling and roasting insert, Gourmet baking and AirFry tray.</div>
     </div>
-    <p class="note" style="margin-top:10px">An illustration of your control panel will be added once I have a photo of the real thing.</p>
   </div>
 </section>
 
@@ -378,7 +406,6 @@ details.mode>summary .pill{white-space:nowrap}
     <div class="card">
       <h3>Side by side</h3>
       <div style="overflow:auto;margin-top:8px"><table class="t"><thead><tr><th>Mode</th><th>Starts at</th><th>Range</th><th>Think of it as</th></tr></thead><tbody id="mode-rows"></tbody></table></div>
-      <p class="note" style="margin-top:8px">Bottom Heat appears in the manual’s function table, but your list of dial positions does not include it. Check your dial.</p>
     </div>
   </div>
 </section>
@@ -388,7 +415,7 @@ details.mode>summary .pill{white-space:nowrap}
   <div>
     <div class="eyebrow">Step by step</div>
     <h2>How do I…?</h2>
-    <p class="lede">Each guide walks you through the steps one at a time. The touch sensors are shown like <kbd>≡ Settings</kbd>.</p>
+    <p class="lede">Every guide works two ways: <b>Show me</b> plays it for you; <b>Let me try</b> lets you tap the dial, sensors and selector on a drawing of your oven to practise first.</p>
   </div>
   <div id="tasks"></div>
 </section>
@@ -442,7 +469,7 @@ details.mode>summary .pill{white-space:nowrap}
     <h3>Where this came from</h3>
     <div class="warnbox">Built from Miele’s operating and installation instructions for your oven. Times and temperatures are the manual’s own; use the lower value first and trust your own judgement.</div>
     <ul class="srcs" id="srcs" style="padding-left:18px"></ul>
-    <p class="note">Gaps: the manual gives no usage advice for Bottom Heat. A drawing of your control panel is on hold until I have a photo. Not an official Miele product.</p>
+    <p class="note">Gaps: the manual does not give every menu’s exact on-screen wording, so some display text in the drawing is approximate. The drawing is original, made from your photos. Not an official Miele product.</p>
   </div>
 </section>
 </main>
@@ -502,64 +529,58 @@ const FN={
   airfry:{n:'AirFry',rec:190,rng:'30–250 °C',ic:'wind',col:'#7a4fb0'},
   fullgrill:{n:'Full Grill',rec:240,rng:'200–300 °C',ic:'grill',col:'#a8231a'},
   fangrill:{n:'Fan Grill',rec:200,rng:'100–260 °C',ic:'grillfan',col:'#c2561b'},
-  bottom:{n:'Bottom Heat',rec:190,rng:'100–280 °C',ic:'layers',col:'#6b7a85'},
   auto:{n:'Automatic programmes',rec:null,rng:'Guided',ic:'wand',col:'#2f7d77'},
   pyro:{n:'Pyrolytic programme',rec:null,rng:'3 levels',ic:'clean',col:'#555'}
 };
 
 /* the picker: each mode, what it is for, and what the manual says to watch for */
 const MODES=[
-  {id:'fanplus',where:'Dial: Fan Plus',
+  {id:'fanplus',where:'Dial: fan symbol',
    does:'A fan spreads the heat round the oven straight away, so you can cook at a lower temperature than with Conventional Heat and use several shelves at once.',
    best:['Baking on more than one shelf at once (1 shelf: level 2; 2 shelves: 1+3 or 2+4; 3 shelves: 1+3+5)','Roasting meat, fish and poultry that should brown well, and sirloin or fillet','Defrosting gently (30–50 °C), drying fruit, veg and mushrooms, warming plates (50–80 °C), bottling'],
    watch:['For roasts, set about 20 °C lower than you would for Conventional Heat','Herbs are the exception for drying: use Conventional Heat, because the fan blows them about'],
    tip:'Your default workhorse. If a recipe is written for a fan oven, this is the one.'},
-  {id:'intbake',where:'Dial: Intensive Bake',
+  {id:'intbake',where:'Dial: fan over a line',
    does:'A baking function aimed at cakes with moist toppings and bases that need to cook through well.',
    best:['Cakes with moist toppings','Cheesecake and apple pie in a springform tin (chart: 150–170 °C)','Yeast pizza on a 35 cm aluminium pizza dish on the rack (chart: 200 °C, 14–16 min, pre-heat first)'],
    watch:['Not for thin biscuits','Not for roasting: juices go too dark','Put cakes on shelf level 1 or 2'],
    tip:'Reach for it when a cake base needs to cook but the top must stay soft.'},
-  {id:'ecofan',where:'Dial: Eco Fan Heat',
+  {id:'ecofan',where:'Dial: leaf and fan',
    does:'An energy-saving fan function. On a single shelf it uses up to 30% less energy with comparable results.',
    best:['Small amounts: frozen pizza, bake-off rolls, biscuits','Smaller roasts and meat dishes','Fish fillet in foil, ratatouille'],
    watch:['Do not open the door during the programme','Shelf level 2','Best on one level only'],
    tip:'Great for the everyday small job where you would otherwise heat the whole oven for nothing.'},
-  {id:'conv',where:'Dial: Conventional Heat',
+  {id:'conv',where:'Dial: two lines in a box',
    does:'Heat from the top and bottom, no fan. The traditional oven that older recipes and cookbooks are written for.',
    best:['Traditional recipes (set 10 °C lower than an older recipe says; the time does not change)','Delicate cakes and sponges, short bakes (up to about 30 min) after pre-heating','Beef sirloin and fillet, fish, pizza, gratins, lasagne, low-temperature cooking'],
    watch:['Dark, matt tins work best; light, shiny tins brown poorly','Shelf level 1 or 2 for baking, level 2 for roasts','Pre-heat for delicate items and dark bread dough, but not with Booster'],
    tip:'Use it when a recipe does not say "fan" and you want a classic result.'},
-  {id:'booster',where:'Dial: Other → Booster',
+  {id:'booster',where:'Dial: two squares (Other), then Booster',
    does:'Rapid heat-up. It gets the oven to temperature fast; it is not a cooking function.',
    best:['Pre-heating quickly when a recipe or chart says to pre-heat','Switch to the cooking function once the set temperature is reached, then put the food in'],
    watch:['Do not use it to pre-heat for pizza or delicate mixtures (sponge, biscuits): they brown too fast on top','Several chart notes say not to use Booster to pre-heat for that dish','Most dishes can go into a cold oven, so skip pre-heating when you can'],
    tip:'Booster is a sprint, not a mode. Heat up, then change function.'},
-  {id:'airfry',where:'Dial: Other → AirFry',
+  {id:'airfry',where:'Dial: two squares (Other), then AirFry',
    does:'Hot-air frying: the fan blows hot air round the food so it crisps all over with little or no fat.',
    best:['Frozen chips, croquettes, fish fingers, nuggets, falafel','Chicken thighs on the grilling and roasting insert (190–200 °C, 30–35 min)','Veggie chips and similar snacks'],
    watch:['Cold oven; pre-heat next time if it is not crisp enough','Single layer, single shelf (level 2), do not defrost first','Turn halfway; set a minute minder as a reminder','Gourmet AirFry tray for dry food; grilling insert on the universal tray for fatty food'],
    tip:'Higher shelf next time if you want more browning on top.'},
-  {id:'fullgrill',where:'Dial: Full Grill',
+  {id:'fullgrill',where:'Dial: three triangles at the top',
    does:'The whole top heating element glows red. Strong heat from above only.',
    best:['Flat, thin cuts in large quantities','Toast, cheese on toast, muffins, bruschetta, bacon (pre-heat 5 min at 200–220 °C)','Browning the top of a large baked dish or gratin'],
    watch:['Door closed: with it open, hot air escapes and the controls get hot','Pre-heat the grill for about 5 minutes first','Use the universal tray with the rack or insert, not the baking tray','Flat food on levels 3 or 4; thicker food on 1 or 2','Never use it to finish bread rolls or dry herbs: they can catch fire'],
    tip:'Watch it. Food goes from golden to burnt quickly.'},
-  {id:'fangrill',where:'Dial: Fan Grill',
+  {id:'fangrill',where:'Dial: triangles over a fan',
    does:'The top element with the fan on, so you grill at lower temperatures and get gentler, more even heat.',
    best:['Thicker food such as chicken, sausages, steaks, fish, vegetables, kebabs','Small lean roasts (lamb racks, rump, beef fillet: about 25 min at 200 °C on level 3)'],
    watch:['Pre-heat at least 5 minutes, door closed','No need to turn the food, but only the top side browns','Thin food about 220 °C; thick cuts 180–200 °C','Pat red meat dry for richer colour'],
    tip:'The manual calls this the best function for grilled dishes.'},
-  {id:'bottom',where:'Check your dial',
-   does:'Heat from the bottom element only.',
-   best:['The manual lists it in the function table (190 °C, range 100–280 °C) but gives no cooking advice for it'],
-   watch:['It is not in the manual’s list of dial positions for your model, so check your dial'],
-   tip:'If your dial has no Bottom Heat position you can ignore this.'},
   {id:'auto',where:'Dial: Auto',
    does:'The oven runs the whole programme for you. You choose the dish, and the display tells you what to do.',
    best:['Apple sponge, sponge base, marble cake, fruit streusel, biscuits, drop cookies, muffins','Pizza (yeast or quark dough), chicken, fillet of beef, trout, salmon, ocean trout','Potato gratin, lasagne'],
    watch:['Use the quantities and accessories in the recipes at the back of the manual','Take the FlexiClip runners out first so the shelf level is right','Let the oven cool to room temperature before starting one','Some start with a pre-heat message: wait for it before adding food'],
    tip:'Each recipe also gives manual settings if you prefer to cook it without the programme.'},
-  {id:'pyro',where:'Dial: Pyrolytic',
+  {id:'pyro',where:'Dial: flame',
    does:'Self-cleaning. The oven heats above 400 °C and burns soiling to ash that you wipe out afterwards.',
    best:['A hands-off deep clean: Level 1 light, 2 heavier, 3 very heavy soiling'],
    watch:['Remove all accessories including the shelf runners','Wipe up coarse soiling first; scrape burnt-on bits with a glass scraper','Ventilate the kitchen and keep children and pets out','The door locks and stays locked until the oven is below 280 °C'],
@@ -740,10 +761,294 @@ const SOURCES=[
  {t:'Miele operating and installation instructions with recipes, Oven (en-AU, NZ), M.-Nr. 12 433 280, covering H 2465 BP, H 2467 BP, H 2851 BP and H 2861 BP. Page numbers in the app refer to this booklet.'}
 ];
 
-/* Text-only build: the oven drawing is on hold until a photo of the real panel arrives.
-   These stubs keep the walkthrough Player working without a picture. */
-const baseState=()=>({}), mergeState=()=>({}), applyPatch=()=>{}, OFFSTATE={}, ariaName=id=>id;
-function createReplica(host){ return {render(){},hl(){},press(){},shake(){},zoom(){},lcdSel(){}}; }
+/* what each control on the real panel does (tap it on the Start tab) */
+const CTL_INFO={
+ knob:{name:'Function dial',does:'Turn it to the function you want. 0 is off. Everything else starts that function, and the display shows its recommended temperature.',home:'The Lighting position switches the oven light on without heating. Settings only opens with the dial at 0 or Lighting.',tip:'Tap a symbol on the panel to see what that position does.'},
+ d0:{name:'0 (off)',does:'The oven is off. Turn the dial here to finish cooking. This is also where you leave it for Settings.',home:'The display shows the time of day.',go:'clock',goL:'Reset the clock'},
+ dlight:{name:'Lighting',does:'Switches the oven light on by itself, with no heating. Handy for a look inside or for cleaning.',home:'Settings also opens with the dial here.'},
+ set:{name:'≡ Settings',does:'Opens the Settings list: language, time, display brightness, sounds, units, recommended temperatures, system lock, Miele@home and more.',home:'Only works with the dial at 0 or Lighting. Touch it again to leave the menu.',go:'clock',goL:'Reset the clock'},
+ back:{name:'↩ Back',does:'Goes back one level in a menu, or back to the main menu.',home:'Handy if you scroll past what you wanted.'},
+ ok:{name:'OK',does:'Confirms a choice, saves a value, and acknowledges messages. Also opens the minute minder, and starts things such as Automatic programmes.',home:'With the system lock on, hold it for 6 seconds to unlock the oven.',go:'lock',goL:'System lock'},
+ timer:{name:'⏲ Timer',does:'The minute minder, and while cooking: Duration, Finish at and Start at. Without a cooking programme running it is a plain kitchen timer.',home:'The minute minder works even with the oven off, and during a pyrolytic clean.',go:'minder',goL:'Minute minder'},
+ sel:{name:'Rotary selector',does:'Turn it clockwise (>) to scroll down a list or raise a value, and anti-clockwise (<) to scroll up or lower it. Temperature moves in 5 °C steps.',home:'Confirm every choice with OK. On the screen here, tap the right half to turn it clockwise and the left half to turn it back.',go:'cook',goL:'Cook with a function'}
+};
+const DMODE={dconv:['conv'],dgrill:['fullgrill'],deco:['ecofan'],dpyro:['pyro'],dother:['booster','airfry'],dfan:['fanplus'],dibake:['intbake'],dfangrill:['fangrill'],dauto:['auto']};
+const PARTS={
+ handle:{t:'Door handle',d:'Pull it to open the door. Keep the door closed while grilling and during a pyrolytic clean. The door holds up to 15 kg, so never lean or sit on it.'},
+ window:{t:'Oven window',d:'The oven light comes on while a function runs, or with the dial at Lighting. Shelf levels are counted 1 to 5 from the bottom and marked on the front frame. The data plate (model and serial number) is on the front frame, visible when the door is open.'}
+};
+
+/* ============ REPLICA: Miele H 2861 BP front + control panel ============
+   Original vector drawing based on the owner's photos. No Miele logo or artwork is reproduced.
+   Panel units: 1 unit is about 2.5 px of the owner's close-up photo. */
+let _rid=0;
+const nn=v=>Math.round(v*100)/100;
+const DC={x:128,y:90,R:70}, SC={x:700,y:118,R:64};
+const ROWS={L:[37,61,85,108,131],R:[46,71,94,118,141]}, COLX={L:38,R:227};
+/* dial positions. a = pointer angle in degrees clockwise from the top. */
+const DPOS=[
+ {id:'d0',n:'0',a:0},
+ {id:'dlight',n:'Lighting',s:'L',row:0,a:-59.5,ic:'light'},
+ {id:'dconv',n:'Conventional Heat',s:'L',row:1,a:-72.1,ic:'conv'},
+ {id:'dgrill',n:'Full Grill',s:'L',row:2,a:-86.8,ic:'grill'},
+ {id:'deco',n:'Eco Fan Heat',s:'L',row:3,a:-101.3,ic:'eco'},
+ {id:'dpyro',n:'Pyrolytic',s:'L',row:4,a:-114.5,ic:'pyro'},
+ {id:'dother',n:'Other',s:'R',row:0,a:66,ic:'other'},
+ {id:'dfan',n:'Fan Plus',s:'R',row:1,a:79.1,ic:'fan'},
+ {id:'dibake',n:'Intensive Bake',s:'R',row:2,a:92.3,ic:'ibake'},
+ {id:'dfangrill',n:'Fan Grill',s:'R',row:3,a:105.8,ic:'fangrill'},
+ {id:'dauto',n:'Auto',s:'R',row:4,a:117.3,ic:'auto'}
+];
+const DBY={}; DPOS.forEach(d=>DBY[d.id]=d);
+const ARIA={d0:'the 0 position',dlight:'the Lighting symbol',dconv:'the Conventional Heat symbol (two lines in a box)',dgrill:'the Full Grill symbol (three triangles)',deco:'the Eco Fan Heat symbol (leaf and fan)',dpyro:'the Pyrolytic symbol (flame)',dother:'the Other symbol (two squares)',dfan:'the Fan Plus symbol (fan)',dibake:'the Intensive Bake symbol (fan over a line)',dfangrill:'the Fan Grill symbol (triangles over a fan)',dauto:'Auto',set:'the ≡ Settings sensor',back:'the ↩ Back sensor',ok:'the OK sensor',timer:'the ⏲ Timer sensor',selL:'the selector < (anticlockwise)',selR:'the selector > (clockwise)',knob:'the dial'};
+const ariaName=id=>ARIA[id]||id;
+/* viewBoxes in panel units. In the stage drawing the panel sits at (OX,OY). */
+const OX=428, OY=74;
+const FOC={dial:[-18,-10,282,226],screen:[262,28,284,150],sel:[612,20,196,186],right:[262,20,540,190],all:[-24,-12,832,232]};
+const VB_STAGE=[-110,-60,1910,1840];
+const focBox=(name,stage)=>{const f=FOC[name]||FOC.all; return stage?[f[0]+OX,f[1]+OY,f[2],f[3]]:f.slice();};
+
+const FANP='<circle cx="12" cy="12" r="1.8"/><path d="M12 10c0-4 1-6 4-6 2 0 2 3 0 4l-3 2zM14 12c4 0 6 1 6 4 0 2-3 2-4 0l-2-3zM12 14c0 4-1 6-4 6-2 0-2-3 0-4l3-2zM10 12c-4 0-6-1-6-4 0-2 3-2 4 0l2 3z"/>';
+const fanG=(x,y,s)=>'<g transform="translate('+x+' '+y+') scale('+s+') translate(-12 -12)">'+FANP+'</g>';
+const TRI=(x,y)=>'<path d="M'+(x-3)+' '+y+'h6l-3 4z" fill="#e9ecee" stroke="none"/>';
+function dIcon(k){
+  switch(k){
+    case 'light': return '<circle cx="0" cy="-2" r="3.8"/><path d="M-2 3h4M-1.4 5.4h2.8M0 -9v-2M-6.6 -6.6l-1.5-1.5M6.6 -6.6l1.5-1.5M-9 -2h-2M9 -2h2"/>';
+    case 'conv': return '<path d="M-9.5 -4.5h19M-9.5 4.5h19"/>';
+    case 'grill': return TRI(-6,-7)+TRI(0,-7)+TRI(6,-7);
+    case 'eco': return '<path d="M-10.5 5c0-7 4-10 9-10 0 7-3 10-9 10zM-10.5 5l6-6"/>'+fanG(5.5,0,.62);
+    case 'pyro': return '<g transform="scale(.66) translate(-12 -12)"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/></g>';
+    case 'other': return '<rect x="-9.5" y="-6.5" width="14" height="10" rx="1.6"/><rect x="-4.5" y="-3" width="14" height="10" rx="1.6"/>';
+    case 'fan': return fanG(0,0,.74);
+    case 'ibake': return fanG(0,-1.6,.56)+'<path d="M-9.5 6.5h19"/>';
+    case 'fangrill': return TRI(-6,-9)+TRI(0,-9)+TRI(6,-9)+fanG(0,3,.52);
+    case 'auto': return '<text x="0" y="4.4" text-anchor="middle" font-size="12.5" font-weight="500" fill="#e9ecee" stroke="none" font-family="Inter,Arial,sans-serif">Auto</text>';
+  }
+  return '';
+}
+
+function ctl(id,label,glyph,ring,hit){
+  return '<g class="btn" data-id="'+id+'" tabindex="0" role="button" aria-label="'+label+'">'+
+    '<g class="cap">'+glyph+'</g><g class="hlring">'+ring+'</g>'+hit+'</g>';
+}
+function panelMarkup(p){
+  let o='';
+  /* leaders */
+  DPOS.forEach(d=>{
+    if(!d.s) return; const y=ROWS[d.s][d.row], dy=y-DC.y, r=DC.R+4, dx=Math.sqrt(Math.max(0,r*r-dy*dy));
+    const x1=d.s==='L'?COLX.L+17:COLX.R-17, x2=d.s==='L'?DC.x-dx:DC.x+dx;
+    o+='<path d="M'+nn(x1)+' '+y+'H'+nn(x2)+'" stroke="#e9ecee" stroke-opacity=".38" stroke-width="1.1" fill="none"/>';
+  });
+  /* dial knob */
+  o+='<ellipse cx="'+(DC.x+5)+'" cy="'+(DC.y+9)+'" rx="'+(DC.R+7)+'" ry="'+(DC.R+4)+'" fill="#000" opacity=".4"/>'+
+     '<circle cx="'+DC.x+'" cy="'+DC.y+'" r="'+DC.R+'" fill="url(#'+p+'kb)"/>'+
+     '<circle cx="'+DC.x+'" cy="'+DC.y+'" r="'+(DC.R-.8)+'" fill="none" stroke="#4a4a50" stroke-width="1.2" opacity=".8"/>'+
+     '<path d="M'+(DC.x-58)+' '+(DC.y-36)+'A'+(DC.R-4)+' '+(DC.R-4)+' 0 0 1 '+(DC.x-12)+' '+(DC.y-DC.R+3)+'" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2" stroke-linecap="round"/>'+
+     '<circle cx="'+DC.x+'" cy="'+DC.y+'" r="55" fill="none" stroke="url(#'+p+'rg)" stroke-width="5.5"/>'+
+     '<circle cx="'+DC.x+'" cy="'+DC.y+'" r="52" fill="url(#'+p+'kf)"/>'+
+     '<path d="M'+(DC.x-40)+' '+(DC.y-22)+'A46 46 0 0 1 '+(DC.x-4)+' '+(DC.y-47)+'L'+(DC.x-4)+' '+(DC.y-10)+'Z" fill="#fff" opacity=".07"/>'+
+     '<g class="ptr" data-k="ptr"><circle cx="'+DC.x+'" cy="'+DC.y+'" r="50" fill="none"/><path d="M'+DC.x+' '+DC.y+'V'+(DC.y-46)+'" stroke="#d9dce0" stroke-width="1.5" stroke-linecap="round"/><circle cx="'+DC.x+'" cy="'+DC.y+'" r="2.4" fill="#cfd2d6"/></g>'+
+     '<circle class="btn" data-id="knob" cx="'+DC.x+'" cy="'+DC.y+'" r="52" fill="transparent" tabindex="-1" aria-label="Function dial"/>';
+  /* dial positions */
+  DPOS.forEach(d=>{
+    if(!d.s){
+      o+=ctl('d0','Dial position 0','<text x="'+DC.x+'" y="23" text-anchor="middle" font-size="17" fill="#e9ecee" font-family="Inter,Arial,sans-serif" font-weight="400">0</text>',
+        '<circle cx="'+DC.x+'" cy="17" r="14"/>','<circle class="hit" cx="'+DC.x+'" cy="17" r="17"/>');
+      return;
+    }
+    const x=COLX[d.s], y=ROWS[d.s][d.row], w=d.ic==='auto'?15:14;
+    o+=ctl(d.id,d.n,'<g transform="translate('+x+' '+y+')" fill="none" stroke="#e9ecee" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><rect x="-'+w+'" y="-12" width="'+(w*2)+'" height="24" rx="3.4"/>'+dIcon(d.ic)+'</g>',
+      '<rect x="'+(x-w-4)+'" y="'+(y-16)+'" width="'+(w*2+8)+'" height="32" rx="6"/>','<rect class="hit" x="'+(x-w-8)+'" y="'+(y-12.5)+'" width="'+(w*2+16)+'" height="25" rx="4"/>');
+  });
+  /* display */
+  o+='<rect x="289" y="45" width="237" height="43" rx="3" fill="url(#'+p+'dp)" stroke="#fff" stroke-opacity=".14"/>'+
+     '<text class="dt" data-k="scr" x="407.5" y="74" text-anchor="middle"></text>';
+  /* sensors */
+  o+='<path d="M289 124H520M289 159H520" stroke="#e9ecee" stroke-opacity=".38" stroke-width="1.1"/>';
+  const sg='fill="none" stroke="#e9ecee" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"';
+  const cell=(cx)=>'<rect x="'+(cx-27)+'" y="127" width="54" height="29" rx="8"/>';
+  const hitc=(cx)=>'<rect class="hit" x="'+(cx-28)+'" y="122" width="56" height="39"/>';
+  o+=ctl('set','Settings sensor','<g '+sg+'><path d="M313 135h22M313 142h22M313 149h22"/></g>',cell(324),hitc(324));
+  o+=ctl('back','Back sensor','<g '+sg+'><path d="M368 138h12a7 7 0 0 1 0 14h-13"/><path d="M372 133l-5 5 5 5"/></g>',cell(377),hitc(377));
+  o+=ctl('ok','OK sensor','<text x="429" y="150.2" text-anchor="middle" font-size="23" fill="#e9ecee" font-family="Inter,Arial,sans-serif" font-weight="400">OK</text>',cell(429),hitc(429));
+  o+=ctl('timer','Timer sensor','<g '+sg+'><circle cx="483" cy="142" r="9.5"/><path d="M483 137v5.5l3.6 2"/><path d="M475.5 148l1.6-1.2" stroke-width="1.2"/></g>',cell(483),hitc(483));
+  /* selector */
+  o+='<path d="M683 36l-7 6 7 6M712 36l7 6-7 6" stroke="#e9ecee" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+  o+='<ellipse cx="'+(SC.x+4)+'" cy="'+(SC.y+8)+'" rx="'+(SC.R+6)+'" ry="'+(SC.R+4)+'" fill="#000" opacity=".4"/>'+
+     '<circle cx="'+SC.x+'" cy="'+SC.y+'" r="'+SC.R+'" fill="url(#'+p+'kb)"/>'+
+     '<circle cx="'+SC.x+'" cy="'+SC.y+'" r="54" fill="none" stroke="url(#'+p+'rg)" stroke-width="5.5"/>'+
+     '<circle cx="'+SC.x+'" cy="'+SC.y+'" r="51" fill="url(#'+p+'kf)"/>'+
+     '<path d="M'+(SC.x-40)+' '+(SC.y-18)+'A46 46 0 0 1 '+(SC.x-6)+' '+(SC.y-46)+'L'+(SC.x-6)+' '+(SC.y-8)+'Z" fill="#fff" opacity=".07"/>'+
+     '<g class="ptr" data-k="sel"><circle cx="'+SC.x+'" cy="'+SC.y+'" r="48" fill="none"/><circle cx="'+SC.x+'" cy="'+(SC.y-39)+'" r="2.6" fill="#cfd2d6" opacity=".75"/></g>';
+  const half=(id,lab,dir)=>{
+    const sx=dir>0?1:-1, t=SC.y-SC.R-4, b=SC.y+SC.R+4;
+    const arc='M'+SC.x+' '+(SC.y-SC.R-3)+'A'+(SC.R+3)+' '+(SC.R+3)+' 0 0 '+(dir>0?1:0)+' '+SC.x+' '+(SC.y+SC.R+3);
+    return ctl(id,lab,'',arc,'<path class="hit" d="M'+SC.x+' '+t+'A'+(SC.R+4)+' '+(SC.R+4)+' 0 0 '+(dir>0?1:0)+' '+SC.x+' '+b+'Z"/>');
+  };
+  o+=half('selL','Selector turn anticlockwise',-1)+half('selR','Selector turn clockwise',1);
+  return o;
+}
+function defs(p){
+  return '<defs>'+
+   '<linearGradient id="'+p+'gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22252a"/><stop offset=".55" stop-color="#14161a"/><stop offset="1" stop-color="#0c0d10"/></linearGradient>'+
+   '<radialGradient id="'+p+'kb" cx=".38" cy=".3" r=".9"><stop offset="0" stop-color="#3a3a3f"/><stop offset=".6" stop-color="#17171a"/><stop offset="1" stop-color="#070708"/></radialGradient>'+
+   '<linearGradient id="'+p+'rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d7d3dc"/><stop offset=".45" stop-color="#6b6671"/><stop offset="1" stop-color="#2c2a30"/></linearGradient>'+
+   '<radialGradient id="'+p+'kf" cx=".4" cy=".35" r=".85"><stop offset="0" stop-color="#3c3e43"/><stop offset=".7" stop-color="#1b1c1f"/><stop offset="1" stop-color="#0f1012"/></radialGradient>'+
+   '<linearGradient id="'+p+'dp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d9293"/><stop offset="1" stop-color="#6f7475"/></linearGradient>'+
+   '<linearGradient id="'+p+'hd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3d42"/><stop offset=".12" stop-color="#17181b"/><stop offset=".85" stop-color="#0c0d0f"/><stop offset="1" stop-color="#2c2e32"/></linearGradient>'+
+   '</defs>';
+}
+function panelSVG(opts,p){
+  const vb=focBox('all',false);
+  return '<svg class="rep oven" viewBox="'+vb.join(' ')+'" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Oven control panel">'+defs(p)+
+    '<rect x="-30" y="-18" width="844" height="244" rx="18" fill="url(#'+p+'gl)"/>'+
+    '<path d="M-30 150L330 -18H470L90 226H-30z" fill="#fff" opacity=".022"/>'+
+    '<g class="pg">'+panelMarkup(p)+'</g></svg>';
+}
+function stageSVG(opts,p){
+  const vb=VB_STAGE;
+  return '<svg class="rep oven stage" viewBox="'+vb.join(' ')+'" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Your oven. Tap the control panel to zoom in.">'+defs(p)+
+    '<rect x="-110" y="-60" width="1910" height="1840" fill="#efeadf"/>'+
+    '<rect x="-100" y="-50" width="1890" height="1820" rx="6" fill="none" stroke="#d9d3c4" stroke-width="3"/>'+
+    '<rect x="-6" y="-6" width="1702" height="1702" rx="20" fill="#000" opacity=".22"/>'+
+    '<rect x="0" y="0" width="1690" height="1690" rx="16" fill="url(#'+p+'gl)"/>'+
+    '<path d="M0 0H900L0 1000z" fill="#fff" opacity=".03"/><path d="M1150 0H1690V420z" fill="#fff" opacity=".025"/>'+
+    '<path d="M0 346H1690" stroke="#fff" stroke-opacity=".13" stroke-width="3"/>'+
+    '<rect x="0" y="346" width="1690" height="9" fill="#050506" opacity=".7"/>'+
+    '<rect x="265" y="387" width="1198" height="116" rx="20" fill="url(#'+p+'hd)" stroke="#8d9296" stroke-width="3"/>'+
+    '<path d="M285 392H1443" stroke="#fff" stroke-opacity=".35" stroke-width="2.5"/>'+
+    '<rect x="302" y="594" width="1082" height="786" rx="10" fill="#fff" opacity=".035" stroke="#fff" stroke-opacity=".14" stroke-width="3"/>'+
+    '<g class="pg" transform="translate('+OX+' '+OY+')">'+panelMarkup(p)+'</g>'+
+    '<rect class="zhint" x="396" y="40" width="842" height="252" rx="26"/>'+
+    '<g class="mhsg">'+
+    '<rect class="mhs" tabindex="0" role="button" aria-label="Control panel. Tap to zoom in." data-part="panel" x="396" y="40" width="842" height="252" rx="26"/>'+
+    '<rect class="mhs" tabindex="0" role="button" aria-label="Door handle" data-part="handle" x="265" y="387" width="1198" height="116" rx="20"/>'+
+    '<rect class="mhs" tabindex="0" role="button" aria-label="Oven window" data-part="window" x="302" y="594" width="1082" height="786" rx="10"/>'+
+    '</g></svg>';
+}
+
+/* ---- display state ---- */
+const pad2=n=>(n<10?'0':'')+n;
+function clockNow(){const d=new Date(); let h=d.getHours()%12; if(!h) h=12; return h+':'+pad2(d.getMinutes());}
+function baseState(){return {dial:'d0',scr:clockNow()};}
+function applyPatch(s,p){ if(p) Object.assign(s,p); return s; }
+function mergeState(s,p){ return Object.assign({},s,p||{}); }
+const OFFSTATE={dial:'d0',scr:''};
+function dtMarkup(t){
+  /* {x} marks a blinking part */
+  return String(t).split(/(\{[^}]*\})/).map(x=>/^\{.*\}$/.test(x)?'<tspan class="blink">'+esc(x.slice(1,-1))+'</tspan>':esc(x)).join('');
+}
+
+/* ---- replica factory ---- */
+function createReplica(host,opts){
+  opts=opts||{};
+  const p='r'+(++_rid)+'_';
+  host.innerHTML=opts.stage?stageSVG(opts,p):panelSVG(opts,p);
+  const svg=host.querySelector('svg'), cache={};
+  const R={svg,opts,state:null,zoomed:!opts.stage,foc:'all',rot:0};
+  const reduced=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+  R.q=k=>cache[k]||(cache[k]=svg.querySelector('[data-k="'+k+'"]'));
+  R.render=s=>{
+    R.state=s; const d=DBY[s.dial]||DPOS[0];
+    const ptr=R.q('ptr'); if(ptr) ptr.style.transform='rotate('+d.a+'deg)';
+    const t=R.q('scr');
+    if(t){
+      const txt=s.scr||''; t.innerHTML=dtMarkup(txt);
+      const L=txt.replace(/[{}]/g,'').length;
+      t.setAttribute('class','dt'+(L>21?' xs':L>13?' sm':'')+(txt?'':' off'));
+    }
+    svg.classList.toggle('lamp',s.dial==='dlight');
+  };
+  R.btn=id=>svg.querySelector('.btn[data-id="'+id+'"]');
+  R.hl=(main,soft)=>{
+    svg.querySelectorAll('.btn').forEach(b=>{b.classList.remove('hl','hl2');});
+    (main||[]).forEach(id=>{const b=R.btn(id); if(b) b.classList.add('hl');});
+    (soft||[]).forEach(id=>{const b=R.btn(id); if(b&&!b.classList.contains('hl')) b.classList.add('hl2');});
+  };
+  R.turn=dir=>{
+    R.rot+=dir*28; const s=R.q('sel'); if(s) s.style.transform='rotate('+R.rot+'deg)';
+  };
+  R.press=id=>{
+    const b=R.btn(id); if(!b) return;
+    b.classList.remove('pressed'); void b.getBoundingClientRect(); b.classList.add('pressed');
+    setTimeout(()=>b.classList.remove('pressed'),260);
+    if(id==='selR') R.turn(1); else if(id==='selL') R.turn(-1);
+  };
+  R.shake=id=>{const b=R.btn(id)||svg; b.classList.remove('shake'); void b.getBoundingClientRect(); b.classList.add('shake'); setTimeout(()=>b.classList.remove('shake'),400);};
+  R.lcdSel=()=>{};
+
+  /* ---- zoom / focus ---- */
+  let vb=(opts.stage?VB_STAGE:FOC.all).slice(), raf=0;
+  const setVB=v=>{vb=v.slice(); svg.setAttribute('viewBox',v.map(nn).join(' '));};
+  const hostH=()=>{
+    const w=host.clientWidth||340;
+    if(opts.stage&&!R.zoomed) return Math.min(400,Math.round(w*.96));
+    const f=focBox(R.foc,!!opts.stage); return Math.max(112,Math.min(280,Math.round(w*f[3]/f[2])));
+  };
+  const applyH=()=>{host.style.height=hostH()+'px';};
+  host.style.transition='height .5s cubic-bezier(.4,0,.2,1)'; host.style.overflow='hidden';
+  const tween=(to,instant)=>{
+    const from=vb.slice(); cancelAnimationFrame(raf);
+    if(instant||reduced()){setVB(to);return;}
+    const t0=performance.now(), D=520;
+    const step=now=>{
+      let k=Math.min(1,(now-t0)/D); k=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+      setVB(from.map((v,i)=>v+(to[i]-v)*k));
+      if(k<1) raf=requestAnimationFrame(step);
+    };
+    raf=requestAnimationFrame(step);
+  };
+  R.focus=(name,instant)=>{
+    if(!FOC[name]) name='all';
+    if(opts.stage&&!R.zoomed) return;
+    R.foc=name; applyH(); tween(focBox(name,!!opts.stage),instant);
+    opts.onFocus&&opts.onFocus(name);
+  };
+  if(opts.stage){
+    host.classList.add('stage-host');
+    R.zoom=(on,instant)=>{
+      on=!!on; R.zoomed=on; svg.classList.toggle('zoomed',on);
+      if(on){R.foc='dial'; applyH(); tween(focBox('dial',true),instant);} else {applyH(); tween(VB_STAGE,instant);}
+      opts.onZoom&&opts.onZoom(on);
+    };
+    const hit=e=>{
+      const m=e.target.closest&&e.target.closest('.mhs'); if(!m||R.zoomed) return false;
+      const part=m.dataset.part;
+      if(part==='panel') R.zoom(true); else opts.onPart&&opts.onPart(part);
+      return true;
+    };
+    svg.addEventListener('click',e=>{hit(e);});
+    svg.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&hit(e)) e.preventDefault();});
+  }
+  applyH();
+  let lastW=0;
+  if(window.ResizeObserver) new ResizeObserver(()=>{const w=host.clientWidth; if(w&&w!==lastW){lastW=w; applyH();}}).observe(host);
+
+  let act=null;
+  const stopAct=()=>{if(act){clearTimeout(act.to); clearInterval(act.iv);}};
+  svg.addEventListener('pointerdown',e=>{
+    const b=e.target.closest&&e.target.closest('.btn'); if(!b||!opts.onTap||!R.zoomed) return;
+    const id=b.dataset.id; R.press(id); act={id,t0:Date.now(),rpt:false};
+    if(id==='selL'||id==='selR'){
+      const a=act;
+      a.to=setTimeout(()=>{a.rpt=true; a.iv=setInterval(()=>{R.press(id); opts.onTap(id,0);},120);},380);
+    }
+  });
+  window.addEventListener('pointerup',()=>{
+    if(!act) return; const a=act; stopAct(); act=null;
+    if(a.rpt) return;
+    opts.onTap&&opts.onTap(a.id,Date.now()-a.t0);
+  });
+  window.addEventListener('pointercancel',()=>{stopAct(); act=null;});
+  svg.addEventListener('keydown',e=>{
+    if(e.key!=='Enter'&&e.key!==' ') return;
+    const b=e.target.closest&&e.target.closest('.btn');
+    if(b&&opts.onTap&&R.zoomed){e.preventDefault(); R.press(b.dataset.id); opts.onTap(b.dataset.id,e.shiftKey?99999:0);}
+  });
+  if(!opts.stage) setVB(FOC.all);
+  R.render(opts.state||baseState());
+  return R;
+}
 
 /* ============ UTILS ============ */
 const $=(s,r)=> (r||document).querySelector(s);
@@ -784,173 +1089,198 @@ const ICON={
 };
 const svgI=n=>'<svg viewBox="0 0 24 24">'+(ICON[n]||'')+'</svg>';
 
-/* ============ WALKTHROUGHS (text only: the panel drawing arrives with your photo) ============ */
+/* ============ WALKTHROUGHS (press-based, on the drawing of the real panel) ============ */
 const K={set:'<kbd>≡ Settings</kbd>',back:'<kbd>↩ Back</kbd>',ok:'<kbd>OK</kbd>',tm:'<kbd>⏲ Timer</kbd>',dial:'<b>function dial</b>',sel:'<b>rotary selector</b>'};
-const st=(title,say,o)=>Object.assign({title,say,noPress:true,next:'Done'},o||{});
-const disp=t=>({disp:t});
+const P=o=>s=>{Object.assign(s,o);};
+const rng=(a,b,st)=>{const r=[];for(let v=a;v<=b;v+=(st||1))r.push(v);return r;};
+const info=(title,say,o)=>Object.assign({title,say,noPress:true,next:'Next'},o||{});
+const pr=(title,say,press,o)=>Object.assign({title,say,press},o||{});
+const SETN=['Language','Time','Display','Volume','Units','Recommended temps','Pyrolytic recommendation','Cooling fan run-on','Operating hours','System lock','Miele@home','Remote control','RemoteUpdate','Software version','Showroom programme','Factory default'];
+const fdur=m=>Math.floor(m/60)+':'+pad2(m%60);
+const fms=s=>pad2(Math.floor(s/60))+':'+pad2(s%60);
+const clock24=()=>{const d=new Date();return pad2(d.getHours())+':'+pad2(d.getMinutes());};
+/* a selector step: turn the selector until the display shows the target, then touch OK */
+const sel=(title,say,key,opts,from,target,o)=>Object.assign({title,say,press:'ok',adjust:{key,opts,from,target,btns:['selR','selL'],clamp:true}},o||{});
 const FAC='<div class="note" style="margin-top:6px">Your touch sensors sit under the display: <b>≡ Settings</b>, <b>↩ Back</b>, <b>OK</b> and <b>⏲ Timer</b>. Selections are made with the rotary selector.</div>';
+const SELHINT='Tap the right half of the selector to turn it clockwise, the left half for anti-clockwise. Hold to keep turning.';
 
 function mkClock(){
-  return {id:'clock',title:'Reset the clock after a power cut',sub:'About a minute',initial:{},
-    intro:'The oven keeps the time for about 5 minutes without power. After a longer outage it shows 12:00 until you set it again.',
+  const n=new Date(), th=n.getHours()%12||12, tm=n.getMinutes();
+  return {id:'clock',title:'Reset the clock after a power cut',sub:'About a minute',initial:{dial:'d0',scr:'12:00',h:12,m:0},f0:'right',
+    intro:'The oven keeps the time for about 5 minutes without power. After a longer outage it shows 12:00 until you set it again. This practice uses your phone’s time.',
     done:'The clock is set. Any cooking durations you had set were cleared by the power cut, so set those again if you need them.',
-    after:'<p class="note"><b>A brief cut during cooking?</b> If the display says <b>Power cut</b>, the programme stopped. Turn the function dial to 0 and start again.</p>'+FAC,
+    after:'<p class="note"><b>A brief cut during cooking?</b> If the display says <b>Power cut</b>, the programme stopped. Turn the function dial to 0 and start again.</p>',
     steps:[
-      st('You will see this','The display shows <b>12:00</b>. Power was off for more than about 5 minutes.',Object.assign({next:'Got it'},disp('12:00'))),
-      st('Turn the function dial to 0','Settings only works with the dial at <b>0</b> (top) or at the <b>Lighting</b> position.',{next:'Dial is at 0'}),
-      st('Open Settings','Touch the '+K.set+' sensor under the display.',{next:'Settings is open',hint:'Settings is also where you change language, sounds and brightness.'}),
-      st('Choose Time','Turn the '+K.sel+' to <b>Time</b> and touch '+K.ok+'.',{next:'In Time'}),
-      st('Choose Set','Pick <b>Set</b> and touch '+K.ok+'. The hours start flashing.',{next:'Hours flashing'}),
-      st('Set the hours','Turn the '+K.sel+' to the right hour and touch '+K.ok+'.',{next:'Hours set'}),
-      st('Set the minutes','Turn the '+K.sel+' to the right minute and touch '+K.ok+'.',{next:'Minutes set',hint:'If it shows the wrong format (12 h or 24 h), change <b>Clock format</b> in the same Time menu.'}),
-      st('Check the display','The time of day shows in the display. Turn the dial back to 0 if it is not there already.',{next:'Looks right'})
+      info('You will see this','The display shows <b>12:00</b>. Power was off for more than about 5 minutes.',{next:'Got it'}),
+      pr('Turn the dial to 0','Settings only works with the dial at <b>0</b> (top) or at <b>Lighting</b>. Tap the <b>0</b> on the panel.','d0',{alt:['dlight'],after:P({dial:'d0'})}),
+      pr('Open Settings','Touch the '+K.set+' sensor under the display.','set',{after:P({scr:'Language',mi:'Language'}),hint:'Settings is also where you change language, sounds and brightness.'}),
+      sel('Choose Time','Turn the '+K.sel+' to <b>Time</b>, then touch '+K.ok+'.','mi',SETN,'Language','Time',{during:s=>{s.scr=s.mi;},after:P({scr:'Display',ti:'Display'}),hint:SELHINT}),
+      sel('Choose Set','The Time menu offers Display, Clock format and <b>Set</b>. Turn to <b>Set</b> and touch '+K.ok+'.','ti',['Display','Clock format','Set'],'Display','Set',{during:s=>{s.scr=s.ti;},after:s=>{s.scr='{'+s.h+'}:'+pad2(s.m);}}),
+      sel('Set the hours','The hours flash. Turn the '+K.sel+' to the right hour and touch '+K.ok+'.','h',rng(1,12),12,th,{during:s=>{s.scr='{'+s.h+'}:'+pad2(s.m);},after:s=>{s.scr=s.h+':{'+pad2(s.m)+'}';}}),
+      sel('Set the minutes','Now the minutes flash. Turn the '+K.sel+' to the right minute and touch '+K.ok+'.','m',rng(0,59),0,tm,{during:s=>{s.scr=s.h+':{'+pad2(s.m)+'}';},after:s=>{s.scr=s.h+':'+pad2(s.m);},hint:'On the real oven just keep turning until it matches. Here, hold the selector or tap <b>Fill it in</b>. If it shows the wrong format (12 h or 24 h), change <b>Clock format</b> in the same Time menu.'}),
+      info('Check the display','The time of day shows in the display. Done.',{next:'Looks right'})
     ]};
 }
 function mkCook(){
-  return {id:'cook',title:'Cook with a function',sub:'Everyday use',initial:{},
-    intro:'Pick a function, check the temperature, put the food in, and turn the dial to 0 when you are finished.',
+  return {id:'cook',title:'Cook with a function',sub:'Everyday use',initial:{dial:'d0',scr:clockNow(),t:160},f0:'dial',
+    intro:'Pick a function, check the temperature, put the food in, and turn the dial back to 0 when you are finished. This example uses Fan Plus.',
     done:'That is the basic routine for every manual function.',
     steps:[
-      st('Choose a function','Turn the '+K.dial+' to the function you want (Fan Plus, Conventional Heat, etc.). The display shows its recommended temperature.',{next:'Function chosen',hint:'Not sure which one? See the <b>Modes</b> tab.'}),
-      st('Adjust the temperature','Turn the '+K.sel+' to change the temperature in 5 °C steps. Within a few seconds the oven accepts it, or touch '+K.ok+' to confirm sooner.',{next:'Temperature set'}),
-      st('Heat up','The oven heats. A buzzer sounds the first time it reaches the set temperature. Most dishes can go in cold, so only wait for this if the chart says to pre-heat.',{next:'Got it',hint:'For a quick pre-heat use <b>Other → Booster</b>, then switch to your cooking function. See the Booster walkthrough.'}),
-      st('Put the food in','Use the shelf level the recipe or chart gives. Wear oven gloves if the oven is hot. Keep the door shut as much as you can.',{next:'Food is in'}),
-      st('Set a duration (optional)','Touch '+K.tm+', choose <b>Duration</b>, set the time and touch '+K.ok+'. The oven switches off by itself at the end.',{next:'Done',hint:'Charts assume a cold oven. If you pre-heated, shorten by about 10 minutes.'}),
-      st('Finish','Turn the '+K.dial+' to <b>0</b> to switch the oven off. The fan may keep running for a while to cool it.',{next:'Finished'})
+      pr('Choose a function','Tap the <b>Fan Plus</b> symbol (the fan, top right). On the oven you turn the dial to it. The display shows the recommended temperature.','dfan',{after:P({dial:'dfan',scr:'160 °C',t:160}),hint:'Not sure which one? See the <b>Modes</b> tab.'}),
+      sel('Adjust the temperature','Turn the '+K.sel+' to change the temperature in 5 °C steps, here to <b>175 °C</b>. Touch '+K.ok+' to confirm, or just wait a few seconds.','t',rng(30,250,5),160,175,{during:s=>{s.scr=s.t+' °C';},after:s=>{s.scr=s.t+' °C';},hint:SELHINT}),
+      info('Heat up','The oven heats. A buzzer sounds the first time it reaches the set temperature. Most dishes can go in cold, so only wait for this if the chart says to pre-heat.',{next:'Got it',hint:'For a quick pre-heat use <b>Other → Booster</b>, then switch to your cooking function. See the Booster walkthrough.'}),
+      info('Put the food in','Use the shelf level the recipe or chart gives. Wear oven gloves if the oven is hot. Keep the door shut as much as you can.',{next:'Food is in'}),
+      info('Set a duration (optional)','Touch <kbd>⏲ Timer</kbd> and choose <b>Duration</b> and the oven switches off by itself. The <b>Duration</b> walkthrough shows how.',{next:'Got it',hint:'Charts assume a cold oven. If you pre-heated, shorten by about 10 minutes.'}),
+      pr('Finish','Tap the <b>0</b> to switch the oven off. The fan may keep running for a while to cool it.','d0',{after:P({dial:'d0',scr:clockNow()})})
     ]};
 }
 function mkDuration(){
-  return {id:'duration',title:'Duration, Finish at, Start at',sub:'Cook by the clock',initial:{},
-    intro:'You can set how long it cooks, when it must finish, or when it should start. Start at only appears after you set Duration or Finish at.',
-    done:'The oven will heat and switch off by itself at the times you chose.',
+  return {id:'duration',title:'Duration, Finish at, Start at',sub:'Cook by the clock',initial:{dial:'dfan',scr:'175 °C',t:175,dur:30},f0:'right',
+    intro:'You can set how long it cooks, when it must finish, or when it should start. Start at only appears after you set Duration or Finish at. Here the oven is already running Fan Plus at 175 °C.',
+    done:'The oven will heat and switch off by itself at the end.',
     after:'<p class="note">Avoid long delays when baking: the mixture dries out and the raising agents lose their effect. Keep delayed starts for dishes that do not mind it.</p>',
     steps:[
-      st('Choose a function and temperature','Turn the '+K.dial+' to the function, then set the temperature with the '+K.sel+'.',{next:'Set'}),
-      st('Open the timer menu','Touch '+K.tm+'. The display offers <b>Duration</b>, <b>Finish at</b> and <b>Start at</b>.',{next:'Menu open'}),
-      st('Set a Duration','Choose <b>Duration</b>, turn the '+K.sel+' to the time you want, and touch '+K.ok+'.',{next:'Duration set'}),
-      st('Or set Finish at','Choose <b>Finish at</b> and enter the clock time you want the food ready. The oven works out when to start.',{next:'Done',hint:'This is optional. Use Duration alone if you are cooking now.'}),
-      st('Or set Start at','<b>Start at</b> appears once a Duration or Finish at exists. Choose it and enter the clock time you want cooking to begin.',{next:'Done'}),
-      st('Put the food in','Put the food in, and leave the door shut. The oven switches off at the end and sounds a buzzer.',{next:'Finished'})
+      pr('Open the timer menu','Touch '+K.tm+'. The display offers <b>Duration</b>, <b>Finish at</b> and <b>Start at</b>.','timer',{after:P({scr:'Duration',tm:'Duration'})}),
+      pr('Choose Duration','<b>Duration</b> is highlighted. Touch '+K.ok+'.','ok',{after:s=>{s.scr='{'+fdur(s.dur)+'}';}}),
+      sel('Set the time','Turn the '+K.sel+' to how long it should cook, here <b>0:45</b>, and touch '+K.ok+'.','dur',rng(5,600,5),30,45,{during:s=>{s.scr='{'+fdur(s.dur)+'}';},after:s=>{s.scr='175 °C';},hint:SELHINT}),
+      info('Or Finish at','Instead you can choose <b>Finish at</b> from the same menu and enter the clock time you want the food ready. The oven works out when to start.',{next:'Got it',hint:'This is optional. Use Duration alone if you are cooking now.'}),
+      info('Or Start at','<b>Start at</b> appears once a Duration or Finish at exists. Choose it and enter the clock time you want cooking to begin.',{next:'Got it'}),
+      info('Leave the door shut','The oven switches off at the end and sounds a buzzer.',{next:'Finished'})
     ]};
 }
 function mkMinder(){
-  return {id:'minder',title:'Minute minder',sub:'A kitchen timer',initial:{},
+  return {id:'minder',title:'Minute minder',sub:'A kitchen timer',initial:{dial:'d0',scr:clockNow(),sec:0},f0:'right',
     intro:'Works with the oven off or on, and even during a pyrolytic clean. Up to 59 minutes 59 seconds.',
     done:'You can stop it any time by touching ⏲ Timer.',
     steps:[
-      st('Open the timer','Touch '+K.tm+'. If a cooking programme is already running, choose <b>Min. minder</b> from the list first.',{next:'Timer open'}),
-      st('Enter the time','Turn the '+K.sel+' to the time you want, for example <b>06:20</b> for 6 minutes 20 seconds, and touch '+K.ok+'.',{next:'Time set'}),
-      st('Wait for it','The timer counts down. The oven carries on with whatever else it is doing.',{next:'It rang'}),
-      st('When it ends','The <b>⏲</b> sensor flashes and a buzzer sounds. The display counts up so you can see how long ago it finished. Touch '+K.tm+' to stop it.',{next:'Stopped'}),
-      st('Change or delete it','While it runs, touch '+K.tm+' again to <b>Change</b> or <b>Delete</b> the minder.',{next:'Done'})
+      pr('Open the timer','Touch '+K.tm+'. If a cooking programme is already running, choose <b>Min. minder</b> from the list first.','timer',{after:s=>{s.scr='{'+fms(s.sec)+'}';}}),
+      sel('Enter the time','Turn the '+K.sel+' to the time you want, here <b>05:00</b> (minutes:seconds), and touch '+K.ok+'.','sec',rng(0,3599,30),0,300,{during:s=>{s.scr='{'+fms(s.sec)+'}';},after:s=>{s.scr='04:59';},hint:SELHINT}),
+      info('Wait for it','The timer counts down. The oven carries on with whatever else it is doing.',{next:'It rang',after:P({scr:'{00:00}'})}),
+      pr('When it ends','The <b>⏲</b> sensor flashes and a buzzer sounds. The display counts up so you can see how long ago it finished. Touch '+K.tm+' to stop it.','timer',{after:P({scr:clockNow()})}),
+      info('Change or delete it','While it runs, touch '+K.tm+' again to <b>Change</b> or <b>Delete</b> the minder.',{next:'Done'})
     ]};
 }
 function mkBooster(){
-  return {id:'booster',title:'Pre-heat quickly with Booster',sub:'Rapid heat-up',initial:{},
+  return {id:'booster',title:'Pre-heat quickly with Booster',sub:'Rapid heat-up',initial:{dial:'d0',scr:clockNow(),t:160},f0:'dial',
     intro:'Booster is a sprint, not a cooking mode. Use it to get to temperature quickly, then switch to the function you will cook with.',
-    done:'Oven is hot and set for cooking.',
+    done:'The oven is hot and set for cooking.',
     after:'<p class="note">Many chart notes say <b>not</b> to pre-heat with Booster for pizza, sponge, biscuits and delicate mixtures. For those use the cooking function itself.</p>',
     steps:[
-      st('Check you need to pre-heat','Most dishes go into a cold oven. Pre-heat only for dark bread dough, beef sirloin and fillet, or short bakes (up to about 30 minutes) and delicate sponge on Conventional Heat.',{next:'I need to'}),
-      st('Choose Booster','Turn the '+K.dial+' to <b>Other</b>, then pick <b>Booster</b> and touch '+K.ok+'.',{next:'Booster on'}),
-      st('Set the temperature','Set the temperature your recipe needs with the '+K.sel+'. The recommended value is 160 °C and the range is 100–250 °C.',{next:'Set'}),
-      st('Wait for the buzzer','The buzzer sounds when the temperature is first reached.',{next:'It beeped'}),
-      st('Switch to your cooking function','Turn the '+K.dial+' to the function you will cook with (for example Fan Plus), confirm the temperature, then put the food in.',{next:'Done'})
+      info('Check you need to pre-heat','Most dishes go into a cold oven. Pre-heat only for dark bread dough, beef sirloin and fillet, or short bakes (up to about 30 minutes) and delicate sponge on Conventional Heat.',{next:'I need to'}),
+      pr('Choose Other','Tap the <b>Other</b> symbol (two squares, top right). A menu appears on the display.','dother',{after:P({dial:'dother',scr:'Booster',om:'Booster'})}),
+      pr('Choose Booster','<b>Booster</b> is highlighted. Touch '+K.ok+'. The recommended temperature is 160 °C and the range is 100 to 250 °C.','ok',{after:P({scr:'160 °C',t:160})}),
+      sel('Set the temperature','Turn the '+K.sel+' to the temperature your recipe needs, here <b>180 °C</b>, and touch '+K.ok+'.','t',rng(100,250,5),160,180,{during:s=>{s.scr=s.t+' °C';},after:s=>{s.scr=s.t+' °C';},hint:SELHINT}),
+      info('Wait for the buzzer','The buzzer sounds when the temperature is first reached.',{next:'It beeped'}),
+      pr('Switch to your cooking function','Tap the function you will cook with, for example <b>Fan Plus</b>, confirm the temperature, then put the food in.','dfan',{after:P({dial:'dfan',scr:'160 °C'})})
     ]};
 }
 function mkAirfry(){
-  return {id:'airfry',title:'Cook with AirFry',sub:'Crisp without much fat',initial:{},
+  return {id:'airfry',title:'Cook with AirFry',sub:'Crisp without much fat',initial:{dial:'d0',scr:clockNow(),t:190},f0:'dial',
     intro:'Hot air crisps food in a single layer. Frozen food goes in straight from the freezer.',
     done:'Crisp results. If you want it browner, use a higher shelf next time, or pre-heat if it was not crisp enough.',
     steps:[
-      st('Set up the tray','Use the <b>Gourmet baking and AirFry tray</b> (perforated) for dry food such as chips. For fatty food such as chicken thighs, use the <b>grilling and roasting insert</b> on the universal tray.',{next:'Tray ready'}),
-      st('Spread the food out','One layer, evenly spaced. Do not defrost frozen food first.',{next:'Done'}),
-      st('Choose AirFry','Turn the '+K.dial+' to <b>Other</b>, pick <b>AirFry</b> and touch '+K.ok+'. Set the temperature (recommended 190 °C).',{next:'AirFry on'}),
-      st('Put it in the cold oven','Slide the tray into <b>shelf level 2</b>. Use one shelf only.',{next:'In the oven'}),
-      st('Set a reminder to turn it','Touch '+K.tm+' for a minute minder at about half the time, so you remember to turn the food.',{next:'Done'}),
-      st('Turn halfway and check','Turn the food when the timer rings, then carry on. Use the Modes tab for times and temperatures.',{next:'Done'})
+      info('Set up the tray','Use the <b>Gourmet baking and AirFry tray</b> (perforated) for dry food such as chips. For fatty food such as chicken thighs, use the <b>grilling and roasting insert</b> on the universal tray. Spread the food in one layer. Do not defrost frozen food first.',{next:'Tray ready'}),
+      pr('Choose Other','Tap the <b>Other</b> symbol (two squares, top right).','dother',{after:P({dial:'dother',scr:'Booster',om:'Booster'})}),
+      sel('Choose AirFry','Turn the '+K.sel+' to <b>AirFry</b> and touch '+K.ok+'.','om',['Booster','AirFry'],'Booster','AirFry',{during:s=>{s.scr=s.om;},after:P({scr:'190 °C',t:190}),hint:SELHINT}),
+      pr('Confirm the temperature','The recommended AirFry temperature is <b>190 °C</b>. Change it with the selector if you need to, then touch '+K.ok+'.','ok',{after:P({scr:'190 °C'})}),
+      info('Put it in the cold oven','Slide the tray into <b>shelf level 2</b>. Use one shelf only.',{next:'In the oven'}),
+      info('Turn halfway','Use a minute minder at about half the time so you remember to turn the food. Then carry on. See the Modes tab for times and temperatures.',{next:'Done'})
     ]};
 }
 function mkRecTemp(){
-  return {id:'rectemp',title:'Change recommended temperatures',sub:'Settings',initial:{},
-    intro:'Each function offers a starting temperature. You can change the one it offers for each.',
+  const FNL=['Fan Plus','Intensive Bake','Eco Fan Heat','Conventional Heat','Full Grill','Fan Grill'];
+  return {id:'rectemp',title:'Change recommended temperatures',sub:'Settings',initial:{dial:'d0',scr:clockNow(),t:180},f0:'right',
+    intro:'Each function offers a starting temperature. You can change the one it offers for each. This example changes Conventional Heat from 180 to 170 °C.',
     done:'The oven will now offer your temperatures. To put the factory ones back, use Settings → Factory default → Recommended temps.',
     steps:[
-      st('Turn the dial to 0','Settings opens with the dial at <b>0</b> or the <b>Lighting</b> position.',{next:'At 0'}),
-      st('Open Settings','Touch '+K.set+', turn the '+K.sel+' to <b>Recommended temps</b> and touch '+K.ok+'.',{next:'Open'}),
-      st('Pick the function','Choose the function you want to change and touch '+K.ok+'.',{next:'Chosen'}),
-      st('Set the new temperature','Turn the '+K.sel+' to the temperature you want and touch '+K.ok+'.',{next:'Saved'})
+      pr('Dial to 0','Settings opens with the dial at <b>0</b> or <b>Lighting</b>.','d0',{alt:['dlight'],after:P({dial:'d0'})}),
+      pr('Open Settings','Touch '+K.set+'.','set',{after:P({scr:'Language',mi:'Language'})}),
+      sel('Choose Recommended temps','Turn the '+K.sel+' to <b>Recommended temps</b> and touch '+K.ok+'.','mi',SETN,'Language','Recommended temps',{during:s=>{s.scr=s.mi;},after:P({scr:'Fan Plus',fn:'Fan Plus'}),hint:SELHINT}),
+      sel('Pick the function','Turn to <b>Conventional Heat</b> and touch '+K.ok+'.','fn',FNL,'Fan Plus','Conventional Heat',{during:s=>{s.scr=s.fn;},after:P({scr:'180 °C',t:180})}),
+      sel('Set the new temperature','Turn the '+K.sel+' to <b>170 °C</b> and touch '+K.ok+' to save.','t',rng(30,280,5),180,170,{during:s=>{s.scr=s.t+' °C';},after:s=>{s.scr=s.t+' °C';}})
     ]};
 }
 function mkLock(){
-  return {id:'lock',title:'System lock on and off',sub:'Child safety',initial:{},
+  return {id:'lock',title:'System lock on and off',sub:'Child safety',initial:{dial:'d0',scr:clockNow()},f0:'right',
     intro:'When the system lock is on, the oven cannot be started by accident. It stays on after a power cut.',
-    done:'Lock changed.',
+    done:'The lock is off again.',
     steps:[
-      st('Turn the lock on','With the dial at 0, touch '+K.set+', choose <b>System lock</b>, then <b>On</b>.',{next:'Lock is on'}),
-      st('Using the oven when it is locked','The display shows the lock. <b>Touch OK for at least 6 seconds</b> and the oven works as normal.',{next:'Got it'}),
-      st('Turn the lock off','Unlock it as above, then touch '+K.set+', choose <b>System lock</b>, then <b>Off</b>.',{next:'Lock is off'})
+      pr('Open Settings','With the dial at 0, touch '+K.set+'.','set',{after:P({scr:'Language',mi:'Language'})}),
+      sel('Choose System lock','Turn the '+K.sel+' to <b>System lock</b> and touch '+K.ok+'.','mi',SETN,'Language','System lock',{during:s=>{s.scr=s.mi;},after:P({scr:'Off',lk:'Off'}),hint:SELHINT}),
+      sel('Switch it on','Turn to <b>On</b> and touch '+K.ok+'.','lk',['Off','On'],'Off','On',{during:s=>{s.scr=s.lk;},after:P({scr:'Press OK for 6 seconds'})}),
+      pr('Using a locked oven','The display tells you the oven is locked. <b>Touch OK and keep holding it for 6 seconds</b>, then the oven works as normal.','ok',{hold:6,after:P({scr:clockNow()})}),
+      pr('To switch it off, open Settings','Touch '+K.set+' again.','set',{after:P({scr:'Language',mi:'Language'})}),
+      sel('Choose System lock','Turn to <b>System lock</b> and touch '+K.ok+'.','mi',SETN,'Language','System lock',{during:s=>{s.scr=s.mi;},after:P({scr:'On',lk:'On'})}),
+      sel('Switch it off','Turn to <b>Off</b> and touch '+K.ok+'.','lk',['Off','On'],'On','Off',{during:s=>{s.scr=s.lk;},after:P({scr:clockNow()})})
     ]};
 }
 function mkClockOpt(){
-  return {id:'clockopt',title:'Clock display options',sub:'On, off, night dimming, 12 or 24 hour',initial:{},
+  return {id:'clockopt',title:'Clock display options',sub:'On, off, night dimming, 12 or 24 hour',initial:{dial:'d0',scr:clockNow()},f0:'right',
     intro:'Choose whether the time stays on when the oven is off, and how it is shown.',
     done:'Saved.',
     after:'<p class="note">If the display looks dark when the oven is off, you may have set <b>Display</b> to <b>Off</b>.</p>',
     steps:[
-      st('Open Time','Dial at 0, touch '+K.set+', choose <b>Time</b> and touch '+K.ok+'.',{next:'Open'}),
-      st('Choose Display','<b>On</b>: time always shows. <b>Off</b>: display dark when the oven is off. <b>Night dimming</b>: dimmed, and only visible from 5:00 am to 11:00 pm.',{next:'Chosen'}),
-      st('Choose the clock format','Under <b>Clock format</b>, pick <b>12 h</b> or <b>24 h</b>. 24 h is the factory setting.',{next:'Done'})
+      pr('Open Settings','Dial at 0, then touch '+K.set+'.','set',{after:P({scr:'Language',mi:'Language'})}),
+      sel('Choose Time','Turn to <b>Time</b> and touch '+K.ok+'.','mi',SETN,'Language','Time',{during:s=>{s.scr=s.mi;},after:P({scr:'On',dsp:'On'}),hint:SELHINT}),
+      sel('Choose how the display behaves','<b>On</b>: time always shows. <b>Off</b>: display dark when the oven is off. <b>Night dimming</b>: dimmed, and only visible from 5:00 am to 11:00 pm. Turn to <b>Night dimming</b> and touch '+K.ok+'.','dsp',['On','Off','Night dimming'],'On','Night dimming',{during:s=>{s.scr=s.dsp;},after:P({scr:'Clock format',ti:'Clock format'})}),
+      pr('Use Back to step out','Touch '+K.back+' to go back up one level, then pick <b>Clock format</b>.','back',{after:P({scr:'Display',ti:'Display'})}),
+      sel('Choose the clock format','Turn to <b>Clock format</b> and touch '+K.ok+'.','ti',['Display','Clock format','Set'],'Display','Clock format',{during:s=>{s.scr=s.ti;},after:P({scr:'12 h',cf:'12 h'})}),
+      sel('Pick 12 h or 24 h','Choose <b>24 h</b> and touch '+K.ok+'. Your display now shows 12 h; 24 h is the factory setting.','cf',['24 h','12 h'],'12 h','24 h',{during:s=>{s.scr=s.cf;},after:P({scr:clock24()})})
     ]};
 }
 function mkPyro(){
-  return {id:'pyro',title:'Pyrolytic clean',sub:'Self-cleaning above 400 °C',initial:{},danger:true,
+  return {id:'pyro',title:'Pyrolytic clean',sub:'Self-cleaning above 400 °C',initial:{dial:'d0',scr:clockNow(),lv:1},danger:true,f0:'dial',
     intro:'The oven burns soiling to ash. Choose the level to suit how dirty it is: <b>1</b> light, <b>2</b> heavier, <b>3</b> very heavy.',
     done:'Clean. Once the oven is below 280 °C the door unlocks and you can wipe out the ash.',
     after:'<p class="note">Wipe the ash with a warm damp cloth, a little washing-up liquid and a sponge once it is cool. Start the clean straight after cooking and the leftover heat saves energy.</p>',
     steps:[
-      st('Take everything out','Remove <b>all accessories</b>, including the shelf runners and FlexiClip runners. The manual says nothing may stay inside.',{next:'Empty',hint:'Accessories are not dishwasher-safe.'}),
-      st('Remove coarse soiling','Wipe up spills and scrape off any large burnt-on bits with a glass scraper first. This stops heavy smoke.',{next:'Wiped'}),
-      st('Ventilate and clear the kitchen','Open a window or turn on the range hood. Keep children and pets out of the room: the oven gets very hot and there is a smell.',{next:'Room is clear'}),
-      st('Choose the programme','Turn the '+K.dial+' to <b>Pyrolytic</b>, then choose level <b>1</b>, <b>2</b> or <b>3</b> with the '+K.sel+' and touch '+K.ok+'.',{next:'Level chosen'}),
-      st('Start now or later','It starts now, or touch '+K.tm+' and choose <b>Start at</b> to run it later.',{next:'Started'}),
-      st('Let it run','The door locks and stays locked until the oven is below 280 °C. The minute minder still works. Never use a steam cleaner or oven spray for this.',{next:'It finished'}),
-      st('Wipe out the ash','When the programme has finished, turn the dial to 0. Once the door unlocks and the oven has cooled, wipe the ash out and put the runners back.',{next:'Done',hint:'If you stop it early, the door stays locked until below 280 °C. If you switch function early, the display says <b>Cooling down</b>.'})
+      info('Take everything out','Remove <b>all accessories</b>, including the shelf runners and FlexiClip runners. The manual says nothing may stay inside.',{next:'Empty',hint:'Accessories are not dishwasher-safe.'}),
+      info('Remove coarse soiling','Wipe up spills and scrape off any large burnt-on bits with a glass scraper first. This stops heavy smoke.',{next:'Wiped'}),
+      info('Ventilate and clear the kitchen','Open a window or turn on the range hood. Keep children and pets out of the room: the oven gets very hot and there is a smell.',{next:'Room is clear'}),
+      pr('Choose the programme','Tap the <b>flame</b> symbol (Pyrolytic, bottom left).','dpyro',{after:s=>{s.dial='dpyro';s.scr='Level {'+s.lv+'}';}}),
+      sel('Choose the level','Turn the '+K.sel+' to the level you need, here <b>2</b>, and touch '+K.ok+'. It starts straight away.','lv',[1,2,3],1,2,{during:s=>{s.scr='Level {'+s.lv+'}';},after:s=>{s.scr='Pyrolytic '+s.lv;},hint:SELHINT}),
+      info('Or start it later','To run it later instead, touch '+K.tm+' and choose <b>Start at</b> before it begins.',{next:'Got it'}),
+      info('Let it run','The door locks and stays locked until the oven is below 280 °C. The minute minder still works. Never use a steam cleaner or oven spray for this.',{next:'It finished'}),
+      pr('Turn the dial to 0','When the programme has finished, tap <b>0</b>. Once the door unlocks and the oven has cooled, wipe the ash out and put the runners back.','d0',{after:P({dial:'d0',scr:clockNow()}),hint:'If you stop it early, the door stays locked until below 280 °C. If you switch function early, the display says <b>Cooling down</b>.'})
     ]};
 }
 function mkFirst(){
-  return {id:'first',title:'First use',sub:'New oven, new power',initial:{},
+  const n=new Date(), th=n.getHours()%12||12, tm=n.getMinutes();
+  return {id:'first',title:'First use',sub:'New oven, new power',initial:{dial:'d0',scr:'Deutsch',lg:'Deutsch',h:12,m:0},f0:'right',
     intro:'Do these once when the oven is new or after it has been reset.',
     done:'Ready to cook.',
     steps:[
-      st('Set the language','The display asks for the <b>language</b>. Turn the '+K.sel+' to yours and touch '+K.ok+'. Then choose your <b>location</b>.',{next:'Done'}),
-      st('Miele@home','You can set up Wi-Fi now, or choose <b>Skip</b> and do it later from Settings.',{next:'Done'}),
-      st('Set the time of day','Set the hours and minutes with the '+K.sel+', confirming each with '+K.ok+'.',{next:'Done'}),
-      st('Heat it up empty','Remove packaging and stickers. Heat the empty oven for <b>at least 1 hour</b> using <b>Booster at 250 °C</b>, with the kitchen well ventilated. A smell is normal at first.',{next:'It finished'}),
-      st('Wipe it out','When it has cooled, wipe the inside with warm water and a little washing-up liquid.',{next:'Done'})
+      sel('Set the language','The display asks for the <b>language</b>. Turn the '+K.sel+' to yours and touch '+K.ok+'. Then it asks for your <b>location</b>.','lg',['Deutsch','Español','Français','English'],'Deutsch','English',{during:s=>{s.scr=s.lg;},after:P({scr:'Miele@home'}),hint:SELHINT}),
+      info('Miele@home','You can set up Wi-Fi now, or choose <b>Skip</b> and do it later from Settings.',{next:'Done'}),
+      sel('Set the hours','Turn the '+K.sel+' to the hour and touch '+K.ok+'.','h',rng(1,12),12,th,{during:s=>{s.scr='{'+s.h+'}:'+pad2(s.m);},after:s=>{s.scr=s.h+':{'+pad2(s.m)+'}';}}),
+      sel('Set the minutes','Turn to the minute and touch '+K.ok+'.','m',rng(0,59),0,tm,{during:s=>{s.scr=s.h+':{'+pad2(s.m)+'}';},after:s=>{s.scr=s.h+':'+pad2(s.m);}}),
+      info('Heat it up empty','Remove packaging and stickers. Heat the empty oven for <b>at least 1 hour</b> using <b>Booster at 250 °C</b>, with the kitchen well ventilated. A smell is normal at first.',{next:'It finished'}),
+      info('Wipe it out','When it has cooled, wipe the inside with warm water and a little washing-up liquid.',{next:'Done'})
     ]};
 }
 function mkLang(){
-  return {id:'lang',title:'Wrong language on the display',sub:'Find your way back',initial:{},
-    intro:'If the oven ended up in a language you cannot read, look for the flag symbol.',
+  return {id:'lang',title:'Wrong language on the display',sub:'Find your way back',initial:{dial:'dconv',scr:'180 °C',lg:'Deutsch'},f0:'dial',
+    intro:'If the oven ended up in a language you cannot read, look for the flag symbol. The display here is in German as an example.',
     done:'Language changed.',
     steps:[
-      st('Turn the dial to 0','Settings only opens at <b>0</b> or the <b>Lighting</b> position.',{next:'At 0'}),
-      st('Touch Settings','Touch '+K.set+' (the three-line symbol).',{next:'Open'}),
-      st('Follow the flag symbol','Turn the '+K.sel+' to the entry with a <b>flag</b> next to it. That is <b>Language</b>. Touch '+K.ok+'.',{next:'In Language'}),
-      st('Choose your language','Pick yours from the list and touch '+K.ok+'.',{next:'Done'})
+      pr('Turn the dial to 0','Settings only opens at <b>0</b> or the <b>Lighting</b> position. Tap the <b>0</b>.','d0',{alt:['dlight'],after:P({dial:'d0',scr:'12:00'})}),
+      pr('Touch Settings','Touch '+K.set+' (the three-line symbol).','set',{after:P({scr:'⚑ Sprache'}),f:'right'}),
+      pr('Follow the flag symbol','The entry with a <b>flag</b> next to it is <b>Language</b>. Touch '+K.ok+'.','ok',{after:P({scr:'Deutsch'})}),
+      sel('Choose your language','Turn the '+K.sel+' to <b>English</b> and touch '+K.ok+'.','lg',['Deutsch','Español','Français','English'],'Deutsch','English',{during:s=>{s.scr=s.lg;},after:P({scr:clockNow()}),hint:SELHINT})
     ]};
 }
 function mkHome(){
-  return {id:'home',title:'Miele@home and the app',sub:'Optional Wi-Fi control',initial:{},
+  return {id:'home',title:'Miele@home and the app',sub:'Optional Wi-Fi control',initial:{dial:'d0',scr:clockNow()},f0:'right',
     intro:'Lets the Miele App see and control the oven. You need the <b>Miele App</b>, a <b>Miele user account</b> and a <b>Wi-Fi</b> network the oven can reach.',
     done:'Connected. Remote control and updates are separate switches in Settings.',
     after:'<p class="note">Wi-Fi uses a little standby power (2 W at most when networked). <b>Remote control</b> lets the app start and stop cooking. <b>RemoteUpdate</b> downloads updates automatically but only installs them when you start it. Do not switch the oven off during an update.</p>',
     steps:[
-      st('Get the app and account','Install the Miele App and create or sign in to your Miele account on your phone.',{next:'Done'}),
-      st('Start setup on the oven','Dial at 0, touch '+K.set+', choose <b>Miele@home</b>, then <b>Set up</b>.',{next:'Started'}),
-      st('Follow the app','The app guides you to connect the oven to your Wi-Fi and to your account. Keep the phone near the oven.',{next:'Connected'}),
-      st('Check the connection','Back in <b>Miele@home</b>, <b>Connection status</b> shows whether it worked. If not, try <b>Set up again</b>.',{next:'Done',hint:'<b>Reset</b> clears the connection. <b>Deactivate</b> switches Wi-Fi off but keeps it set up.'})
+      info('Get the app and account','Install the Miele App and create or sign in to your Miele account on your phone.',{next:'Done'}),
+      pr('Open Settings','Dial at 0, then touch '+K.set+'.','set',{after:P({scr:'Language',mi:'Language'})}),
+      sel('Choose Miele@home','Turn the '+K.sel+' to <b>Miele@home</b> and touch '+K.ok+'.','mi',SETN,'Language','Miele@home',{during:s=>{s.scr=s.mi;},after:P({scr:'Set up'}),hint:SELHINT}),
+      pr('Start the set-up','Choose <b>Set up</b> and touch '+K.ok+'.','ok',{after:P({scr:'Use the app'})}),
+      info('Follow the app','The app guides you to connect the oven to your Wi-Fi and to your account. Keep the phone near the oven.',{next:'Connected'}),
+      info('Check the connection','Back in <b>Miele@home</b>, <b>Connection status</b> shows whether it worked. If not, try <b>Set up again</b>.',{next:'Done',hint:'<b>Reset</b> clears the connection. <b>Deactivate</b> switches Wi-Fi off but keeps it set up.'})
     ]};
 }
 
@@ -995,10 +1325,28 @@ const Player=(function(){
   function curVal(k){const st=S.steps[k]; return stateAt(k)[st.adjust.key];}
   function mainBtns(st){
     if(!st) return [[],[]];
-    if(st.adjust&&st.adjust.auto) return [st.adjust.btns,[]];
+    if(st.adjust){
+      const a=st.adjust, cur=curVal(i);
+      if(cur!==a.target){
+        const o=a.opts, ci=Math.max(0,o.indexOf(cur)), ti=o.indexOf(a.target);
+        const up=a.clamp?ti>ci:((ti-ci+o.length)%o.length)<=o.length/2;
+        const b=up?a.btns[0]:(a.btns[1]||a.btns[0]);
+        return [[b],a.btns.filter(x=>x!==b)];
+      }
+      if(a.auto) return [[],[]];
+    }
     const n=need(st).filter(id=>!got[id]);
     return [n,(st.alt||[]).concat([])];
   }
+  const DIALID=/^(d[a-z0-9]*|knob)$/;
+  function focusFor(st){
+    if(st.f) return st.f;
+    if(st.adjust) return 'right';
+    const n=need(st).concat(st.alt||[]);
+    if(n.length) return n.some(x=>DIALID.test(x))?'dial':'right';
+    return null;
+  }
+  const fmtVal=(k,v)=>k==='h'?String(v):k==='m'?pad2(v):k==='t'?v+' °C':k==='dur'?fdur(v):k==='sec'?fms(v):k==='lv'?'Level '+v:String(v);
   function setLive(v){live[i]=v; draw(false);}
   function adj(btnId){
     const st=S.steps[i]; if(!st||!st.adjust) return false; const a=st.adjust;
@@ -1015,7 +1363,11 @@ const Player=(function(){
     if(mode!=='try'||i>=S.steps.length) return;
     const st=S.steps[i];
     if(st.adjust&&adj(id)) return;
+    if(id==='knob'){ rep.shake('knob'); hint('The dial turns when you tap a <b>symbol</b> on the panel. Tap the one you want, or the <b>0</b>.','warn'); return; }
     const n=need(st), alt=st.alt||[];
+    if(st.adjust&&!st.adjust.auto&&n.indexOf(id)>-1&&curVal(i)!==st.adjust.target){
+      rep.shake(id); hint('Turn the selector until the display shows <b>'+esc(fmtVal(st.adjust.key,st.adjust.target))+'</b>, then touch OK.','warn'); return;
+    }
     if(n.length&&(n.indexOf(id)>-1||alt.indexOf(id)>-1)){
       if(n.length>1){
         if(n.indexOf(id)<0){rep.shake(id);return;}
@@ -1049,13 +1401,15 @@ const Player=(function(){
       renderList(); return;
     }
     const st=S.steps[i], s=stateAt(i);
+    const ff=focusFor(st); if(ff&&rep.foc!==ff) rep.focus(ff);
     rep.render(s);
     const mb=mainBtns(st); rep.hl(mb[0],mb[1]);
     const a=st.adjust; let target='';
     if(a){const cv=curVal(i); target='<div class="hint ok" style="margin-top:10px">Target: <b>'+esc(fmtVal(a.key,a.target))+'</b> &nbsp;·&nbsp; showing: <b>'+esc(fmtVal(a.key,cv))+'</b></div>';}
     const multi=need(st).length>1;
     const hold=st.hold?'<div class="hint" style="margin-top:10px">⏱ '+(multi?'Press together and hold for ':'Hold for ')+'<b>'+st.hold+' seconds</b>.</div>':(multi?'<div class="hint" style="margin-top:10px">Press these <b>together</b> on the machine.</div>':'');
-    const dsp=st.disp?'<div class="disp" aria-label="Display shows"><small>Display shows</small>'+esc(st.disp)+'</div>':'';
+    const dtxt=(rep.foc==='dial'&&s.scr)?String(s.scr).replace(/[{}]/g,''):'';
+    const dsp=dtxt?'<div class="disp" aria-label="Display shows"><small>Display shows</small>'+esc(dtxt)+'</div>':'';
     const extra=st.hint?'<div class="hint '+(st.hintClass||'')+'">'+st.hint+'</div>':'';
     const tryMode=mode==='try';
     let ctl='<div class="p-ctl">';
@@ -1078,11 +1432,13 @@ const Player=(function(){
     const my=++token; playing=true; if(i>=S.steps.length){i=0;live={};finished=false;got={};} draw(false);
     while(my===token&&i<S.steps.length){
       const st=S.steps[i]; await sleep(1300); if(my!==token) return;
-      if(st.adjust){
-        const a=st.adjust,o=a.opts; let idx=o.indexOf(curVal(i)); if(idx<0)idx=0; const t=o.indexOf(a.target);
-        const n=o.length; const fwd=(t-idx+n)%n; const steps=fwd;
-        for(let k=0;k<steps&&my===token;k++){
-          idx=(idx+1)%n; rep.press(a.btns[0]); setLive(o[idx]); await sleep(750);
+      if(st.adjust&&!st.adjust.auto||st.adjust&&st.adjust.auto){
+        const a=st.adjust,o=a.opts; let idx=Math.max(0,o.indexOf(curVal(i))); const t=o.indexOf(a.target);
+        const n=o.length; let up=a.clamp?t>=idx:((t-idx+n)%n)<=n/2;
+        const cnt=a.clamp?Math.abs(t-idx):(up?(t-idx+n)%n:(idx-t+n)%n);
+        const gap=cnt>10?70:cnt>4?280:620;
+        for(let k=0;k<cnt&&my===token;k++){
+          idx=a.clamp?idx+(up?1:-1):(idx+(up?1:-1)+n)%n; rep.press(up?a.btns[0]:(a.btns[1]||a.btns[0])); setLive(o[idx]); await sleep(gap);
         }
         if(my!==token) return; await sleep(450);
       }
@@ -1108,7 +1464,7 @@ const Player=(function(){
     $('#p-intro').innerHTML=S.intro||'';
     $('#p-m-show').classList.toggle('on',mode==='show'); $('#p-m-try').classList.toggle('on',mode==='try');
     el().classList.add('on'); el().removeAttribute('aria-hidden'); document.body.style.overflow='hidden';
-    $('.p-scroll',el()).scrollTop=0; draw(false);
+    $('.p-scroll',el()).scrollTop=0; rep.focus(S.f0||'right',true); draw(false);
     if(mode==='show') play();
   }
   function close(){ token++; playing=false; el().classList.remove('on'); el().setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
@@ -1122,8 +1478,8 @@ const Player=(function(){
 /* ============ APP ============ */
 let curTab='start', fuseSearch=null, fuseTr=null, searchIndex=[];
 const toast=(m,ms)=>{const t=$('#toast'); t.textContent=m; t.classList.add('on'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('on'),ms||2600);};
-const QUICK={fanplus:'Everyday baking and roasting, several shelves',intbake:'Cakes with moist toppings',ecofan:'Small, quick jobs, saves energy',conv:'Traditional recipes, delicate bakes, sirloin and fillet',booster:'Fast pre-heat only, not for cooking',airfry:'Crisp chips and snacks, single layer',fullgrill:'Flat thin cuts, toast, browning tops',fangrill:'Thicker grilled food, chicken, sausages',bottom:'Listed in the manual but not explained',auto:'Guided recipes on the display',pyro:'Self-cleaning'};
-const MORDER=['fanplus','intbake','ecofan','conv','booster','airfry','fullgrill','fangrill','bottom','auto','pyro'];
+const QUICK={fanplus:'Everyday baking and roasting, several shelves',intbake:'Cakes with moist toppings',ecofan:'Small, quick jobs, saves energy',conv:'Traditional recipes, delicate bakes, sirloin and fillet',booster:'Fast pre-heat only, not for cooking',airfry:'Crisp chips and snacks, single layer',fullgrill:'Flat thin cuts, toast, browning tops',fangrill:'Thicker grilled food, chicken, sausages',auto:'Guided recipes on the display',pyro:'Self-cleaning'};
+const MORDER=['fanplus','intbake','ecofan','conv','booster','airfry','fullgrill','fangrill','auto','pyro'];
 const modeById=id=>MODES.filter(m=>m.id===id)[0];
 const recT=id=>FN[id].rec?FN[id].rec+' °C':'—';
 
@@ -1208,6 +1564,55 @@ function buildStart(){
   ];
   $('#tiles').innerHTML=tiles.map(t=>'<button class="tile '+(t.cls||'')+'" data-tile="'+t.id+'"><span class="ti">'+svgI(t.icon)+'</span><b>'+t.t+'</b><small>'+t.s+'</small></button>').join('');
   $$('[data-tile]').forEach(b=>b.onclick=()=>{const id=b.dataset.tile; if(id==='modes'||id==='tips') showTab(id); else launch(id,'try');});
+  buildStage();
+}
+
+/* ---- the oven on the Start tab ---- */
+let startRep=null;
+const dialScr=id=>{
+  const ms=DMODE[id]; if(!ms) return clockNow();
+  const f=FN[ms[0]]; return id==='dother'?'Booster':id==='dpyro'?'Pyrolytic':id==='dauto'?'Auto':(f.rec?f.rec+' °C':f.n);
+};
+function ctlHTML(id){
+  let h='',btns='';
+  const ms=DMODE[id];
+  if(ms){
+    const d=DBY[id];
+    h='<b class="t">'+esc(d.n)+(ms.length>1?' (two functions)':'')+'</b>';
+    ms.forEach(mid=>{const m=modeById(mid),f=FN[mid]; h+='<div style="margin-top:4px">'+(ms.length>1?'<b>'+esc(f.n)+'.</b> ':'')+esc(m.does)+(f.rec?' <span class="note">Starts at '+f.rec+' °C.</span>':'')+'</div>'; btns+='<button class="btn sm" data-mode="'+mid+'">'+esc(f.n)+': best for…</button> ';});
+  } else {
+    const c=CTL_INFO[id]; if(!c) return '';
+    h='<b class="t">'+esc(c.name)+'</b>'+esc(c.does)+(c.home?'<div class="note" style="margin-top:4px">'+esc(c.home)+'</div>':'');
+    if(c.go) btns='<button class="btn sm primary" data-go="'+c.go+'">'+svgI('play')+' '+esc(c.goL)+'</button>';
+  }
+  return h+(btns?'<div class="row" style="margin-top:8px;flex-wrap:wrap;gap:6px">'+btns+'</div>':'');
+}
+function showCtl(id){
+  const cap=$('#part-cap'); cap.innerHTML=ctlHTML(id);
+  $$('[data-mode]',cap).forEach(b=>b.onclick=()=>modeSheet(b.dataset.mode));
+  $$('[data-go]',cap).forEach(b=>b.onclick=()=>launch(b.dataset.go,'try'));
+  if(window.gsap) gsap.fromTo(cap,{y:6,opacity:.4},{y:0,opacity:1,duration:.25});
+}
+function buildStage(){
+  const cap=$('#part-cap'), back=$('#stage-back'), chips=$('#stage-chips');
+  const capDefault='<span class="note">Tap the control panel to zoom in. Tap the handle or the window to learn about them.</span>';
+  const capZoom='<span class="note">Tap any symbol on the dial, a sensor under the display, or the selector, to see what it does.</span>';
+  const CH=[['dial','Dial'],['screen','Screen and sensors'],['sel','Selector'],['all','Whole panel']];
+  chips.innerHTML=CH.map(c=>'<button class="chip" data-f="'+c[0]+'">'+c[1]+'</button>').join('');
+  $$('.chip',chips).forEach(b=>b.onclick=()=>startRep.focus(b.dataset.f));
+  cap.innerHTML=capDefault;
+  startRep=createReplica($('#start-rep'),{stage:true,state:baseState(),
+    onTap:id=>{
+      if(DBY[id]){startRep.render(Object.assign({},startRep.state,{dial:id,scr:dialScr(id)}));}
+      showCtl(id==='selL'||id==='selR'?'sel':id);
+    },
+    onFocus:f=>{$$('.chip',chips).forEach(b=>b.classList.toggle('sel',b.dataset.f===f));},
+    onZoom:z=>{back.style.display=z?'':'none'; chips.hidden=!z; $('#stage-title').textContent=z?'Your control panel':'Your oven'; cap.innerHTML=z?capZoom:capDefault;
+      if(z) $$('.chip',chips).forEach(b=>b.classList.toggle('sel',b.dataset.f==='dial')); else startRep.render(baseState());},
+    onPart:k=>{const p=PARTS[k]; if(!p) return;
+      cap.innerHTML='<b class="t">'+p.t+'</b>'+p.d;
+      if(window.gsap) gsap.fromTo(cap,{y:6,opacity:.4},{y:0,opacity:1,duration:.25});}});
+  back.onclick=()=>startRep.zoom(false);
 }
 
 /* ---- search ---- */
@@ -1218,6 +1623,7 @@ function buildSearchIndex(){
   DISHES.forEach(d=>searchIndex.push({k:'dish',title:d.f,sub:FN[d.m].n+', '+d.t+' °C, '+d.time,kw:CATS[d.c],go:()=>{showTab('modes');showMode('pick');pickQ=d.f.split(' (')[0];$('#dish-q').value=pickQ;pickCat=-1;renderPick();}}));
   MESSAGES.forEach(m=>searchIndex.push({k:'fix',title:m.q,sub:m.a.slice(0,80),kw:'problem message fault error trouble '+m.q,go:()=>{showTab('help');const q=$('#tr-q');q.value=m.q;q.dispatchEvent(new Event('input'));$('#trouble').scrollIntoView({behavior:'smooth'});}}));
   TIPS.forEach(t=>searchIndex.push({k:'tips',title:t.h,sub:t.items[0].slice(0,80),kw:t.items.join(' '),go:()=>{showTab('tips');const c=$('[data-tip="'+t.h+'"]');if(c){c.open=true;c.scrollIntoView({behavior:'smooth'});}}}));
+  Object.keys(CTL_INFO).forEach(id=>{const c=CTL_INFO[id]; if(id==='knob') return; searchIndex.push({k:'control',title:c.name,sub:c.does.slice(0,80),kw:'button control panel sensor '+c.name,go:()=>{showTab('start',true);startRep.zoom(true,true);showCtl(id);$('#start-rep').scrollIntoView({behavior:'smooth',block:'center'});}});});
   searchIndex.push({k:'help',title:'Settings map',sub:'Where every setting lives',kw:'settings menu volume brightness units language cooling fan demo mode factory',go:()=>{showTab('help');$('#settings-card').open=true;$('#settings-card').scrollIntoView({behavior:'smooth'});}});
   searchIndex.push({k:'help',title:'Replace the oven lamp',sub:'Halogen G9, 25 W',kw:'light bulb lamp halogen replace',go:()=>{showTab('help');const q=$('#tr-q');q.value='oven light';q.dispatchEvent(new Event('input'));$('#trouble').scrollIntoView({behavior:'smooth'});}});
   if(window.Fuse) fuseSearch=new Fuse(searchIndex,{keys:[{name:'title',weight:.5},{name:'kw',weight:.35},{name:'sub',weight:.15}],threshold:.36,ignoreLocation:true,minMatchCharLength:2});
@@ -1267,6 +1673,7 @@ function tour(){
   const dr=d({showProgress:true,allowClose:true,popoverClass:'ac-tour',steps:[
     {element:'#search-in',popover:{title:'Search anything',description:'Type “clock”, “chicken”, “grill” or “pyrolytic”.'}},
     {element:'#tiles',popover:{title:'Quick jobs',description:'The four things you will most likely need.'}},
+    {element:'#start-rep',popover:{title:'Your oven',description:'Tap the control panel to zoom in, then tap the dial symbols, sensors and selector to see what each one does.'}},
     {element:'#tab-modes',popover:{title:'Modes',description:'What each oven function does, and a “what am I cooking?” picker with temperature, time and shelf.'}},
     {element:'#tab-how',popover:{title:'How to',description:'Step-by-step walkthroughs, including resetting the clock.'}},
     {element:'#tab-tips',popover:{title:'Tips',description:'Baking, roasting, grilling, AirFry, shelves, energy and safety.'}},
