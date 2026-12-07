@@ -43,7 +43,9 @@ const GUIDES=[
   {href:'aircon/',title:'Aircon controller',desc:'Clock, timers, lights and error codes on the Samsung wired controller.',color:'#1f6fb5',
    icon:'<path d="M3 8h18v6H3z"/><path d="M7 11h6"/><path d="M7 18c0 1.5-1 1.5-1 3M12 18c0 1.5-1 1.5-1 3M17 18c0 1.5-1 1.5-1 3"/>'},
   {href:'espresso/',title:'Espresso machine',desc:'Lights, shot programming, cleaning and descaling for the Breville Bambino Plus.',color:'#8a4510',
-   icon:'<path d="M5 9h11v5a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5z"/><path d="M16 11h2a2.5 2.5 0 0 1 0 5h-2"/><path d="M8 3c1 1-1 2 0 3M12 3c1 1-1 2 0 3"/>'}
+   icon:'<path d="M5 9h11v5a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5z"/><path d="M16 11h2a2.5 2.5 0 0 1 0 5h-2"/><path d="M8 3c1 1-1 2 0 3M12 3c1 1-1 2 0 3"/>'},
+  {href:'oven/',title:'Oven',desc:'What each mode is for, resetting the clock, cooking tips and cleaning for the Miele H 2861 BP.',color:'#b3361b',
+   icon:'<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M3.5 8.5h17"/><rect x="7" y="11.5" width="10" height="6" rx="1.5"/><path d="M7 6h.01M10 6h.01"/>'}
 ];
 const chev='<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
 document.getElementById('list').innerHTML=GUIDES.map(g=>'<a class="card" href="'+g.href+'" style="--c:'+g.color+'"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">'+g.icon+'</svg></span><span><b>'+g.title+'</b><span class="d">'+g.desc+'</span></span>'+chev+'</a>').join('');

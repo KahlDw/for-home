@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#b3361b">
+<title>Oven Guide: Miele H 2861 BP</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.0.20/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.20/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.css">
+<style>
+:root{
+  --bg:#f2f5f3;--card:#fff;--ink:#13201a;--mute:#5a6a62;--line:#dde5e0;--accent:#b3361b;--accent-soft:#fbe7e1;--accent-ink:#fff;
+  --ok:#12803c;--ok-bg:#e2f5e9;--warn:#a85a05;--warn-bg:#fdf0d8;--bad:#c42b2b;--bad-bg:#fde6e6;--info-bg:#eaf1fb;
+  --shadow:0 1px 2px rgba(10,30,20,.06),0 10px 28px rgba(10,30,20,.07);
+  --lcd:#cfd5c8;--lcd-ink:#1b2217;--btn:#fbfbfa;--btn-line:#c9cfcb;--panel:#eceeeb;--bezel:#2b2f2d;--print-ink:#000;
+  --r-every:#12803c;--r-setup:#0a63e0;--r-duct:#8a8f8c;--r-erv:#8a4fd1;
+  --tab-h:64px;
+}
+[data-theme=dark]{
+  --bg:#0e1411;--card:#17201b;--ink:#e7f0eb;--mute:#9bafa4;--line:#27342d;--accent:#ff8f73;--accent-soft:#3d1a14;--accent-ink:#1f0a05;
+  --ok:#4ed17f;--ok-bg:#12301f;--warn:#f0b254;--warn-bg:#352612;--bad:#ff7b7b;--bad-bg:#3a1717;--info-bg:#15222f;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.35);
+  --r-every:#4ed17f;--r-setup:#6aaeff;--r-duct:#7d8883;--r-erv:#c39bff;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Variable",Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{line-height:1.2;margin:0}
+h2{font-size:1.35rem;letter-spacing:-.01em}
+h3{font-size:1.05rem}
+p{margin:.4em 0}
+a{color:var(--accent)}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}
+kbd{display:inline-block;padding:.05em .45em;border:1px solid var(--btn-line);border-bottom-width:2px;border-radius:7px;background:var(--btn);color:#1a221e;font-size:.88em;font-weight:600;white-space:nowrap}
+[hidden]{display:none!important}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:10px 14px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.brand>div:last-child{min-width:0}
+.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#a8231a,#e0603f);display:grid;place-items:center;color:#fff;flex:none}
+.brand b{display:block;font-size:.98rem;letter-spacing:-.01em}
+.brand small{display:block;color:var(--mute);font-size:.76rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;flex:none}
+.iconbtn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* tabs */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(5,1fr);height:var(--tab-h);padding-bottom:env(safe-area-inset-bottom);background:var(--card);border-top:1px solid var(--line)}
+.tab{border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mute);font-size:.72rem;font-weight:600;position:relative}
+.tab svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tab[aria-selected=true]{color:var(--accent)}
+.tab[aria-selected=true]::before{content:"";position:absolute;top:0;left:28%;right:28%;height:3px;border-radius:0 0 4px 4px;background:var(--accent)}
+.tab .dot{position:absolute;top:8px;right:calc(50% - 20px);width:9px;height:9px;border-radius:50%;background:var(--bad);display:none}
+
+main{max-width:1040px;margin:0 auto;padding:14px 14px calc(var(--tab-h) + 30px)}
+.view{display:none}
+.view.on{display:block}
+.stack>*+*{margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+.card.flat{box-shadow:none}
+.eyebrow{font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.lede{color:var(--mute);margin-top:4px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.spacer{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:3px 10px;font-size:.78rem;font-weight:650;background:var(--accent-soft);color:var(--accent)}
+.pill.ok{background:var(--ok-bg);color:var(--ok)} .pill.warn{background:var(--warn-bg);color:var(--warn)} .pill.bad{background:var(--bad-bg);color:var(--bad)} .pill.gray{background:var(--line);color:var(--mute)} .pill.erv{background:color-mix(in srgb,var(--r-erv) 16%,transparent);color:var(--r-erv)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:13px;border:1px solid var(--line);background:var(--card);padding:10px 15px;font-weight:650;min-height:44px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent}
+.btn.danger{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:.9rem;border-radius:11px}
+.btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* search */
+.search{position:relative}
+.search input{width:100%;padding:13px 14px 13px 44px;border-radius:15px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;box-shadow:var(--shadow)}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;stroke:var(--mute);fill:none;stroke-width:2;stroke-linecap:round}
+.results{margin-top:8px;display:grid;gap:6px}
+.res{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:13px;padding:10px 12px;width:100%}
+.res b{display:block}.res small{color:var(--mute)}
+
+/* tiles */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:14px;box-shadow:var(--shadow);min-height:112px}
+.tile .ti{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.tile .ti svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tile b{font-size:1rem;line-height:1.2}
+.tile small{color:var(--mute);line-height:1.3}
+.tile.t-warn .ti{background:var(--warn-bg);color:var(--warn)} .tile.t-bad .ti{background:var(--bad-bg);color:var(--bad)} .tile.t-ok .ti{background:var(--ok-bg);color:var(--ok)}
+
+/* replica */
+.rep-wrap{background:linear-gradient(180deg,#e9e6e2,#dedad5);border-radius:22px;padding:10px;border:1px solid var(--line)}
+[data-theme=dark] .rep-wrap{background:linear-gradient(180deg,#2a2420,#1e1a17)}
+svg.rep{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:10px 2px 2px}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;font-size:.84rem;font-weight:600}
+.chip i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.chip[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.chip.sel{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+/* sheet */
+.scrim{position:fixed;inset:0;background:rgba(5,15,10,.45);z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:70;max-height:82vh;overflow:auto;background:var(--card);border-radius:24px 24px 0 0;padding:10px 18px calc(24px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(0,0,0,.3);transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);max-width:640px;margin:0 auto}
+.sheet.on{transform:none}
+.sheet .grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 12px}
+.sheet h3{font-size:1.25rem}
+.kv{display:grid;gap:10px;margin-top:12px}
+.kv div{background:var(--bg);border-radius:12px;padding:10px 12px}
+.kv small{display:block;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);font-weight:700;margin-bottom:2px}
+
+/* player */
+.player{position:fixed;inset:0;z-index:80;background:var(--bg);display:flex;flex-direction:column;transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+.player.on{transform:none;visibility:visible}
+.p-top{display:flex;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--card)}
+.p-top .t{flex:1;min-width:0}
+.p-top b{display:block;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-top small{color:var(--mute);display:block}
+.seg2{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.seg2 button{border:0;background:none;padding:8px 11px;font-weight:650;font-size:.85rem;color:var(--mute)}
+.seg2 button.on{background:var(--accent);color:var(--accent-ink)}
+.p-scroll{flex:1;overflow:auto;padding:10px 12px 24px;max-width:760px;width:100%;margin:0 auto}
+.p-replica{position:sticky;top:-2px;z-index:5;background:var(--bg);padding:2px 0 8px}
+.p-replica svg.rep{max-height:44vh}
+.p-progress{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin:2px 0 12px}
+.p-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#e0603f);border-radius:9px;transition:width .35s}
+.p-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+.p-card .num{font-size:.78rem;font-weight:700;color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+.p-card h3{font-size:1.2rem;margin:4px 0 6px}
+.p-card .say{font-size:1.02rem}
+.p-card .say b{background:var(--accent-soft);color:var(--accent);padding:0 .3em;border-radius:6px}
+.hint{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--info-bg);font-size:.92rem}
+.hint.warn{background:var(--warn-bg)} .hint.bad{background:var(--bad-bg)} .hint.ok{background:var(--ok-bg)}
+.p-ctl{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.p-ctl .spacer{flex:1}
+.p-all{margin-top:12px;font-size:.92rem}
+.p-all summary{cursor:pointer;font-weight:650;color:var(--mute)}
+.p-all ol{padding-left:22px;margin:8px 0}
+.p-all li{padding:2px 0;color:var(--mute)} .p-all li.cur{color:var(--ink);font-weight:650} .p-all li.done{text-decoration:line-through;opacity:.6}
+.donebox{text-align:center;padding:8px}
+.donebox .big{font-size:2.4rem}
+
+/* how-to */
+.tasks{display:grid;gap:10px}
+.task{display:flex;gap:12px;align-items:center;text-align:left;width:100%;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow)}
+.task .ti{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);flex:none}
+.task .ti svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.task b{display:block}.task small{color:var(--mute)}
+.task.danger .ti{background:var(--bad-bg);color:var(--bad)}
+.form{display:grid;gap:12px;margin-top:12px}
+.form label{display:grid;gap:5px;font-weight:650;font-size:.9rem}
+.form select,.form input[type=time],.form input[type=number]{padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;min-height:44px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.days{display:flex;gap:6px;flex-wrap:wrap}
+.days button{width:44px;height:44px;border-radius:13px;border:1px solid var(--line);background:var(--bg);font-weight:700}
+.days button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+table.t{width:100%;border-collapse:collapse;font-size:.9rem}
+table.t th,table.t td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+table.t th{font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--mute)}
+.plan td:first-child{white-space:nowrap}
+
+/* status */
+.state-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.light{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:14px}
+.light .bulb{width:14px;height:14px;border-radius:50%;margin-top:6px;flex:none;box-shadow:0 0 0 4px color-mix(in srgb,currentColor 18%,transparent)}
+.light.g{background:var(--ok-bg);color:var(--ok)} .light.a{background:var(--warn-bg);color:var(--warn)} .light.r{background:var(--bad-bg);color:var(--bad)}
+.light .bulb{background:currentColor}
+.light div{color:var(--ink)}
+.light>div>b:first-child{display:block}
+.code{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;text-align:left;width:100%}
+.code .h{display:flex;gap:10px;align-items:center}
+.code .c{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:700;font-size:1.02rem;min-width:62px}
+.code .b{margin-top:8px;font-size:.93rem;display:none}
+.code[aria-expanded=true] .b{display:block}
+.codes{display:grid;gap:8px;margin-top:10px}
+
+/* ring */
+.ring{--p:0;width:92px;height:92px;border-radius:50%;background:conic-gradient(var(--c,var(--ok)) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center;flex:none}
+.ring i{width:72px;height:72px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:1.25rem;text-align:center;line-height:1.05}
+.ring i small{display:block;font-size:.64rem;font-weight:600;color:var(--mute)}
+
+.toast{position:fixed;left:50%;bottom:calc(var(--tab-h) + 16px);transform:translate(-50%,20px);background:#14201a;color:#fff;padding:10px 16px;border-radius:13px;z-index:120;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;font-size:.92rem}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.note{font-size:.88rem;color:var(--mute)}
+.warnbox{border-left:4px solid var(--warn);background:var(--warn-bg);padding:10px 12px;border-radius:0 12px 12px 0;font-size:.92rem}
+.srcs li{margin:4px 0;font-size:.9rem}
+details.card>summary{cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:center;gap:8px}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::after{content:"+";margin-left:auto;font-size:1.3rem;color:var(--mute)}
+details.card[open]>summary::after{content:"–"}
+
+@media(min-width:900px){
+  main{padding-bottom:40px}
+  .tabs{position:sticky;top:57px;bottom:auto;grid-template-columns:repeat(5,max-content);gap:6px;justify-content:center;height:auto;padding:8px;border:0;background:transparent;z-index:25}
+  .tab{flex-direction:row;gap:8px;padding:9px 16px;border-radius:99px;font-size:.9rem}
+  .tab[aria-selected=true]{background:var(--accent-soft)} .tab[aria-selected=true]::before{display:none}
+  .tiles{grid-template-columns:repeat(4,1fr)}
+  .two{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}
+  .toast{bottom:24px}
+  .p-replica svg.rep{max-height:50vh}
+}
+@media(prefers-reduced-motion:reduce){*:not(.led):not(.led *):not(.bar):not(.bar *):not(.zhint){animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media print{
+  :root{--bg:#fff;--card:#fff;--ink:#000;--line:#bbb;--mute:#333}
+  .top,.tabs,.toast,.scrim,.sheet,.player,.no-print,.rep-wrap{display:none!important}
+  .view{display:none!important}.view.print-on,#cheat{display:block!important}
+  body{font-size:11pt}.card{box-shadow:none;break-inside:avoid}
+}
+
+#cheat{display:none;max-width:800px;margin:0 auto;padding:20px}
+@media print{#cheat{display:block!important}}
+.ac-tour{border-radius:16px!important}
+
+/* ---- espresso panel replica (brushed stainless drawing) ---- */
+.rep{--led:#ffae2b;--ledhi:#ffe7a3;--ink:#2f3338;--hl:#e8590c}
+[data-theme=dark] .rep{--hl:#ffb347}
+.rep .edge{fill:none;stroke:#7a8188;stroke-width:2}
+.rep .ink{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.rep .ink circle{fill:none}
+.rep .lab{fill:var(--ink);font:700 23px Inter,system-ui,sans-serif;letter-spacing:.09em;pointer-events:none}
+.rep .lab.sm{font-size:19px;letter-spacing:.08em}
+.rep .dig{fill:var(--ink);font:700 21px Inter,system-ui,sans-serif;pointer-events:none}
+.rep .well{fill:#121418;stroke:rgba(0,0,0,.5);stroke-width:2}
+.rep .wellhi{fill:#fff;opacity:.8}
+.rep .track{fill:none;stroke:#2d3136;stroke-width:9}
+.rep .seg{fill:#2b2f34;stroke:#3c4147;stroke-width:1.5}
+.rep .lit,.rep .bl{opacity:0}
+.rep .led .lit{fill:none;stroke:var(--led);stroke-width:9}
+.rep .led .bl{fill:none;stroke:var(--led);stroke-width:20;--o:.8}
+.rep .bar .bl{fill:var(--led);--o:.85}
+.rep .led.on .lit,.rep .bar.on .lit{opacity:1}
+.rep .led.on .bl,.rep .bar.on .bl{opacity:.8}
+.rep .led.fl .lit,.rep .led.fl .bl,.rep .led.fa .lit,.rep .led.fa .bl,.rep .bar.fl .lit,.rep .bar.fl .bl{animation:fo 1s step-end infinite}
+.rep .led.fb .lit,.rep .led.fb .bl{animation:fo2 1s step-end infinite}
+.rep .bar.sw .lit,.rep .bar.sw .bl{animation:fs 1.2s step-end infinite}
+.rep .bar.sw.r1 .lit,.rep .bar.sw.r1 .bl{animation-delay:.3s}
+.rep .bar.sw.r2 .lit,.rep .bar.sw.r2 .bl{animation-delay:.6s}
+@keyframes fo{0%{opacity:var(--o,1)}50%{opacity:0}}
+@keyframes fo2{0%{opacity:0}50%{opacity:var(--o,1)}}
+@keyframes fs{0%{opacity:var(--o,1)}25%{opacity:0}}
+.rep .hit{fill:transparent}
+.rep .btn{cursor:pointer;outline:none}
+.rep .btn .cap{transform-box:fill-box;transform-origin:center}
+.rep .btn.pressed .cap{animation:press .22s ease-out}
+@keyframes press{0%{transform:scale(.92)}100%{transform:scale(1)}}
+.rep .hlring{fill:none;stroke:var(--hl);stroke-width:7;opacity:0;pointer-events:none}
+.rep .btn.hl .hlring{opacity:1;animation:hlp 1.1s ease-in-out infinite}
+.rep .btn.hl2 .hlring{opacity:.85;stroke-width:5;stroke-dasharray:12 9;animation:hlp 1.4s ease-in-out infinite}
+.rep .btn:focus-visible .hlring{opacity:1;stroke:var(--accent);stroke-dasharray:none}
+@keyframes hlp{50%{opacity:.3}}
+.rep .btn.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.rep .hs{fill:transparent;stroke:transparent;stroke-width:3;cursor:pointer}
+.rep .hs:hover,.rep .hs:focus-visible,.rep .hs.sel{stroke:var(--hl);fill:color-mix(in srgb,var(--hl) 14%,transparent);outline:none}
+/* machine stage */
+.stage-host{height:380px;transition:height .56s cubic-bezier(.4,0,.2,1);overflow:hidden;border-radius:14px}
+svg.rep.stage{height:100%;width:100%}
+.rep.stage:not(.zoomed) .pg{pointer-events:none}
+.rep .mhs{fill:transparent;cursor:pointer;outline:none}
+.rep .mhs:hover,.rep .mhs:focus-visible{fill:color-mix(in srgb,var(--hl) 12%,transparent);stroke:var(--hl);stroke-width:2.5;stroke-dasharray:7 6}
+.rep .zhint{fill:none;stroke:var(--hl);stroke-width:3;stroke-dasharray:8 7;animation:zh 1.6s ease-in-out infinite;pointer-events:none}
+@keyframes zh{50%{opacity:.2}}
+.rep.zoomed .mhsg,.rep.zoomed .zhint{display:none}
+.stage-bar{display:flex;align-items:center;gap:8px;min-height:36px}
+.part-cap{margin-top:10px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.part-cap b.t{display:block;margin-bottom:2px}
+.legend-row{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}
+.legend-row:first-child{border-top:0}
+.legend-row .dot{width:12px;height:12px;border-radius:50%;margin-top:6px;flex:none}
+.legend-row .dot.g{background:var(--ok)}.legend-row .dot.a{background:var(--warn)}.legend-row .dot.r{background:var(--bad)}
+.legend-row b{display:block}
+.legend-row small{color:var(--mute)}
+.dial ul{margin:8px 0 0;padding-left:20px}
+.task .pill{white-space:nowrap}
+.rep-wrap{max-width:640px;margin-left:auto;margin-right:auto}
+
+/* ---- oven additions ---- */
+#player .seg2,#p-replica{display:none!important}
+.p-card .say{font-size:1.04rem}
+.disp{margin-top:12px;padding:10px 14px;border-radius:12px;background:var(--lcd);color:var(--lcd-ink);font:600 1.5rem/1.2 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.04em;text-align:center}
+.disp small{display:block;font:600 .68rem/1.4 "Inter Variable",Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.65;margin-bottom:2px}
+.seg2.wide{display:flex;width:100%}
+.seg2.wide button{flex:1;padding:11px 8px;font-size:.92rem}
+.seg2.wide button.on{background:var(--accent);color:var(--accent-ink)}
+.bl{margin:0;padding-left:20px}
+.bl li{margin:5px 0}
+.bl.wo li::marker{color:var(--warn)}
+.mi{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--mc,#b3361b) 14%,var(--card));color:var(--mc,#b3361b)}
+.mi svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+[data-theme=dark] .mi{color:color-mix(in srgb,var(--mc,#ff8f73) 55%,#fff)}
+details.mode>summary,details.tipc>summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none}
+.mt{min-width:0}.mt b{display:block}.mt small{display:block;color:var(--mute);line-height:1.3}
+.mk{margin-top:6px;font-size:.88rem;color:var(--mute)}
+details.tipc>summary b{font-size:1.02rem}
+details.tipc .ti{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);flex:none}
+details.tipc .ti svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dish{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px;box-shadow:var(--shadow)}
+.dh{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.dh>b{line-height:1.25;min-width:0}
+.mp{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;border:1px solid color-mix(in srgb,var(--mc) 40%,var(--line));background:color-mix(in srgb,var(--mc) 10%,var(--card));border-radius:99px;padding:4px 10px;font-size:.78rem;font-weight:700;color:var(--ink);flex:none}
+.mp i{width:9px;height:9px;border-radius:50%;background:var(--mc);display:inline-block}
+.dg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.dg span{background:var(--bg);border-radius:10px;padding:6px 8px;font-weight:650;font-size:.92rem;line-height:1.25}
+.dg small{display:block;font-size:.64rem;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);font-weight:700}
+.dn{margin-top:8px;color:var(--mute);font-size:.88rem}
+.tog{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.tog input{width:22px;height:22px;accent-color:var(--accent);flex:none}
+.tog small{display:block;color:var(--mute);line-height:1.3}
+@media(max-width:420px){.dg{grid-template-columns:1fr 1fr}.dh{flex-direction:column}}
+#dish-cats{margin-top:12px}
+.mt small{font-weight:400}
+details.mode>summary .pill{white-space:nowrap}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 8h18"/><rect x="6.5" y="11" width="11" height="7" rx="1.5"/></svg></div>
+    <div><b>Oven Guide</b><small>Miele H 2861 BP</small></div>
+  </div>
+  <button class="iconbtn" id="b-tour" aria-label="Quick tour"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/></svg></button>
+  <button class="iconbtn" id="b-theme" aria-label="Toggle dark mode"></button>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Sections">
+  <button class="tab" role="tab" id="tab-start" data-tab="start" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Start</button>
+  <button class="tab" role="tab" id="tab-modes" data-tab="modes" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/></svg>Modes</button>
+  <button class="tab" role="tab" id="tab-how" data-tab="how" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>How to</button>
+  <button class="tab" role="tab" id="tab-tips" data-tab="tips" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>Tips</button>
+  <button class="tab" role="tab" id="tab-help" data-tab="help" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>Help</button>
+</nav>
+
+<main>
+<!-- ================= START ================= -->
+<section id="view-start" class="view on stack">
+  <div>
+    <div class="eyebrow">Miele H 2861 BP</div>
+    <h2>What do you need to do?</h2>
+    <p class="lede">A plain-English guide to your oven: what each mode is for, how to reset the clock, and cooking tips from the manual.</p>
+  </div>
+  <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="search-in" type="search" placeholder="Search: clock, chicken, grill…" autocomplete="off" aria-label="Search the guide"></div>
+  <div id="results" class="results" style="margin-top:-6px"></div>
+  <div class="tiles" id="tiles"></div>
+  <div class="card">
+    <h3>Your oven at a glance</h3>
+    <div class="kv" style="margin-top:10px">
+      <div><small>Controls</small>A function dial, a display, and four touch sensors under the display: <kbd>≡ Settings</kbd> <kbd>↩ Back</kbd> <kbd>OK</kbd> <kbd>⏲ Timer</kbd>. A rotary selector changes values.</div>
+      <div><small>Shelf levels</small>1 to 5 counted from the bottom, marked on the front frame. FlexiClip runners fit levels 1 to 3.</div>
+      <div><small>Your accessories</small>Universal tray, rack, FlexiClip telescopic runners, grilling and roasting insert, Gourmet baking and AirFry tray.</div>
+    </div>
+    <p class="note" style="margin-top:10px">An illustration of your control panel will be added once I have a photo of the real thing.</p>
+  </div>
+</section>
+
+<!-- ================= MODES ================= -->
+<section id="view-modes" class="view stack">
+  <div>
+    <div class="eyebrow">Oven functions</div>
+    <h2>Which mode, and when?</h2>
+    <p class="lede">Pick what you are cooking, or read how each mode works.</p>
+  </div>
+  <div class="seg2 wide" role="group" aria-label="View"><button id="m-pick" class="on">What am I cooking?</button><button id="m-all">All modes</button></div>
+
+  <div id="pane-pick" class="stack">
+    <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="dish-q" type="search" placeholder="Search dishes: chicken, pizza…" autocomplete="off" aria-label="Search dishes"></div>
+    <div class="legend" id="dish-cats" style="margin-top:0"></div>
+    <label class="tog"><input type="checkbox" id="fc-toggle"><span><b>FlexiClip runners fitted</b><small>Changes the shelf level shown. Take them out if the chart says so.</small></span></label>
+    <div id="dish-list" class="stack"></div>
+    <p class="note">Times and temperatures come from the manual’s cooking charts and recipes. Use the lower temperature first and check at the shortest time.</p>
+  </div>
+
+  <div id="pane-all" class="stack" hidden>
+    <div id="mode-cards" class="stack"></div>
+    <div class="card">
+      <h3>Side by side</h3>
+      <div style="overflow:auto;margin-top:8px"><table class="t"><thead><tr><th>Mode</th><th>Starts at</th><th>Range</th><th>Think of it as</th></tr></thead><tbody id="mode-rows"></tbody></table></div>
+      <p class="note" style="margin-top:8px">Bottom Heat appears in the manual’s function table, but your list of dial positions does not include it. Check your dial.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW TO ================= -->
+<section id="view-how" class="view stack">
+  <div>
+    <div class="eyebrow">Step by step</div>
+    <h2>How do I…?</h2>
+    <p class="lede">Each guide walks you through the steps one at a time. The touch sensors are shown like <kbd>≡ Settings</kbd>.</p>
+  </div>
+  <div id="tasks"></div>
+</section>
+
+<!-- ================= TIPS ================= -->
+<section id="view-tips" class="view stack">
+  <div>
+    <div class="eyebrow">From the manual</div>
+    <h2>Cooking tips</h2>
+    <p class="lede">The practical bits, gathered from the manual’s baking, roasting, grilling and care pages.</p>
+  </div>
+  <div id="tips-list" class="stack"></div>
+  <div class="card">
+    <h3>Cleaning and care</h3>
+    <ul class="bl" id="care-list" style="margin-top:10px"></ul>
+    <div class="row" style="margin-top:12px"><button class="btn primary" onclick="launch('pyro','try')">Pyrolytic clean steps</button></div>
+  </div>
+</section>
+
+<!-- ================= HELP ================= -->
+<section id="view-help" class="view stack">
+  <div>
+    <div class="eyebrow">Good to know</div>
+    <h2>Help and extras</h2>
+  </div>
+
+  <div class="card" id="trouble">
+    <h3>Display messages and problems</h3>
+    <div class="search" style="margin-top:10px"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="tr-q" type="search" placeholder="Display text, e.g. 12:00 or F32" autocomplete="off" aria-label="Search messages"></div>
+    <div class="codes" id="tr-list" style="margin-top:10px"></div>
+  </div>
+
+  <details class="card" id="settings-card">
+    <summary><span class="pill">Settings</span> Where every setting lives</summary>
+    <p class="note" style="margin-top:8px">Dial at 0 or Lighting, then touch <kbd>≡ Settings</kbd>.</p>
+    <div style="overflow:auto"><table class="t"><thead><tr><th>Setting</th><th>What it does</th></tr></thead><tbody id="set-rows"></tbody></table></div>
+  </details>
+
+  <div class="card">
+    <h3>Service</h3>
+    <p>Two-year warranty. Book a visit at www.miele.com.au/service (Australia) or www.miele.co.nz/service (New Zealand). Have the model and serial number ready: the data plate is on the front frame when the door is open.</p>
+  </div>
+
+  <div class="card">
+    <h3>Printable cheat sheet</h3>
+    <p class="note">One page for the cupboard door.</p>
+    <button class="btn" id="b-print">Print or save as PDF</button>
+  </div>
+
+  <div class="card">
+    <h3>Where this came from</h3>
+    <div class="warnbox">Built from Miele’s operating and installation instructions for your oven. Times and temperatures are the manual’s own; use the lower value first and trust your own judgement.</div>
+    <ul class="srcs" id="srcs" style="padding-left:18px"></ul>
+    <p class="note">Gaps: the manual gives no usage advice for Bottom Heat. A drawing of your control panel is on hold until I have a photo. Not an official Miele product.</p>
+  </div>
+</section>
+</main>
+
+<!-- print-only cheat sheet -->
+<section id="cheat">
+  <h2>Oven cheat sheet <small style="font-weight:400">· Miele H 2861 BP</small></h2>
+  <table class="t"><tbody>
+    <tr><td><b>Reset the clock</b></td><td>Display shows 12:00 after a power cut. Dial to 0 → ≡ Settings → Time → Set → hours, OK → minutes, OK.</td></tr>
+    <tr><td><b>Power cut message</b></td><td>Dial to 0 and start the programme again.</td></tr>
+    <tr><td><b>Fan Plus</b></td><td>Everyday baking and roasting, several shelves. Lower temperature than Conventional.</td></tr>
+    <tr><td><b>Conventional Heat</b></td><td>Traditional recipes, delicate sponge, beef sirloin and fillet. Older recipes: 10 °C lower.</td></tr>
+    <tr><td><b>Intensive Bake</b></td><td>Cakes with moist toppings. Not thin biscuits.</td></tr>
+    <tr><td><b>Eco Fan Heat</b></td><td>Small amounts. Up to 30% less energy. Do not open the door.</td></tr>
+    <tr><td><b>AirFry</b></td><td>Single layer, shelf 2, cold oven, turn halfway.</td></tr>
+    <tr><td><b>Full Grill / Fan Grill</b></td><td>Door closed, pre-heat 5 min. Full Grill: flat thin cuts. Fan Grill: thicker food, 220 °C thin, 180–200 °C thick.</td></tr>
+    <tr><td><b>Booster</b></td><td>Fast pre-heat only. Switch function when it beeps. Not for pizza or delicate mixtures.</td></tr>
+    <tr><td><b>Minute minder</b></td><td>⏲ Timer, enter time, OK. Max 59:59.</td></tr>
+    <tr><td><b>System lock</b></td><td>Touch OK for 6 seconds to use the oven when locked.</td></tr>
+    <tr><td><b>Pyrolytic</b></td><td>Remove all accessories including runners. Level 1 light, 2 heavier, 3 very heavy. Door locks until below 280 °C.</td></tr>
+    <tr><td><b>Service</b></td><td>miele.com.au/service · miele.co.nz/service</td></tr>
+  </tbody></table>
+</section>
+
+<!-- overlays -->
+<div class="scrim" id="scrim"></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-hidden="true"><div id="sheet-body"></div></aside>
+
+<div class="player" id="player" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Step-by-step guide">
+  <div class="p-top">
+    <button class="iconbtn" id="p-close" aria-label="Close guide"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    <div class="t"><b id="p-title"></b><small id="p-sub"></small></div>
+    <div class="seg2" role="group" aria-label="Mode"><button id="p-m-show">Show me</button><button id="p-m-try" class="on">Let me try</button></div>
+  </div>
+  <div class="p-scroll">
+    <div class="p-replica" id="p-replica"></div>
+    <div class="p-progress"><i id="p-bar"></i></div>
+    <p class="note" id="p-intro" style="margin:0 2px 10px"></p>
+    <div class="p-card" id="p-card"></div>
+    <details class="p-all"><summary>All steps</summary><ol id="p-list"></ol></details>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/7.0.0/fuse.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.js.iife.js" defer></script>
+<script>
+/* ============ DATA: Miele H 2861 BP oven (from the en-AU/NZ operating instructions, M.-Nr. 12 433 280) ============ */
+const FN={
+  fanplus:{n:'Fan Plus',rec:160,rng:'30–250 °C',ic:'fan',col:'#2a7fb8'},
+  intbake:{n:'Intensive Bake',rec:170,rng:'50–250 °C',ic:'cake',col:'#b8741a'},
+  ecofan:{n:'Eco Fan Heat',rec:190,rng:'100–250 °C',ic:'leaf',col:'#2f8f4e'},
+  conv:{n:'Conventional Heat',rec:180,rng:'30–280 °C',ic:'layers',col:'#b3361b'},
+  booster:{n:'Booster',rec:160,rng:'100–250 °C',ic:'bolt',col:'#c0392b'},
+  airfry:{n:'AirFry',rec:190,rng:'30–250 °C',ic:'wind',col:'#7a4fb0'},
+  fullgrill:{n:'Full Grill',rec:240,rng:'200–300 °C',ic:'grill',col:'#a8231a'},
+  fangrill:{n:'Fan Grill',rec:200,rng:'100–260 °C',ic:'grillfan',col:'#c2561b'},
+  bottom:{n:'Bottom Heat',rec:190,rng:'100–280 °C',ic:'layers',col:'#6b7a85'},
+  auto:{n:'Automatic programmes',rec:null,rng:'Guided',ic:'wand',col:'#2f7d77'},
+  pyro:{n:'Pyrolytic programme',rec:null,rng:'3 levels',ic:'clean',col:'#555'}
+};
+
+/* the picker: each mode, what it is for, and what the manual says to watch for */
+const MODES=[
+  {id:'fanplus',where:'Dial: Fan Plus',
+   does:'A fan spreads the heat round the oven straight away, so you can cook at a lower temperature than with Conventional Heat and use several shelves at once.',
+   best:['Baking on more than one shelf at once (1 shelf: level 2; 2 shelves: 1+3 or 2+4; 3 shelves: 1+3+5)','Roasting meat, fish and poultry that should brown well, and sirloin or fillet','Defrosting gently (30–50 °C), drying fruit, veg and mushrooms, warming plates (50–80 °C), bottling'],
+   watch:['For roasts, set about 20 °C lower than you would for Conventional Heat','Herbs are the exception for drying: use Conventional Heat, because the fan blows them about'],
+   tip:'Your default workhorse. If a recipe is written for a fan oven, this is the one.'},
+  {id:'intbake',where:'Dial: Intensive Bake',
+   does:'A baking function aimed at cakes with moist toppings and bases that need to cook through well.',
+   best:['Cakes with moist toppings','Cheesecake and apple pie in a springform tin (chart: 150–170 °C)','Yeast pizza on a 35 cm aluminium pizza dish on the rack (chart: 200 °C, 14–16 min, pre-heat first)'],
+   watch:['Not for thin biscuits','Not for roasting: juices go too dark','Put cakes on shelf level 1 or 2'],
+   tip:'Reach for it when a cake base needs to cook but the top must stay soft.'},
+  {id:'ecofan',where:'Dial: Eco Fan Heat',
+   does:'An energy-saving fan function. On a single shelf it uses up to 30% less energy with comparable results.',
+   best:['Small amounts: frozen pizza, bake-off rolls, biscuits','Smaller roasts and meat dishes','Fish fillet in foil, ratatouille'],
+   watch:['Do not open the door during the programme','Shelf level 2','Best on one level only'],
+   tip:'Great for the everyday small job where you would otherwise heat the whole oven for nothing.'},
+  {id:'conv',where:'Dial: Conventional Heat',
+   does:'Heat from the top and bottom, no fan. The traditional oven that older recipes and cookbooks are written for.',
+   best:['Traditional recipes (set 10 °C lower than an older recipe says; the time does not change)','Delicate cakes and sponges, short bakes (up to about 30 min) after pre-heating','Beef sirloin and fillet, fish, pizza, gratins, lasagne, low-temperature cooking'],
+   watch:['Dark, matt tins work best; light, shiny tins brown poorly','Shelf level 1 or 2 for baking, level 2 for roasts','Pre-heat for delicate items and dark bread dough, but not with Booster'],
+   tip:'Use it when a recipe does not say "fan" and you want a classic result.'},
+  {id:'booster',where:'Dial: Other → Booster',
+   does:'Rapid heat-up. It gets the oven to temperature fast; it is not a cooking function.',
+   best:['Pre-heating quickly when a recipe or chart says to pre-heat','Switch to the cooking function once the set temperature is reached, then put the food in'],
+   watch:['Do not use it to pre-heat for pizza or delicate mixtures (sponge, biscuits): they brown too fast on top','Several chart notes say not to use Booster to pre-heat for that dish','Most dishes can go into a cold oven, so skip pre-heating when you can'],
+   tip:'Booster is a sprint, not a mode. Heat up, then change function.'},
+  {id:'airfry',where:'Dial: Other → AirFry',
+   does:'Hot-air frying: the fan blows hot air round the food so it crisps all over with little or no fat.',
+   best:['Frozen chips, croquettes, fish fingers, nuggets, falafel','Chicken thighs on the grilling and roasting insert (190–200 °C, 30–35 min)','Veggie chips and similar snacks'],
+   watch:['Cold oven; pre-heat next time if it is not crisp enough','Single layer, single shelf (level 2), do not defrost first','Turn halfway; set a minute minder as a reminder','Gourmet AirFry tray for dry food; grilling insert on the universal tray for fatty food'],
+   tip:'Higher shelf next time if you want more browning on top.'},
+  {id:'fullgrill',where:'Dial: Full Grill',
+   does:'The whole top heating element glows red. Strong heat from above only.',
+   best:['Flat, thin cuts in large quantities','Toast, cheese on toast, muffins, bruschetta, bacon (pre-heat 5 min at 200–220 °C)','Browning the top of a large baked dish or gratin'],
+   watch:['Door closed: with it open, hot air escapes and the controls get hot','Pre-heat the grill for about 5 minutes first','Use the universal tray with the rack or insert, not the baking tray','Flat food on levels 3 or 4; thicker food on 1 or 2','Never use it to finish bread rolls or dry herbs: they can catch fire'],
+   tip:'Watch it. Food goes from golden to burnt quickly.'},
+  {id:'fangrill',where:'Dial: Fan Grill',
+   does:'The top element with the fan on, so you grill at lower temperatures and get gentler, more even heat.',
+   best:['Thicker food such as chicken, sausages, steaks, fish, vegetables, kebabs','Small lean roasts (lamb racks, rump, beef fillet: about 25 min at 200 °C on level 3)'],
+   watch:['Pre-heat at least 5 minutes, door closed','No need to turn the food, but only the top side browns','Thin food about 220 °C; thick cuts 180–200 °C','Pat red meat dry for richer colour'],
+   tip:'The manual calls this the best function for grilled dishes.'},
+  {id:'bottom',where:'Check your dial',
+   does:'Heat from the bottom element only.',
+   best:['The manual lists it in the function table (190 °C, range 100–280 °C) but gives no cooking advice for it'],
+   watch:['It is not in the manual’s list of dial positions for your model, so check your dial'],
+   tip:'If your dial has no Bottom Heat position you can ignore this.'},
+  {id:'auto',where:'Dial: Auto',
+   does:'The oven runs the whole programme for you. You choose the dish, and the display tells you what to do.',
+   best:['Apple sponge, sponge base, marble cake, fruit streusel, biscuits, drop cookies, muffins','Pizza (yeast or quark dough), chicken, fillet of beef, trout, salmon, ocean trout','Potato gratin, lasagne'],
+   watch:['Use the quantities and accessories in the recipes at the back of the manual','Take the FlexiClip runners out first so the shelf level is right','Let the oven cool to room temperature before starting one','Some start with a pre-heat message: wait for it before adding food'],
+   tip:'Each recipe also gives manual settings if you prefer to cook it without the programme.'},
+  {id:'pyro',where:'Dial: Pyrolytic',
+   does:'Self-cleaning. The oven heats above 400 °C and burns soiling to ash that you wipe out afterwards.',
+   best:['A hands-off deep clean: Level 1 light, 2 heavier, 3 very heavy soiling'],
+   watch:['Remove all accessories including the shelf runners','Wipe up coarse soiling first; scrape burnt-on bits with a glass scraper','Ventilate the kitchen and keep children and pets out','The door locks and stays locked until the oven is below 280 °C'],
+   tip:'Start it straight after cooking and the leftover heat saves energy.'}
+];
+
+/* common dishes: function, temperature, time, shelf (with FlexiClip | without), pre-heat. Source: cooking charts and recipes. */
+const CATS=['Cakes and biscuits','Pizza and bread','Roasts and meat','Grill','Fish','Vegetables and sides','AirFry and frozen'];
+const DISHES=[
+ {c:0,f:'Muffins (1 tray)',m:'fanplus',t:'150–160',time:'25–35 min',s:'1|2',p:'No'},
+ {c:0,f:'Marble or nut cake (loaf tin, on rack)',m:'fanplus',t:'150–160',time:'55–65 min',s:'1|2',p:'No',n:'Dark, matt tin, centred on the rack.'},
+ {c:0,f:'Fresh fruit cake (1 tray)',m:'fanplus',t:'160–170',time:'40–50 min',s:'1|2',p:'No'},
+ {c:0,f:'Apple sponge (26 cm springform tin, rack)',m:'conv',t:'165–175',time:'45–55 min',s:'1|2',p:'No',n:'The automatic programme takes 55 min.'},
+ {c:0,f:'Deep sponge base (springform tin, rack)',m:'conv',t:'160–170',time:'30–40 min',s:'1|2',p:'Yes',n:'Line the base with baking paper.'},
+ {c:0,f:'Cheesecake (springform tin, rack)',m:'intbake',t:'150–160',time:'80–90 min',s:'1|2',p:'No',n:'Conventional Heat: 170–180 °C, 80–90 min.'},
+ {c:0,f:'Apple pie, 26 cm springform tin (rack)',m:'intbake',t:'160–170',time:'60–70 min',s:'1|2',p:'No',n:'Conventional Heat: 180–190 °C, 60–70 min, pre-heat.'},
+ {c:0,f:'Streusel cake, yeast dough (1 tray)',m:'fanplus',t:'160–170',time:'40–50 min',s:'1|2',p:'No',n:'Conventional Heat: 170–180 °C, 45–55 min, levels 2|3.'},
+ {c:0,f:'Biscuits (1 tray)',m:'fanplus',t:'140–150',time:'25–35 min',s:'1|2',p:'No'},
+ {c:0,f:'Drop cookies (1 tray)',m:'fanplus',t:'140',time:'35–45 min',s:'1|2',p:'No',n:'Two trays: 140 °C, 40–50 min, levels 1+3. The automatic recipe uses 150–160 °C for 20–30 min.'},
+ {c:1,f:'Pizza, yeast dough (1 tray)',m:'conv',t:'210–220',time:'20–30 min',s:'1|2',p:'Yes',n:'Or Fan Plus at 170–180 °C for 25–35 min. Pre-heat with Conventional Heat, not Booster.'},
+ {c:1,f:'Pizza, quark dough (1 tray)',m:'conv',t:'190–200',time:'25–35 min',s:'1|2',p:'Yes',n:'Or Fan Plus at 170–180 °C for 25–35 min.'},
+ {c:1,f:'Frozen pizza, pre-cooked (rack)',m:'ecofan',t:'200–210',time:'20–25 min',s:'1|2',p:'No',n:'Baking paper on the rack.'},
+ {c:1,f:'Yeast pizza on a 35 cm aluminium pizza dish (rack)',m:'intbake',t:'200',time:'14–16 min',s:'–|1',p:'Yes',n:'Not usable with FlexiClip fitted: take it out, use level 1.'},
+ {c:1,f:'White bread, free form (1 tray)',m:'fanplus',t:'180–190',time:'35–45 min',s:'1|2',p:'No',n:'Conventional Heat: 190–200 °C, 30–40 min.'},
+ {c:1,f:'Prove yeast dough (bowl on the rack)',m:'conv',t:'30–35',time:'to suit',s:'Floor',p:'No',n:'Put the rack on the oven floor and stand the bowl on it. You may need to take the shelf runners out.'},
+ {c:2,f:'Whole chicken, about 1.2 kg (rack on tray)',m:'fangrill',t:'180–190',time:'55–65 min',s:'2',p:'5 min',n:'Core temperature 85–90 °C.'},
+ {c:2,f:'Chicken or poultry, 0.8–1.5 kg (tray)',m:'fanplus',t:'170–180',time:'55–65 min',s:'2',p:'No',n:'Core temperature 85–90 °C.'},
+ {c:2,f:'Poultry, about 2 kg (oven dish)',m:'fanplus',t:'180–190',time:'100–120 min',s:'2',p:'No',n:'Conventional Heat: 190–200 °C, 110–130 min.'},
+ {c:2,f:'Fillet of beef, about 1 kg (tray)',m:'conv',t:'180–190',time:'25–60 min',s:'2',p:'Yes',n:'Sear on the cooktop first. Core 53–75 °C.'},
+ {c:2,f:'Sirloin joint, about 1 kg (tray)',m:'conv',t:'180–190',time:'35–65 min',s:'2',p:'Yes',n:'Sear first. Core 53–75 °C.'},
+ {c:2,f:'Braised beef, about 1 kg (dish with lid)',m:'fanplus',t:'150–160',time:'120–130 min',s:'2',p:'No',n:'Sear first. Lid off after 90 min, add about 0.5 litre of liquid.'},
+ {c:2,f:'Pork joint or neck roast, about 1 kg (dish, lid)',m:'fanplus',t:'160–170',time:'130–140 min',s:'2',p:'No',n:'Lid off after 60 min, add about 0.5 litre of liquid. Core 80–90 °C.'},
+ {c:2,f:'Pork joint with crackling, about 2 kg',m:'fanplus',t:'180–190',time:'130–150 min',s:'2',p:'No'},
+ {c:2,f:'Leg of lamb on the bone, about 1.5 kg (dish, lid)',m:'conv',t:'170–180',time:'100–120 min',s:'2',p:'Yes',n:'Sear first. Lid off after 50 min, add about 0.5 litre of liquid. Core 53–75 °C.'},
+ {c:2,f:'Meat loaf, about 1 kg (tray)',m:'fanplus',t:'170–180',time:'60–70 min',s:'2',p:'No',n:'Core 80–85 °C.'},
+ {c:3,f:'Thin sausages',m:'fangrill',t:'180',time:'8–10 min',s:'4',p:'5 min'},
+ {c:3,f:'Thick sausages',m:'fangrill',t:'180',time:'15–20 min',s:'4',p:'5 min'},
+ {c:3,f:'Beef fillet steak (lean)',m:'fangrill',t:'220',time:'6–12 min',s:'5',p:'5 min'},
+ {c:3,f:'Chicken breast fillet',m:'fangrill',t:'200',time:'14–18 min',s:'4',p:'5 min'},
+ {c:3,f:'Whole butterflied chicken',m:'fangrill',t:'200',time:'30–35 min',s:'3',p:'5 min'},
+ {c:3,f:'Lamb loin chops',m:'fangrill',t:'190',time:'12–16 min',s:'4',p:'5 min'},
+ {c:3,f:'Lamb back straps',m:'fangrill',t:'220',time:'8–10 min',s:'5',p:'5 min'},
+ {c:3,f:'Kebabs and satays (red meat)',m:'fangrill',t:'200',time:'12–15 min',s:'5',p:'5 min'},
+ {c:3,f:'Chicken satays',m:'fangrill',t:'200',time:'12–15 min',s:'4',p:'5 min'},
+ {c:3,f:'Bacon (rack on universal tray)',m:'fullgrill',t:'300',time:'3–5 min',s:'4',p:'5 min'},
+ {c:3,f:'Sausages (rack on universal tray)',m:'fullgrill',t:'220',time:'8–15 min',s:'3',p:'5 min',n:'Turn halfway.'},
+ {c:3,f:'Toast (rack)',m:'fullgrill',t:'300',time:'6–9 min',s:'–|3',p:'5 min',n:'Take FlexiClip out, level 3. Watch it closely.'},
+ {c:4,f:'Thin white fish fillets',m:'fangrill',t:'220',time:'6–10 min',s:'5',p:'5 min'},
+ {c:4,f:'Thick fish fillets, cutlets or steaks',m:'fangrill',t:'200',time:'10–15 min',s:'4',p:'5 min'},
+ {c:4,f:'Oily fish',m:'fangrill',t:'200',time:'8–12 min',s:'4',p:'5 min'},
+ {c:4,f:'Trout, 200–300 g (tray)',m:'conv',t:'210–220',time:'15–25 min',s:'2',p:'Yes',n:'Core 75–80 °C.'},
+ {c:4,f:'Salmon fillet (tray)',m:'conv',t:'200–210',time:'10–20 min',s:'1|2',p:'Yes'},
+ {c:4,f:'Whole fish, 1–1.5 kg (e.g. Australian salmon)',m:'conv',t:'210–220',time:'30–40 min',s:'2',p:'Yes',n:'Core 75–80 °C.'},
+ {c:4,f:'Fish fillet in foil, 200–300 g',m:'ecofan',t:'200–210',time:'25–30 min',s:'2',p:'No'},
+ {c:5,f:'Grilled vegetables (capsicum, zucchini, sweet potato, eggplant)',m:'fangrill',t:'200',time:'12–15 min',s:'5',p:'5 min'},
+ {c:5,f:'Potato wedges or small roast potatoes',m:'fangrill',t:'220',time:'20–25 min',s:'3',p:'5 min'},
+ {c:5,f:'Ratatouille (universal tray)',m:'ecofan',t:'180–190',time:'40–60 min',s:'1|2',p:'No'},
+ {c:5,f:'Potato and cheese gratin (oven dish)',m:'conv',t:'180–190',time:'55–65 min',s:'1|2',p:'No'},
+ {c:5,f:'Lasagne (rack)',m:'conv',t:'185–195',time:'55–65 min',s:'1|1',p:'No'},
+ {c:6,f:'Oven chips, frozen (Gourmet AirFry tray)',m:'airfry',t:'180–190',time:'30–35 min',s:'2|3',p:'No',n:'Do not defrost. Turn halfway.'},
+ {c:6,f:'Croquettes, frozen (Gourmet AirFry tray)',m:'airfry',t:'180–190',time:'23–25 min',s:'2|3',p:'No'},
+ {c:6,f:'Fish fingers, frozen (Gourmet AirFry tray)',m:'airfry',t:'220–230',time:'13–15 min',s:'2|3',p:'No',n:'Follow the packet.'},
+ {c:6,f:'Chicken thighs (insert on universal tray)',m:'airfry',t:'190–200',time:'30–35 min',s:'2',p:'No'},
+ {c:6,f:'French fries and sweet potato fries (recipe)',m:'airfry',t:'220',time:'25 min',s:'2',p:'No'},
+ {c:6,f:'Falafel (recipe)',m:'airfry',t:'210',time:'18 min',s:'2',p:'No'},
+ {c:6,f:'Zucchini chips (recipe)',m:'airfry',t:'205',time:'25 min',s:'2',p:'No'},
+ {c:6,f:'Portuguese custard tarts (recipe)',m:'airfry',t:'200',time:'18 min',s:'2',p:'No'}
+];
+
+/* the clock, settings and what lives where */
+const SETTINGS=[
+ ['Language','Pick your language and location. If you chose one you cannot read, touch ≡ and follow the flag symbol back.'],
+ ['Time','Display: On, Off or Night dimming (shown 5 am to 11 pm). Clock format: 12 h or 24 h. Set: hours then minutes.'],
+ ['Display','Brightness, shown as a bar with seven segments.'],
+ ['Volume','Buzzer tones (Melodies or Solo tone) and the Keypad tone, each on a bar. Lowest segment turns it off.'],
+ ['Units','Temperature in °C or °F.'],
+ ['Recommended temps','Change the starting temperature the oven offers for each function.'],
+ ['Pyrolytic recommendation','On or Off: whether the oven suggests a pyrolytic clean.'],
+ ['Cooling fan run-on','Temperature-controlled (stops below 70 °C) or Time-controlled (about 25 min). Time-controlled with food left to keep warm can cause condensation.'],
+ ['Operating hours','Total hours the oven has run.'],
+ ['System lock','On or Off. When On, touch OK for 6 seconds to use the oven. Survives a power cut.'],
+ ['Miele@home','Wi-Fi: set up, activate, deactivate, connection status, set up again, reset.'],
+ ['Remote control','On or Off: lets the Miele App start and stop cooking.'],
+ ['RemoteUpdate','On or Off: downloads updates but only installs them when you say so.'],
+ ['Showroom programme','Demo mode. Leave it Off or the oven will not heat.'],
+ ['Factory default','Reset appliance settings, or reset only the recommended temperatures.']
+];
+
+const MESSAGES=[
+ {q:'12:00 in the display',s:'warn',a:'Power was off for more than about 5 minutes. Set the time again (Settings → Time → Set). Any cooking durations you had set are gone too. Use "Reset the clock" in How to.'},
+ {q:'"Power cut" in the display',s:'warn',a:'A brief power cut stopped your cooking programme. Turn the function dial to 0, then start the programme again.'},
+ {q:'System lock symbol, "Press OK for 6 seconds"',s:'ok',a:'The system lock is on. Touch OK for at least 6 seconds to use the oven this once, or switch it off for good in Settings → System lock → Off.'},
+ {q:'The oven will not heat but the display works',s:'warn',a:'Demo mode is on. Go to Settings → Showroom programme → Demo mode → Off (touch OK for at least 4 seconds).'},
+ {q:'The display is dark',s:'ok',a:'If the oven is off, you may have set Time → Display to Off. Switch it to On if you want the clock showing. If it is dark while in use, check the plug and the circuit breaker; if the breaker tripped, call an electrician or Miele.'},
+ {q:'"Max. op. hours reached"',s:'ok',a:'The safety switch-off kicked in because the oven ran unusually long. Confirm with OK and it is ready to use again.'},
+ {q:'The oven switched itself off',s:'ok',a:'Normal energy-saving behaviour when nothing is happening. Just switch it on again.'},
+ {q:'A noise after cooking has finished',s:'ok',a:'The cooling fan keeps running for a while (until the oven drops below 70 °C, or about 25 minutes if time-controlled).'},
+ {q:'No beep or tone',s:'ok',a:'Buzzers are switched off or set too low. Raise them in Settings → Volume → Buzzer tones.'},
+ {q:'Fault F32',s:'bad',a:'The pyrolytic door lock did not lock. Switch the oven off and on, then start the pyrolytic programme again. If it returns, call Miele.'},
+ {q:'Fault F33',s:'bad',a:'The pyrolytic door lock will not open. Switch the oven off and on. If the door stays locked, call Miele.'},
+ {q:'Door will not open after pyrolytic cleaning',s:'warn',a:'It stays locked until the oven drops below 280 °C. Turn the function dial to 0 and wait. If it still does not release, call Miele.'},
+ {q:'"Process cancelled" or "Cooling down" during pyrolytic cleaning',s:'warn',a:'A power cut or turning the dial stopped the clean. The door stays locked until the oven is below 280 °C. After that, confirm with OK if you want to start the clean again.'},
+ {q:'Soiling is left after a pyrolytic clean',s:'ok',a:'It leaves ash. Wipe it out with a damp microfibre cloth or a sponge and hot water with a little washing-up liquid. If coarse soiling remains, run it again at a higher level.'},
+ {q:'The oven light does not come on',s:'warn',a:'The halogen lamp needs replacing (Osram 66725 AM/A, 230 V, 25 W, G9). Let the oven cool, disconnect it at the wall or breaker, turn the lamp cover a quarter turn anti-clockwise, pull it out with its seal, swap the lamp, refit and reconnect.'},
+ {q:'Cakes and biscuits are not cooked in the time given',s:'ok',a:'Check you used the chart temperature and the same quantities. More liquid or more eggs makes a moister mix that needs longer.'},
+ {q:'Browning is uneven',s:'ok',a:'A little unevenness is normal. Check the temperature and shelf level. With Conventional Heat, light, shiny tins are less suitable; dark, matt tins are best.'},
+ {q:'FlexiClip runners are stiff',s:'warn',a:'The bearings need lubricating with the special Miele lubricant, which is made for oven heat. Do not use other lubricants and never wash the runners in a dishwasher.'},
+ {q:'Anything not listed',s:'bad',a:'Call Miele. Book online at www.miele.com.au/service or www.miele.co.nz/service and quote the model and serial number from the data plate (on the front frame when the door is open).'}
+];
+
+const TIPS=[
+ {h:'Baking',ic:'cake',items:[
+  'Set a cooking duration, and do not set a long delay before the start: the mix dries out and the raising agents weaken.',
+  'Pick the lower temperature in a chart and check at the shortest time. A clean skewer means done.',
+  'Charts assume a cold oven. If you pre-heat, shorten by about 10 minutes.',
+  'Avoid bright, thin tins: they brown unevenly. Rectangular tins go on the rack with the long side across the width of the oven. Cakes with fruit toppings or deep cakes go on the universal tray.',
+  'PerfectClean trays do not need greasing or baking paper, except for lye pastries (pretzels), sponge, meringue, macaroons and frozen food on the rack.',
+  'Several shelves at once: slide the universal tray into the lowest level. For moist cakes and biscuits use at most 2 levels.',
+  'An old recipe in Conventional Heat: set 10 °C lower. The time stays the same.']},
+ {h:'Roasting',ic:'roast',items:[
+  'Start cold unless the chart says to pre-heat (beef sirloin and fillet do).',
+  'A closed roasting dish keeps meat succulent and the oven cleaner. Take the lid off halfway for more browning.',
+  'Work out time by thickness: beef or venison 15–18 min per cm, pork, veal or lamb 12–15 min per cm, sirloin or fillet 8–10 min per cm.',
+  'Fan Plus about 20 °C lower than Conventional Heat. For cuts over 3 kg, about 10 °C lower again. On the rack, about 10 °C lower than in a covered dish.',
+  'Rest the meat covered for about 10 minutes before carving. Baste poultry with lightly salted water 10 minutes from the end for crisp skin.',
+  'Do not add too much liquid; it stops browning. For lean large cuts or fatty poultry add about 1/8 litre of water.']},
+ {h:'Grilling',ic:'grill',items:[
+  'Door closed, always. With it open the controls get hot.',
+  'Pre-heat about 5 minutes. Use the universal tray with the rack or the grilling insert, never the baking tray.',
+  'Brush lean meat with a little oil. Do not use other fats: they burn and smoke.',
+  'Thin cuts and fish about 6–8 minutes a side. Season meat 10–15 minutes before.',
+  'Spoon test for doneness: gives easily is rare, some resistance is medium, firm is well done.',
+  'If the top browns but the middle is raw, drop a shelf or lower the temperature.']},
+ {h:'AirFry',ic:'wind',items:[
+  'Do not defrost frozen food first. Start in a cold oven.',
+  'One shelf only, level 2, food in a single even layer. More moisture on several levels means no crisp.',
+  'Turn chips halfway; a minute minder is handy for that.',
+  'Not crisp enough? Pre-heat next time. Not brown enough on top? Use a higher shelf next time.',
+  'Gourmet tray (perforated) for dry food such as chips. Grilling insert on the universal tray for anything that drips.']},
+ {h:'Defrost, low and slow, drying',ic:'snow',items:[
+  'Defrost: Fan Plus at 30–50 °C. Poultry goes on the rack over the universal tray so it is not sitting in liquid. Do not use the liquid.',
+  'Low-temperature cooking suits lean, tender cuts. Sear on the cooktop first, pre-heat the oven at 120 °C for 15 minutes, then reduce the temperature when the food goes in: 80–85 °C for rare, 90–95 °C medium, 95–100 °C well done. The charts give 70 minutes to over 2 hours for a 1 kg fillet.',
+  'Drying: Fan Plus, 60–70 °C fruit (2–8 h), 55–65 °C veg (4–12 h), 45–50 °C mushrooms (5–10 h). Herbs use Conventional Heat at 30–35 °C. Two levels maximum.',
+  'Warming plates: Fan Plus at 50–80 °C on the rack at level 1. Wear gloves: water drips underneath.']},
+ {h:'Shelves and accessories',ic:'layers',items:[
+  'Shelf levels are counted from the bottom, 1 to 5, and marked on the front frame.',
+  'FlexiClip runners fit levels 1 to 3 only and sit on the upper rail of the shelf level, so the chart shelf level is one lower with them fitted. The charts give both, and so does this guide.',
+  'Leave at least one shelf free above anything on FlexiClip runners.',
+  'Slide the rack in with its rail at the back facing up. Notches stop trays tipping.',
+  'Frozen foods with a large surface area (cakes, pizza, baguettes) go on baking paper on the rack, not on a tray: trays can warp and jam.',
+  'Remove trays you are not using; they waste energy.']},
+ {h:'Saving energy',ic:'leaf',items:[
+  'Skip pre-heating unless told to. Most dishes can go in cold.',
+  'Do not open the door while cooking.',
+  'Turn the oven down about 5 minutes before the end when cooking over 140 °C for more than 30 minutes. Leftover heat finishes the job.',
+  'Eco Fan Heat on one level can use up to 30% less energy.',
+  'Dark, matt bakeware beats shiny. Never cover the rack or floor with foil.',
+  'Cook several dishes together, side by side or on different levels.']},
+ {h:'Safety quick list',ic:'alert',items:[
+  'Wear oven gloves when placing food in the oven, taking it out, or adjusting shelves in a hot oven.',
+  'Smoke inside the oven: do not open the door. Switch the oven off, disconnect it at the mains, and keep the door shut until the smoke has cleared.',
+  'Never leave oil or fat cooking unattended. Never put out a fat fire with water.',
+  'Never use a grill function to finish bake-off rolls or bread, or to dry flowers or herbs: they can catch fire.',
+  'If the oven is built in behind a furniture door, leave the door open while the oven is in use, or heat and moisture build up.',
+  'The door takes up to 15 kg: do not let anyone sit or lean on it.']}
+];
+
+const CARE=[
+ 'Wipe soiling off soon, with a sponge and hot water and washing-up liquid, or a damp microfibre cloth. Rinse well so no cleaner is left on PerfectClean parts.',
+ 'Fruit juice and cake mix are easiest to remove while the oven is still a little warm. Take care.',
+ 'Miele Oven Cleaner is for very stubborn soiling on PerfectClean surfaces, on a cold oven only. Keep it off the roof, gaps and openings, or it will smell.',
+ 'No steam cleaners, steel wool or metal scourers, and no ceramic knives on PerfectClean surfaces (they scratch). The manual lists unsuitable cleaners on its cleaning page: check it before trying anything new.',
+ 'Do not rub the fibreglass seal around the front. Ideally leave it alone.',
+ 'Accessories are not dishwasher-safe. FlexiClip runners must never go in the dishwasher.',
+ 'Discolouration from fruit juice is cosmetic. Do not try to remove it.'];
+
+const SOURCES=[
+ {t:'Miele operating and installation instructions with recipes, Oven (en-AU, NZ), M.-Nr. 12 433 280, covering H 2465 BP, H 2467 BP, H 2851 BP and H 2861 BP. Page numbers in the app refer to this booklet.'}
+];
+
+/* Text-only build: the oven drawing is on hold until a photo of the real panel arrives.
+   These stubs keep the walkthrough Player working without a picture. */
+const baseState=()=>({}), mergeState=()=>({}), applyPatch=()=>{}, OFFSTATE={}, ariaName=id=>id;
+function createReplica(host){ return {render(){},hl(){},press(){},shake(){},zoom(){},lcdSel(){}}; }
+
+/* ============ UTILS ============ */
+const $=(s,r)=> (r||document).querySelector(s);
+const $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v;}catch(e){return d;}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ICON={
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  timer:'<path d="M10 2h4"/><path d="M12 14l3-3"/><circle cx="12" cy="14" r="8"/>',
+  x:'<path d="M18 6L6 18M6 6l12 12"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+  alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>',
+  help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  moon:'<path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10z"/>',
+  play:'<path d="M6 4l14 8-14 8z"/>',
+  clean:'<path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8zM18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/>',
+  wand:'<path d="M5 20L17 8M15 6l3-3 3 3-3 3z"/><path d="M5 20l-1-4 4 1"/>',
+  fan:'<circle cx="12" cy="12" r="1.8"/><path d="M12 10c0-4 1-6 4-6 2 0 2 3 0 4l-3 2zM14 12c4 0 6 1 6 4 0 2-3 2-4 0l-2-3zM12 14c0 4-1 6-4 6-2 0-2-3 0-4l3-2zM10 12c-4 0-6-1-6-4 0-2 3-2 4 0l2 3z"/>',
+  cake:'<path d="M4 20h16v-7H4zM4 16c3 2 5-2 8 0s5-2 8 0M12 13V8M12 8c-1-1-1-2 0-3 1 1 1 2 0 3"/>',
+  leaf:'<path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15M5 19l8-8"/>',
+  layers:'<path d="M4 6h16M4 12h16M4 18h16"/>',
+  bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  wind:'<path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8"/>',
+  grill:'<path d="M3 8h18M3 12h18"/><path d="M7 16v4M12 16v4M17 16v4"/>',
+  grillfan:'<path d="M3 6h18"/><circle cx="12" cy="15" r="3.2"/><path d="M12 11.8v6.4M8.8 15h6.4"/>',
+  roast:'<path d="M4 14c0-4 4-7 8-7s8 3 8 7zM3 17h18M10 4l2 2 2-2"/>',
+  snow:'<path d="M12 2v20M4 7l16 10M20 7L4 17"/>',
+  lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  wifi:'<path d="M2 9a15 15 0 0 1 20 0M5 13a10 10 0 0 1 14 0M8.5 16.5a5 5 0 0 1 7 0M12 20h.01"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+  flame:'<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/>',
+  list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+  home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',
+  rack:'<path d="M3 5h18M3 11h18M3 17h18M6 5v14M18 5v14"/>'
+};
+const svgI=n=>'<svg viewBox="0 0 24 24">'+(ICON[n]||'')+'</svg>';
+
+/* ============ WALKTHROUGHS (text only: the panel drawing arrives with your photo) ============ */
+const K={set:'<kbd>≡ Settings</kbd>',back:'<kbd>↩ Back</kbd>',ok:'<kbd>OK</kbd>',tm:'<kbd>⏲ Timer</kbd>',dial:'<b>function dial</b>',sel:'<b>rotary selector</b>'};
+const st=(title,say,o)=>Object.assign({title,say,noPress:true,next:'Done'},o||{});
+const disp=t=>({disp:t});
+const FAC='<div class="note" style="margin-top:6px">Your touch sensors sit under the display: <b>≡ Settings</b>, <b>↩ Back</b>, <b>OK</b> and <b>⏲ Timer</b>. Selections are made with the rotary selector.</div>';
+
+function mkClock(){
+  return {id:'clock',title:'Reset the clock after a power cut',sub:'About a minute',initial:{},
+    intro:'The oven keeps the time for about 5 minutes without power. After a longer outage it shows 12:00 until you set it again.',
+    done:'The clock is set. Any cooking durations you had set were cleared by the power cut, so set those again if you need them.',
+    after:'<p class="note"><b>A brief cut during cooking?</b> If the display says <b>Power cut</b>, the programme stopped. Turn the function dial to 0 and start again.</p>'+FAC,
+    steps:[
+      st('You will see this','The display shows <b>12:00</b>. Power was off for more than about 5 minutes.',Object.assign({next:'Got it'},disp('12:00'))),
+      st('Turn the function dial to 0','Settings only works with the dial at <b>0</b> (top) or at the <b>Lighting</b> position.',{next:'Dial is at 0'}),
+      st('Open Settings','Touch the '+K.set+' sensor under the display.',{next:'Settings is open',hint:'Settings is also where you change language, sounds and brightness.'}),
+      st('Choose Time','Turn the '+K.sel+' to <b>Time</b> and touch '+K.ok+'.',{next:'In Time'}),
+      st('Choose Set','Pick <b>Set</b> and touch '+K.ok+'. The hours start flashing.',{next:'Hours flashing'}),
+      st('Set the hours','Turn the '+K.sel+' to the right hour and touch '+K.ok+'.',{next:'Hours set'}),
+      st('Set the minutes','Turn the '+K.sel+' to the right minute and touch '+K.ok+'.',{next:'Minutes set',hint:'If it shows the wrong format (12 h or 24 h), change <b>Clock format</b> in the same Time menu.'}),
+      st('Check the display','The time of day shows in the display. Turn the dial back to 0 if it is not there already.',{next:'Looks right'})
+    ]};
+}
+function mkCook(){
+  return {id:'cook',title:'Cook with a function',sub:'Everyday use',initial:{},
+    intro:'Pick a function, check the temperature, put the food in, and turn the dial to 0 when you are finished.',
+    done:'That is the basic routine for every manual function.',
+    steps:[
+      st('Choose a function','Turn the '+K.dial+' to the function you want (Fan Plus, Conventional Heat, etc.). The display shows its recommended temperature.',{next:'Function chosen',hint:'Not sure which one? See the <b>Modes</b> tab.'}),
+      st('Adjust the temperature','Turn the '+K.sel+' to change the temperature in 5 °C steps. Within a few seconds the oven accepts it, or touch '+K.ok+' to confirm sooner.',{next:'Temperature set'}),
+      st('Heat up','The oven heats. A buzzer sounds the first time it reaches the set temperature. Most dishes can go in cold, so only wait for this if the chart says to pre-heat.',{next:'Got it',hint:'For a quick pre-heat use <b>Other → Booster</b>, then switch to your cooking function. See the Booster walkthrough.'}),
+      st('Put the food in','Use the shelf level the recipe or chart gives. Wear oven gloves if the oven is hot. Keep the door shut as much as you can.',{next:'Food is in'}),
+      st('Set a duration (optional)','Touch '+K.tm+', choose <b>Duration</b>, set the time and touch '+K.ok+'. The oven switches off by itself at the end.',{next:'Done',hint:'Charts assume a cold oven. If you pre-heated, shorten by about 10 minutes.'}),
+      st('Finish','Turn the '+K.dial+' to <b>0</b> to switch the oven off. The fan may keep running for a while to cool it.',{next:'Finished'})
+    ]};
+}
+function mkDuration(){
+  return {id:'duration',title:'Duration, Finish at, Start at',sub:'Cook by the clock',initial:{},
+    intro:'You can set how long it cooks, when it must finish, or when it should start. Start at only appears after you set Duration or Finish at.',
+    done:'The oven will heat and switch off by itself at the times you chose.',
+    after:'<p class="note">Avoid long delays when baking: the mixture dries out and the raising agents lose their effect. Keep delayed starts for dishes that do not mind it.</p>',
+    steps:[
+      st('Choose a function and temperature','Turn the '+K.dial+' to the function, then set the temperature with the '+K.sel+'.',{next:'Set'}),
+      st('Open the timer menu','Touch '+K.tm+'. The display offers <b>Duration</b>, <b>Finish at</b> and <b>Start at</b>.',{next:'Menu open'}),
+      st('Set a Duration','Choose <b>Duration</b>, turn the '+K.sel+' to the time you want, and touch '+K.ok+'.',{next:'Duration set'}),
+      st('Or set Finish at','Choose <b>Finish at</b> and enter the clock time you want the food ready. The oven works out when to start.',{next:'Done',hint:'This is optional. Use Duration alone if you are cooking now.'}),
+      st('Or set Start at','<b>Start at</b> appears once a Duration or Finish at exists. Choose it and enter the clock time you want cooking to begin.',{next:'Done'}),
+      st('Put the food in','Put the food in, and leave the door shut. The oven switches off at the end and sounds a buzzer.',{next:'Finished'})
+    ]};
+}
+function mkMinder(){
+  return {id:'minder',title:'Minute minder',sub:'A kitchen timer',initial:{},
+    intro:'Works with the oven off or on, and even during a pyrolytic clean. Up to 59 minutes 59 seconds.',
+    done:'You can stop it any time by touching ⏲ Timer.',
+    steps:[
+      st('Open the timer','Touch '+K.tm+'. If a cooking programme is already running, choose <b>Min. minder</b> from the list first.',{next:'Timer open'}),
+      st('Enter the time','Turn the '+K.sel+' to the time you want, for example <b>06:20</b> for 6 minutes 20 seconds, and touch '+K.ok+'.',{next:'Time set'}),
+      st('Wait for it','The timer counts down. The oven carries on with whatever else it is doing.',{next:'It rang'}),
+      st('When it ends','The <b>⏲</b> sensor flashes and a buzzer sounds. The display counts up so you can see how long ago it finished. Touch '+K.tm+' to stop it.',{next:'Stopped'}),
+      st('Change or delete it','While it runs, touch '+K.tm+' again to <b>Change</b> or <b>Delete</b> the minder.',{next:'Done'})
+    ]};
+}
+function mkBooster(){
+  return {id:'booster',title:'Pre-heat quickly with Booster',sub:'Rapid heat-up',initial:{},
+    intro:'Booster is a sprint, not a cooking mode. Use it to get to temperature quickly, then switch to the function you will cook with.',
+    done:'Oven is hot and set for cooking.',
+    after:'<p class="note">Many chart notes say <b>not</b> to pre-heat with Booster for pizza, sponge, biscuits and delicate mixtures. For those use the cooking function itself.</p>',
+    steps:[
+      st('Check you need to pre-heat','Most dishes go into a cold oven. Pre-heat only for dark bread dough, beef sirloin and fillet, or short bakes (up to about 30 minutes) and delicate sponge on Conventional Heat.',{next:'I need to'}),
+      st('Choose Booster','Turn the '+K.dial+' to <b>Other</b>, then pick <b>Booster</b> and touch '+K.ok+'.',{next:'Booster on'}),
+      st('Set the temperature','Set the temperature your recipe needs with the '+K.sel+'. The recommended value is 160 °C and the range is 100–250 °C.',{next:'Set'}),
+      st('Wait for the buzzer','The buzzer sounds when the temperature is first reached.',{next:'It beeped'}),
+      st('Switch to your cooking function','Turn the '+K.dial+' to the function you will cook with (for example Fan Plus), confirm the temperature, then put the food in.',{next:'Done'})
+    ]};
+}
+function mkAirfry(){
+  return {id:'airfry',title:'Cook with AirFry',sub:'Crisp without much fat',initial:{},
+    intro:'Hot air crisps food in a single layer. Frozen food goes in straight from the freezer.',
+    done:'Crisp results. If you want it browner, use a higher shelf next time, or pre-heat if it was not crisp enough.',
+    steps:[
+      st('Set up the tray','Use the <b>Gourmet baking and AirFry tray</b> (perforated) for dry food such as chips. For fatty food such as chicken thighs, use the <b>grilling and roasting insert</b> on the universal tray.',{next:'Tray ready'}),
+      st('Spread the food out','One layer, evenly spaced. Do not defrost frozen food first.',{next:'Done'}),
+      st('Choose AirFry','Turn the '+K.dial+' to <b>Other</b>, pick <b>AirFry</b> and touch '+K.ok+'. Set the temperature (recommended 190 °C).',{next:'AirFry on'}),
+      st('Put it in the cold oven','Slide the tray into <b>shelf level 2</b>. Use one shelf only.',{next:'In the oven'}),
+      st('Set a reminder to turn it','Touch '+K.tm+' for a minute minder at about half the time, so you remember to turn the food.',{next:'Done'}),
+      st('Turn halfway and check','Turn the food when the timer rings, then carry on. Use the Modes tab for times and temperatures.',{next:'Done'})
+    ]};
+}
+function mkRecTemp(){
+  return {id:'rectemp',title:'Change recommended temperatures',sub:'Settings',initial:{},
+    intro:'Each function offers a starting temperature. You can change the one it offers for each.',
+    done:'The oven will now offer your temperatures. To put the factory ones back, use Settings → Factory default → Recommended temps.',
+    steps:[
+      st('Turn the dial to 0','Settings opens with the dial at <b>0</b> or the <b>Lighting</b> position.',{next:'At 0'}),
+      st('Open Settings','Touch '+K.set+', turn the '+K.sel+' to <b>Recommended temps</b> and touch '+K.ok+'.',{next:'Open'}),
+      st('Pick the function','Choose the function you want to change and touch '+K.ok+'.',{next:'Chosen'}),
+      st('Set the new temperature','Turn the '+K.sel+' to the temperature you want and touch '+K.ok+'.',{next:'Saved'})
+    ]};
+}
+function mkLock(){
+  return {id:'lock',title:'System lock on and off',sub:'Child safety',initial:{},
+    intro:'When the system lock is on, the oven cannot be started by accident. It stays on after a power cut.',
+    done:'Lock changed.',
+    steps:[
+      st('Turn the lock on','With the dial at 0, touch '+K.set+', choose <b>System lock</b>, then <b>On</b>.',{next:'Lock is on'}),
+      st('Using the oven when it is locked','The display shows the lock. <b>Touch OK for at least 6 seconds</b> and the oven works as normal.',{next:'Got it'}),
+      st('Turn the lock off','Unlock it as above, then touch '+K.set+', choose <b>System lock</b>, then <b>Off</b>.',{next:'Lock is off'})
+    ]};
+}
+function mkClockOpt(){
+  return {id:'clockopt',title:'Clock display options',sub:'On, off, night dimming, 12 or 24 hour',initial:{},
+    intro:'Choose whether the time stays on when the oven is off, and how it is shown.',
+    done:'Saved.',
+    after:'<p class="note">If the display looks dark when the oven is off, you may have set <b>Display</b> to <b>Off</b>.</p>',
+    steps:[
+      st('Open Time','Dial at 0, touch '+K.set+', choose <b>Time</b> and touch '+K.ok+'.',{next:'Open'}),
+      st('Choose Display','<b>On</b>: time always shows. <b>Off</b>: display dark when the oven is off. <b>Night dimming</b>: dimmed, and only visible from 5:00 am to 11:00 pm.',{next:'Chosen'}),
+      st('Choose the clock format','Under <b>Clock format</b>, pick <b>12 h</b> or <b>24 h</b>. 24 h is the factory setting.',{next:'Done'})
+    ]};
+}
+function mkPyro(){
+  return {id:'pyro',title:'Pyrolytic clean',sub:'Self-cleaning above 400 °C',initial:{},danger:true,
+    intro:'The oven burns soiling to ash. Choose the level to suit how dirty it is: <b>1</b> light, <b>2</b> heavier, <b>3</b> very heavy.',
+    done:'Clean. Once the oven is below 280 °C the door unlocks and you can wipe out the ash.',
+    after:'<p class="note">Wipe the ash with a warm damp cloth, a little washing-up liquid and a sponge once it is cool. Start the clean straight after cooking and the leftover heat saves energy.</p>',
+    steps:[
+      st('Take everything out','Remove <b>all accessories</b>, including the shelf runners and FlexiClip runners. The manual says nothing may stay inside.',{next:'Empty',hint:'Accessories are not dishwasher-safe.'}),
+      st('Remove coarse soiling','Wipe up spills and scrape off any large burnt-on bits with a glass scraper first. This stops heavy smoke.',{next:'Wiped'}),
+      st('Ventilate and clear the kitchen','Open a window or turn on the range hood. Keep children and pets out of the room: the oven gets very hot and there is a smell.',{next:'Room is clear'}),
+      st('Choose the programme','Turn the '+K.dial+' to <b>Pyrolytic</b>, then choose level <b>1</b>, <b>2</b> or <b>3</b> with the '+K.sel+' and touch '+K.ok+'.',{next:'Level chosen'}),
+      st('Start now or later','It starts now, or touch '+K.tm+' and choose <b>Start at</b> to run it later.',{next:'Started'}),
+      st('Let it run','The door locks and stays locked until the oven is below 280 °C. The minute minder still works. Never use a steam cleaner or oven spray for this.',{next:'It finished'}),
+      st('Wipe out the ash','When the programme has finished, turn the dial to 0. Once the door unlocks and the oven has cooled, wipe the ash out and put the runners back.',{next:'Done',hint:'If you stop it early, the door stays locked until below 280 °C. If you switch function early, the display says <b>Cooling down</b>.'})
+    ]};
+}
+function mkFirst(){
+  return {id:'first',title:'First use',sub:'New oven, new power',initial:{},
+    intro:'Do these once when the oven is new or after it has been reset.',
+    done:'Ready to cook.',
+    steps:[
+      st('Set the language','The display asks for the <b>language</b>. Turn the '+K.sel+' to yours and touch '+K.ok+'. Then choose your <b>location</b>.',{next:'Done'}),
+      st('Miele@home','You can set up Wi-Fi now, or choose <b>Skip</b> and do it later from Settings.',{next:'Done'}),
+      st('Set the time of day','Set the hours and minutes with the '+K.sel+', confirming each with '+K.ok+'.',{next:'Done'}),
+      st('Heat it up empty','Remove packaging and stickers. Heat the empty oven for <b>at least 1 hour</b> using <b>Booster at 250 °C</b>, with the kitchen well ventilated. A smell is normal at first.',{next:'It finished'}),
+      st('Wipe it out','When it has cooled, wipe the inside with warm water and a little washing-up liquid.',{next:'Done'})
+    ]};
+}
+function mkLang(){
+  return {id:'lang',title:'Wrong language on the display',sub:'Find your way back',initial:{},
+    intro:'If the oven ended up in a language you cannot read, look for the flag symbol.',
+    done:'Language changed.',
+    steps:[
+      st('Turn the dial to 0','Settings only opens at <b>0</b> or the <b>Lighting</b> position.',{next:'At 0'}),
+      st('Touch Settings','Touch '+K.set+' (the three-line symbol).',{next:'Open'}),
+      st('Follow the flag symbol','Turn the '+K.sel+' to the entry with a <b>flag</b> next to it. That is <b>Language</b>. Touch '+K.ok+'.',{next:'In Language'}),
+      st('Choose your language','Pick yours from the list and touch '+K.ok+'.',{next:'Done'})
+    ]};
+}
+function mkHome(){
+  return {id:'home',title:'Miele@home and the app',sub:'Optional Wi-Fi control',initial:{},
+    intro:'Lets the Miele App see and control the oven. You need the <b>Miele App</b>, a <b>Miele user account</b> and a <b>Wi-Fi</b> network the oven can reach.',
+    done:'Connected. Remote control and updates are separate switches in Settings.',
+    after:'<p class="note">Wi-Fi uses a little standby power (2 W at most when networked). <b>Remote control</b> lets the app start and stop cooking. <b>RemoteUpdate</b> downloads updates automatically but only installs them when you start it. Do not switch the oven off during an update.</p>',
+    steps:[
+      st('Get the app and account','Install the Miele App and create or sign in to your Miele account on your phone.',{next:'Done'}),
+      st('Start setup on the oven','Dial at 0, touch '+K.set+', choose <b>Miele@home</b>, then <b>Set up</b>.',{next:'Started'}),
+      st('Follow the app','The app guides you to connect the oven to your Wi-Fi and to your account. Keep the phone near the oven.',{next:'Connected'}),
+      st('Check the connection','Back in <b>Miele@home</b>, <b>Connection status</b> shows whether it worked. If not, try <b>Set up again</b>.',{next:'Done',hint:'<b>Reset</b> clears the connection. <b>Deactivate</b> switches Wi-Fi off but keeps it set up.'})
+    ]};
+}
+
+const TASKS=[
+  {id:'clock',icon:'clock',t:'Reset the clock after a power cut',s:'Settings → Time → Set',g:'Clock and settings'},
+  {id:'clockopt',icon:'sun',t:'Clock display options',s:'On, off, night dimming, 12/24 h',g:'Clock and settings'},
+  {id:'rectemp',icon:'gear',t:'Change recommended temperatures',s:'Your own starting temps',g:'Clock and settings'},
+  {id:'lock',icon:'lock',t:'System lock',s:'On and off',g:'Clock and settings'},
+  {id:'lang',icon:'help',t:'Wrong language',s:'Follow the flag',g:'Clock and settings'},
+  {id:'home',icon:'wifi',t:'Miele@home and the app',s:'Wi-Fi, remote control',g:'Clock and settings'},
+  {id:'cook',icon:'flame',t:'Cook with a function',s:'The basic routine',g:'Cooking'},
+  {id:'duration',icon:'timer',t:'Duration, Finish at, Start at',s:'Cook by the clock',g:'Cooking'},
+  {id:'minder',icon:'timer',t:'Minute minder',s:'A kitchen timer',g:'Cooking'},
+  {id:'booster',icon:'bolt',t:'Pre-heat with Booster',s:'Fast heat-up',g:'Cooking'},
+  {id:'airfry',icon:'wind',t:'Cook with AirFry',s:'Crisp in a single layer',g:'Cooking'},
+  {id:'pyro',icon:'clean',t:'Pyrolytic clean',s:'Self-cleaning',g:'Care'},
+  {id:'first',icon:'wand',t:'First use',s:'New oven checklist',g:'Care'}
+];
+const SCRIPTS={clock:mkClock,clockopt:mkClockOpt,rectemp:mkRecTemp,lock:mkLock,lang:mkLang,home:mkHome,cook:mkCook,duration:mkDuration,minder:mkMinder,booster:mkBooster,airfry:mkAirfry,pyro:mkPyro,first:mkFirst};
+
+/* ============ PLAYER ============ */
+const Player=(function(){
+  let S=null,i=0,mode='try',live={},token=0,playing=false,rep=null,finished=false,got={};
+  const el=()=>$('#player');
+  const need=st=>!st||!st.press?[]:(Array.isArray(st.press)?st.press:[st.press]);
+  function baseAt(k){
+    const s=mergeState(S.initial,{});
+    for(let j=0;j<k;j++){const st=S.steps[j]; if(st.adjust) s[st.adjust.key]=st.adjust.target; if(st.after) st.after(s);}
+    return s;
+  }
+  function stateAt(k){
+    const s=baseAt(k), st=S.steps[k];
+    if(st){
+      if(st.adjust){
+        const key=st.adjust.key;
+        if(k in live) s[key]=live[k]; else if(st.adjust.from!==undefined) s[key]=st.adjust.from;
+      }
+      if(st.during) st.during(s);
+    }
+    return s;
+  }
+  function curVal(k){const st=S.steps[k]; return stateAt(k)[st.adjust.key];}
+  function mainBtns(st){
+    if(!st) return [[],[]];
+    if(st.adjust&&st.adjust.auto) return [st.adjust.btns,[]];
+    const n=need(st).filter(id=>!got[id]);
+    return [n,(st.alt||[]).concat([])];
+  }
+  function setLive(v){live[i]=v; draw(false);}
+  function adj(btnId){
+    const st=S.steps[i]; if(!st||!st.adjust) return false; const a=st.adjust;
+    if(a.btns.indexOf(btnId)<0) return false;
+    const dir=(a.btns.length>1&&a.btns[1]===btnId)?-1:1; const o=a.opts;
+    let idx=o.indexOf(curVal(i)); if(idx<0) idx=0; idx+=dir;
+    idx=a.clamp?Math.max(0,Math.min(o.length-1,idx)):(idx+o.length)%o.length;
+    setLive(o[idx]);
+    if(a.auto&&o[idx]===a.target){const at=i; setTimeout(()=>{if(i===at&&mode==='try')advance();},500);}
+    return true;
+  }
+  function hint(msg,cls){const h=$('#p-hint'); if(!h)return; h.className='hint '+(cls||'warn'); h.innerHTML=msg; h.hidden=false;}
+  function onTap(id,held){
+    if(mode!=='try'||i>=S.steps.length) return;
+    const st=S.steps[i];
+    if(st.adjust&&adj(id)) return;
+    const n=need(st), alt=st.alt||[];
+    if(n.length&&(n.indexOf(id)>-1||alt.indexOf(id)>-1)){
+      if(n.length>1){
+        if(n.indexOf(id)<0){rep.shake(id);return;}
+        got[id]=1; const left=n.filter(x=>!got[x]);
+        if(left.length){ rep.hl(left,[]); hint('Good. On the machine you press these together. Now tap <b>'+esc(left.map(ariaName).join(' + '))+'</b>.','ok'); return; }
+      } else if(st.hold&&held<st.hold*1000-200){
+        rep.shake(id); hint('Keep holding it for <b>'+st.hold+' seconds</b> before you let go.','warn'); return;
+      }
+      advance(); return;
+    }
+    rep.shake(id);
+    const want=n.length?n.filter(x=>!got[x]).map(ariaName).join(' + '):'the Next button below';
+    hint('Not that one. Now: <b>'+esc(want)+'</b>.','warn');
+  }
+  function advance(){
+    if(i<S.steps.length){i++;}
+    got={};
+    if(window.gsap){const c=$('#p-card'); gsap.fromTo(c,{y:14,opacity:.2},{y:0,opacity:1,duration:.35,ease:'power2.out'});}
+    draw(true);
+  }
+  function back(){ if(i>0){token++;playing=false;i=Math.min(i,S.steps.length)-1;delete live[i];finished=false;got={};draw(true);} }
+  function draw(full){
+    const total=S.steps.length;
+    $('#p-bar').style.width=(Math.min(i,total)/total*100)+'%';
+    if(i>=total){
+      rep.render(baseAt(total)); rep.hl([],[]);
+      $('#p-card').innerHTML='<div class="donebox"><div class="big">✅</div><h3>All done</h3><p>'+S.done+'</p>'+(S.after?'<div style="text-align:left;margin-top:10px">'+S.after+'</div>':'')+
+        '<div class="p-ctl" style="justify-content:center"><button class="btn" id="p-again">Do it again</button><button class="btn primary" id="p-fin">Close</button></div></div>';
+      $('#p-again').onclick=()=>open(S._factory?S._factory():S,mode,true); $('#p-fin').onclick=close;
+      if(!finished){finished=true; if(window.confetti&&!S.danger) confetti({particleCount:110,spread:70,origin:{y:.35},colors:['#b3361b','#e0603f','#f4c7b8','#4a1a10'],disableForReducedMotion:true});}
+      renderList(); return;
+    }
+    const st=S.steps[i], s=stateAt(i);
+    rep.render(s);
+    const mb=mainBtns(st); rep.hl(mb[0],mb[1]);
+    const a=st.adjust; let target='';
+    if(a){const cv=curVal(i); target='<div class="hint ok" style="margin-top:10px">Target: <b>'+esc(fmtVal(a.key,a.target))+'</b> &nbsp;·&nbsp; showing: <b>'+esc(fmtVal(a.key,cv))+'</b></div>';}
+    const multi=need(st).length>1;
+    const hold=st.hold?'<div class="hint" style="margin-top:10px">⏱ '+(multi?'Press together and hold for ':'Hold for ')+'<b>'+st.hold+' seconds</b>.</div>':(multi?'<div class="hint" style="margin-top:10px">Press these <b>together</b> on the machine.</div>':'');
+    const dsp=st.disp?'<div class="disp" aria-label="Display shows"><small>Display shows</small>'+esc(st.disp)+'</div>':'';
+    const extra=st.hint?'<div class="hint '+(st.hintClass||'')+'">'+st.hint+'</div>':'';
+    const tryMode=mode==='try';
+    let ctl='<div class="p-ctl">';
+    ctl+='<button class="btn" id="p-back" '+(i===0?'disabled':'')+'>← Back</button><span class="spacer"></span>';
+    if(a&&!(a.auto&&curVal(i)===a.target)&&tryMode) ctl+='<button class="btn ghost" id="p-fill">Fill it in</button>';
+    if(!tryMode) ctl+='<button class="btn" id="p-pp">'+(playing?'Pause':'Play')+'</button>';
+    ctl+='<button class="btn '+(st.noPress?'primary':'')+'" id="p-next">'+(st.noPress?esc(st.next||'Next'):'Next →')+'</button></div>';
+    $('#p-card').innerHTML='<div class="num">Step '+(i+1)+' of '+total+'</div><h3>'+esc(st.title)+'</h3><div class="say">'+st.say+'</div>'+target+dsp+hold+extra+'<div class="hint warn" id="p-hint" hidden></div>'+
+      ctl;
+    $('#p-back').onclick=back;
+    $('#p-next').onclick=()=>{if(playing)return; if(st.adjust&&!st.adjust.auto) {delete live[i];} advance();};
+    const f=$('#p-fill'); if(f) f.onclick=()=>{ live[i]=a.target; draw(false); if(a.auto) setTimeout(advance,350); };
+    const pp=$('#p-pp'); if(pp) pp.onclick=()=>{ if(playing){token++;playing=false;draw(false);} else play(); };
+    renderList();
+  }
+  function renderList(){
+    const ol=$('#p-list'); ol.innerHTML=S.steps.map((st,k)=>'<li class="'+(k===i?'cur':k<i?'done':'')+'">'+esc(st.title)+'</li>').join('');
+  }
+  async function play(){
+    const my=++token; playing=true; if(i>=S.steps.length){i=0;live={};finished=false;got={};} draw(false);
+    while(my===token&&i<S.steps.length){
+      const st=S.steps[i]; await sleep(1300); if(my!==token) return;
+      if(st.adjust){
+        const a=st.adjust,o=a.opts; let idx=o.indexOf(curVal(i)); if(idx<0)idx=0; const t=o.indexOf(a.target);
+        const n=o.length; const fwd=(t-idx+n)%n; const steps=fwd;
+        for(let k=0;k<steps&&my===token;k++){
+          idx=(idx+1)%n; rep.press(a.btns[0]); setLive(o[idx]); await sleep(750);
+        }
+        if(my!==token) return; await sleep(450);
+      }
+      const nn=need(st);
+      if(nn.length){ nn.forEach(id=>rep.press(id)); await sleep(st.hold?Math.min(st.hold*450,2200):500); }
+      else if(!st.adjust){ await sleep(2200); }
+      if(my!==token) return;
+      advance(); await sleep(500);
+    }
+    if(my===token){playing=false;}
+  }
+  function setMode(m){
+    mode=m; token++; playing=false;
+    $('#p-m-show').classList.toggle('on',m==='show'); $('#p-m-try').classList.toggle('on',m==='try');
+    if(i>=S.steps.length){i=0;finished=false;}
+    live={}; got={}; draw(false);
+    if(m==='show') play();
+  }
+  function open(script,m,keepOpen){
+    S=script; i=0; S._factory=S._factory||null; live={}; got={}; token++; playing=false; finished=false; mode=m||'try';
+    if(!rep){ rep=createReplica($('#p-replica'),{onTap}); }
+    $('#p-title').textContent=S.title; $('#p-sub').innerHTML=S.sub?S.sub:'';
+    $('#p-intro').innerHTML=S.intro||'';
+    $('#p-m-show').classList.toggle('on',mode==='show'); $('#p-m-try').classList.toggle('on',mode==='try');
+    el().classList.add('on'); el().removeAttribute('aria-hidden'); document.body.style.overflow='hidden';
+    $('.p-scroll',el()).scrollTop=0; draw(false);
+    if(mode==='show') play();
+  }
+  function close(){ token++; playing=false; el().classList.remove('on'); el().setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
+  function init(){
+    $('#p-close').onclick=close; $('#p-m-show').onclick=()=>setMode('show'); $('#p-m-try').onclick=()=>setMode('try');
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&el().classList.contains('on')) close();});
+  }
+  return {open,close,init,get active(){return el().classList.contains('on');},get state(){return {i,mode,S,got};},_adj:adj,_tap:onTap,_adv:()=>advance()};
+})();
+
+/* ============ APP ============ */
+let curTab='start', fuseSearch=null, fuseTr=null, searchIndex=[];
+const toast=(m,ms)=>{const t=$('#toast'); t.textContent=m; t.classList.add('on'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('on'),ms||2600);};
+const QUICK={fanplus:'Everyday baking and roasting, several shelves',intbake:'Cakes with moist toppings',ecofan:'Small, quick jobs, saves energy',conv:'Traditional recipes, delicate bakes, sirloin and fillet',booster:'Fast pre-heat only, not for cooking',airfry:'Crisp chips and snacks, single layer',fullgrill:'Flat thin cuts, toast, browning tops',fangrill:'Thicker grilled food, chicken, sausages',bottom:'Listed in the manual but not explained',auto:'Guided recipes on the display',pyro:'Self-cleaning'};
+const MORDER=['fanplus','intbake','ecofan','conv','booster','airfry','fullgrill','fangrill','bottom','auto','pyro'];
+const modeById=id=>MODES.filter(m=>m.id===id)[0];
+const recT=id=>FN[id].rec?FN[id].rec+' °C':'—';
+
+function showTab(name,noScroll){
+  curTab=name;
+  $$('.view').forEach(v=>v.classList.toggle('on',v.id==='view-'+name));
+  $$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===name?'true':'false'));
+  if(!noScroll) window.scrollTo({top:0,behavior:'instant' in window?'instant':'auto'});
+  const v=$('#view-'+name);
+  if(window.gsap&&v&&!matchMedia('(prefers-reduced-motion:reduce)').matches) gsap.fromTo(v,{opacity:0,y:10},{opacity:1,y:0,duration:.32,ease:'power2.out'});
+  try{history.replaceState(null,'','#'+name);}catch(e){}
+}
+function openSheet(html){
+  $('#sheet-body').innerHTML=html; $('#scrim').classList.add('on'); $('#sheet').classList.add('on'); $('#sheet').setAttribute('aria-hidden','false');
+  if(window.gsap&&!matchMedia('(prefers-reduced-motion:reduce)').matches) gsap.from('#sheet-body > *',{y:8,opacity:0,duration:.3,stagger:.04,delay:.08});
+}
+function closeSheet(){ $('#scrim').classList.remove('on'); $('#sheet').classList.remove('on'); $('#sheet').setAttribute('aria-hidden','true'); }
+function launch(id,mode){ const f=SCRIPTS[id]; if(!f) return; Player.open(f(),mode||'try'); }
+
+/* ---- mode pieces ---- */
+function modeCard(m,open){
+  const f=FN[m.id];
+  return '<details class="card mode" id="mode-'+m.id+'"'+(open?' open':'')+' style="--mc:'+f.col+'"><summary><span class="mi">'+svgI(f.ic)+'</span><span class="mt"><b>'+esc(f.n)+'</b><small>'+esc(QUICK[m.id])+'</small></span><span class="pill gray">'+(f.rec?f.rec+' °C':f.rng)+'</span></summary>'+
+    '<div class="mbody"><p style="margin:10px 0 4px">'+esc(m.does)+'</p>'+
+    '<div class="mk"><b>Where on the dial</b> '+esc(m.where)+(f.rec?' · <b>Starts at</b> '+f.rec+' °C · <b>Range</b> '+esc(f.rng):'')+'</div>'+
+    '<div class="eyebrow" style="margin:12px 0 4px">Best for</div><ul class="bl">'+m.best.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+
+    '<div class="eyebrow" style="margin:12px 0 4px">Watch out</div><ul class="bl wo">'+m.watch.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+
+    '<div class="hint ok" style="margin-top:10px"><b>Rule of thumb:</b> '+esc(m.tip)+'</div></div></details>';
+}
+function modeSheet(id){
+  const m=modeById(id); if(!m) return; const f=FN[id];
+  let h='<div class="grab"></div><div class="row"><span class="mi" style="--mc:'+f.col+'">'+svgI(f.ic)+'</span><h3>'+esc(f.n)+'</h3></div><p style="margin:10px 0 0">'+esc(m.does)+'</p>';
+  h+='<div class="kv"><div><small>Best for</small>'+m.best.map(esc).join('<br>')+'</div><div><small>Watch out</small>'+m.watch.map(esc).join('<br>')+'</div><div><small>Starts at</small>'+(f.rec?f.rec+' °C ('+esc(f.rng)+')':esc(f.rng))+'</div></div>';
+  h+='<div class="row" style="margin-top:14px"><button class="btn primary" id="sheet-all">See all modes</button><button class="btn" id="sheet-close">Close</button></div>';
+  openSheet(h); $('#sheet-close').onclick=closeSheet; $('#sheet-all').onclick=()=>{closeSheet();showMode('all');const c=$('#mode-'+id); if(c){c.open=true;c.scrollIntoView({behavior:'smooth',block:'center'});}};
+}
+function shelfTxt(s,fit){
+  if(s==='Floor') return 'On the floor';
+  const p=s.split('|'); if(p.length===1) return 'Level '+s;
+  const v=fit?p[0]:p[1];
+  if(v==='–') return 'No FlexiClip: level '+p[1];
+  return 'Level '+v;
+}
+function dishCard(d,fit){
+  const f=FN[d.m];
+  return '<div class="dish"><div class="dh"><b>'+esc(d.f)+'</b><button class="mp" data-m="'+d.m+'" style="--mc:'+f.col+'"><i></i>'+esc(f.n)+'</button></div>'+
+    '<div class="dg"><span><small>Temp</small>'+esc(d.t)+' °C</span><span><small>Time</small>'+esc(d.time)+'</span><span><small>Shelf</small>'+esc(shelfTxt(d.s,fit))+'</span><span><small>Pre-heat</small>'+esc(d.p)+'</span></div>'+
+    (d.n?'<div class="dn">'+esc(d.n)+'</div>':'')+'</div>';
+}
+let pickCat=-1, pickQ='';
+function renderPick(){
+  const fit=lsGet('ov.fc','1')==='1';
+  const q=pickQ.trim().toLowerCase();
+  const list=DISHES.filter(d=>(pickCat<0||d.c===pickCat)&&(!q||(d.f+' '+FN[d.m].n+' '+CATS[d.c]).toLowerCase().indexOf(q)>-1));
+  $('#dish-list').innerHTML=list.length?list.map(d=>dishCard(d,fit)).join(''):'<div class="note">Nothing matches. Try “chicken”, “cake”, “pizza” or “chips”.</div>';
+  $$('#dish-list .mp').forEach(b=>b.onclick=()=>modeSheet(b.dataset.m));
+  $$('#dish-cats .chip').forEach(c=>c.classList.toggle('sel',+c.dataset.c===pickCat));
+}
+function showMode(which){
+  $('#m-pick').classList.toggle('on',which==='pick'); $('#m-all').classList.toggle('on',which==='all');
+  $('#pane-pick').hidden=which!=='pick'; $('#pane-all').hidden=which!=='all';
+}
+function buildModes(){
+  $('#dish-cats').innerHTML='<button class="chip" data-c="-1">All</button>'+CATS.map((c,i)=>'<button class="chip" data-c="'+i+'">'+esc(c)+'</button>').join('');
+  $$('#dish-cats .chip').forEach(b=>b.onclick=()=>{pickCat=+b.dataset.c; renderPick();});
+  $('#dish-q').addEventListener('input',e=>{pickQ=e.target.value; renderPick();});
+  const fc=$('#fc-toggle'); fc.checked=lsGet('ov.fc','1')==='1';
+  fc.onchange=()=>{lsSet('ov.fc',fc.checked?'1':'0'); renderPick();};
+  $('#m-pick').onclick=()=>showMode('pick'); $('#m-all').onclick=()=>showMode('all');
+  $('#mode-cards').innerHTML=MORDER.map((id,i)=>modeCard(modeById(id),false)).join('');
+  $('#mode-rows').innerHTML=MORDER.map(id=>'<tr><td><b>'+esc(FN[id].n)+'</b></td><td>'+recT(id)+'</td><td>'+esc(FN[id].rng)+'</td><td>'+esc(QUICK[id])+'</td></tr>').join('');
+  renderPick(); showMode('pick');
+}
+
+/* ---- Start ---- */
+function buildStart(){
+  const tiles=[
+    {id:'modes',icon:'flame',t:'Which mode?',s:'What each one does and when'},
+    {id:'clock',icon:'clock',t:'Reset the clock',s:'After a power cut',cls:'t-warn'},
+    {id:'tips',icon:'cake',t:'Cooking tips',s:'Baking, roasting, grilling'},
+    {id:'pyro',icon:'clean',t:'Clean the oven',s:'Pyrolytic, and care'}
+  ];
+  $('#tiles').innerHTML=tiles.map(t=>'<button class="tile '+(t.cls||'')+'" data-tile="'+t.id+'"><span class="ti">'+svgI(t.icon)+'</span><b>'+t.t+'</b><small>'+t.s+'</small></button>').join('');
+  $$('[data-tile]').forEach(b=>b.onclick=()=>{const id=b.dataset.tile; if(id==='modes'||id==='tips') showTab(id); else launch(id,'try');});
+}
+
+/* ---- search ---- */
+function buildSearchIndex(){
+  const kw={clock:'clock time of day power cut power failure 12:00 reset set time',clockopt:'clock display night dimming 12 hour 24 hour time format',rectemp:'recommended temperature default start temp',lock:'system lock child lock locked press ok 6 seconds',lang:'language flag wrong language',home:'wifi miele app remote control update network',cook:'cook start use function dial temperature basic',duration:'duration finish at start at delay timer',minder:'minute minder kitchen timer egg',booster:'booster pre-heat preheat fast heat up',airfry:'air fry airfry chips crispy',pyro:'pyrolytic self clean cleaning ash',first:'first use new oven heat up'};
+  TASKS.forEach(t=>searchIndex.push({k:'guide',title:t.t,sub:t.s,kw:kw[t.id]||'',go:()=>launch(t.id,'try')}));
+  MORDER.forEach(id=>searchIndex.push({k:'mode',title:FN[id].n,sub:QUICK[id],kw:'mode function '+modeById(id).best.join(' '),go:()=>{showTab('modes');showMode('all');const c=$('#mode-'+id); if(c){c.open=true;c.scrollIntoView({behavior:'smooth',block:'center'});}}}));
+  DISHES.forEach(d=>searchIndex.push({k:'dish',title:d.f,sub:FN[d.m].n+', '+d.t+' °C, '+d.time,kw:CATS[d.c],go:()=>{showTab('modes');showMode('pick');pickQ=d.f.split(' (')[0];$('#dish-q').value=pickQ;pickCat=-1;renderPick();}}));
+  MESSAGES.forEach(m=>searchIndex.push({k:'fix',title:m.q,sub:m.a.slice(0,80),kw:'problem message fault error trouble '+m.q,go:()=>{showTab('help');const q=$('#tr-q');q.value=m.q;q.dispatchEvent(new Event('input'));$('#trouble').scrollIntoView({behavior:'smooth'});}}));
+  TIPS.forEach(t=>searchIndex.push({k:'tips',title:t.h,sub:t.items[0].slice(0,80),kw:t.items.join(' '),go:()=>{showTab('tips');const c=$('[data-tip="'+t.h+'"]');if(c){c.open=true;c.scrollIntoView({behavior:'smooth'});}}}));
+  searchIndex.push({k:'help',title:'Settings map',sub:'Where every setting lives',kw:'settings menu volume brightness units language cooling fan demo mode factory',go:()=>{showTab('help');$('#settings-card').open=true;$('#settings-card').scrollIntoView({behavior:'smooth'});}});
+  searchIndex.push({k:'help',title:'Replace the oven lamp',sub:'Halogen G9, 25 W',kw:'light bulb lamp halogen replace',go:()=>{showTab('help');const q=$('#tr-q');q.value='oven light';q.dispatchEvent(new Event('input'));$('#trouble').scrollIntoView({behavior:'smooth'});}});
+  if(window.Fuse) fuseSearch=new Fuse(searchIndex,{keys:[{name:'title',weight:.5},{name:'kw',weight:.35},{name:'sub',weight:.15}],threshold:.36,ignoreLocation:true,minMatchCharLength:2});
+}
+function runSearch(q){
+  q=q.trim(); const box=$('#results'); if(!q){box.innerHTML='';return;}
+  let hits;
+  if(fuseSearch) hits=fuseSearch.search(q).slice(0,7).map(r=>r.item);
+  else{const t=q.toLowerCase().split(/\s+/); hits=searchIndex.filter(x=>t.every(w=>(x.title+' '+x.sub+' '+x.kw).toLowerCase().indexOf(w)>-1)).slice(0,7);}
+  box.innerHTML=hits.length?hits.map((h,i)=>'<button class="res" data-i="'+i+'"><span class="pill gray">'+h.k+'</span><span><b>'+esc(h.title)+'</b><small>'+esc(h.sub)+'</small></span></button>').join(''):'<div class="note">No match. Try “clock”, “chicken”, “grill” or “pyrolytic”.</div>';
+  $$('.res',box).forEach(b=>b.onclick=()=>{hits[+b.dataset.i].go();});
+}
+
+/* ---- How to ---- */
+function buildHow(){
+  const groups=['Clock and settings','Cooking','Care'];
+  $('#tasks').innerHTML=groups.map(g=>'<div class="eyebrow" style="margin:14px 2px 6px">'+g+'</div><div class="tasks">'+TASKS.filter(t=>t.g===g).map(t=>
+    '<button class="task" data-task="'+t.id+'"><span class="ti">'+svgI(t.icon)+'</span><span><b>'+t.t+'</b><small>'+t.s+'</small></span><span class="spacer"></span><span class="pill gray">Steps</span></button>').join('')+'</div>').join('');
+  $$('[data-task]').forEach(b=>b.onclick=()=>launch(b.dataset.task,'try'));
+}
+
+/* ---- Tips ---- */
+function buildTips(){
+  $('#tips-list').innerHTML=TIPS.map((t,i)=>'<details class="card tipc" data-tip="'+esc(t.h)+'"'+(i===0?' open':'')+'><summary><span class="ti">'+svgI(t.ic)+'</span><b>'+esc(t.h)+'</b></summary><ul class="bl" style="margin-top:10px">'+t.items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>').join('');
+  $('#care-list').innerHTML=CARE.map(x=>'<li>'+esc(x)+'</li>').join('');
+}
+
+/* ---- Help ---- */
+function buildHelp(){
+  $('#set-rows').innerHTML=SETTINGS.map(r=>'<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td></tr>').join('');
+  $('#srcs').innerHTML=SOURCES.map(s=>'<li>'+esc(s.t)+'</li>').join('');
+  $('#b-print').onclick=()=>window.print();
+  fuseTr=window.Fuse?new Fuse(MESSAGES,{keys:['q','a'],threshold:.35,ignoreLocation:true}):null;
+  const render=list=>{
+    $('#tr-list').innerHTML=list.length?list.map(c=>'<button class="code" aria-expanded="false"><div class="h"><span style="flex:1;text-align:left;font-weight:650">'+esc(c.q)+'</span><span class="pill '+c.s+'">'+({ok:'Normal',warn:'Fix it',bad:'Get help'}[c.s])+'</span></div><div class="b">'+esc(c.a)+'</div></button>').join(''):'<div class="note">No match. If something looks wrong and nothing here fits, switch off and call Miele.</div>';
+    $$('#tr-list .code').forEach(b=>b.onclick=()=>b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true'));
+  };
+  const q=$('#tr-q'); const apply=()=>{const v=q.value.trim(); render(v?(fuseTr?fuseTr.search(v).map(r=>r.item):MESSAGES.filter(c=>(c.q+' '+c.a).toLowerCase().indexOf(v.toLowerCase())>-1)):MESSAGES);};
+  q.addEventListener('input',apply); apply();
+}
+
+/* ---- theme + tour ---- */
+function setTheme(t){document.documentElement.setAttribute('data-theme',t); lsSet('ov.theme',t); $('#b-theme').innerHTML=svgI(t==='dark'?'sun':'moon');}
+function tour(){
+  const d=window.driver&&window.driver.js&&window.driver.js.driver;
+  if(!d){toast('Tabs along the bottom: Start, Modes, How to, Tips, Help',4000);return;}
+  const dr=d({showProgress:true,allowClose:true,popoverClass:'ac-tour',steps:[
+    {element:'#search-in',popover:{title:'Search anything',description:'Type “clock”, “chicken”, “grill” or “pyrolytic”.'}},
+    {element:'#tiles',popover:{title:'Quick jobs',description:'The four things you will most likely need.'}},
+    {element:'#tab-modes',popover:{title:'Modes',description:'What each oven function does, and a “what am I cooking?” picker with temperature, time and shelf.'}},
+    {element:'#tab-how',popover:{title:'How to',description:'Step-by-step walkthroughs, including resetting the clock.'}},
+    {element:'#tab-tips',popover:{title:'Tips',description:'Baking, roasting, grilling, AirFry, shelves, energy and safety.'}},
+    {element:'#tab-help',popover:{title:'Help',description:'What display messages mean, the settings map, and a printable cheat sheet.'}}
+  ]}); showTab('start'); setTimeout(()=>dr.drive(),150); lsSet('ov.toured','1');
+}
+
+function init(){
+  setTheme(lsGet('ov.theme',matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+  $('#b-theme').onclick=()=>setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
+  $('#b-tour').onclick=tour;
+  $$('.tab').forEach(t=>t.onclick=()=>showTab(t.dataset.tab));
+  $('#scrim').onclick=closeSheet;
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();});
+  buildStart(); buildModes(); buildHow(); buildTips(); buildHelp(); buildSearchIndex(); Player.init();
+  $('#search-in').addEventListener('input',e=>runSearch(e.target.value));
+  const h=(location.hash||'').replace('#',''); showTab(['start','modes','how','tips','help'].indexOf(h)>-1?h:'start',true);
+  if(!lsGet('ov.toured','')){ setTimeout(()=>{const busy=document.querySelector('.player.on,.sheet.on'); if(!busy&&document.querySelector('#view-start.on')) toast('New here? Tap the ? at the top for a 30-second tour.',5000);},1200); lsSet('ov.toured','1'); }
+  window.__ready=true;
+}
+window.addEventListener('DOMContentLoaded',init);
+
+
+</script>
+</body>
+</html>
