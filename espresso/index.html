@@ -202,7 +202,7 @@ details.card[open]>summary::after{content:"–"}
   .toast{bottom:24px}
   .p-replica svg.rep{max-height:50vh}
 }
-@media(prefers-reduced-motion:reduce){*:not(.led):not(.bar):not(.bar *){animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*:not(.led):not(.led *):not(.bar):not(.bar *):not(.zhint){animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 @media print{
   :root{--bg:#fff;--card:#fff;--ink:#000;--line:#bbb;--mute:#333}
   .top,.tabs,.toast,.scrim,.sheet,.player,.no-print,.rep-wrap{display:none!important}
@@ -214,48 +214,59 @@ details.card[open]>summary::after{content:"–"}
 @media print{#cheat{display:block!important}}
 .ac-tour{border-radius:16px!important}
 
-/* ---- espresso panel replica ---- */
-.rep{--led:#ffc24d;--ledoff:#454a52}
-.rep .panel{fill:#1d2024;stroke:#3a3f46;stroke-width:3}
-.rep .div{stroke:#34393f;stroke-width:3;stroke-dasharray:3 9}
-.rep .btn .bg{fill:#2b3036;stroke:#5a616a;stroke-width:3}
-.rep .btn .ic{fill:none;stroke:#d9dee3;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
-.rep .btn .num{fill:#d9dee3;font:700 30px Inter,system-ui,sans-serif;pointer-events:none}
-.rep .lab{fill:#c3cad1;font:700 25px Inter,system-ui,sans-serif;letter-spacing:.07em;pointer-events:none}
-.rep .btn{cursor:pointer;outline:none;transform-box:fill-box;transform-origin:center}
-.rep .btn:focus-visible .bg{stroke:var(--accent);stroke-width:5}
-.rep .btn.pressed{animation:press .22s ease-out}
-@keyframes press{0%{transform:scale(.93)}100%{transform:scale(1)}}
-.rep .btn.hl .bg{stroke:#fff;stroke-width:6;animation:glow 1.1s ease-in-out infinite}
-.rep .btn.hl2 .bg{stroke:#fff;stroke-width:4;stroke-dasharray:10 8;animation:glow 1.4s ease-in-out infinite}
-@keyframes glow{50%{filter:drop-shadow(0 0 10px #fff)}}
+/* ---- espresso panel replica (brushed stainless drawing) ---- */
+.rep{--led:#ffae2b;--ledhi:#ffe7a3;--ink:#2f3338;--hl:#e8590c}
+[data-theme=dark] .rep{--hl:#ffb347}
+.rep .edge{fill:none;stroke:#7a8188;stroke-width:2}
+.rep .ink{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.rep .ink circle{fill:none}
+.rep .lab{fill:var(--ink);font:700 23px Inter,system-ui,sans-serif;letter-spacing:.09em;pointer-events:none}
+.rep .lab.sm{font-size:19px;letter-spacing:.08em}
+.rep .dig{fill:var(--ink);font:700 21px Inter,system-ui,sans-serif;pointer-events:none}
+.rep .well{fill:#121418;stroke:rgba(0,0,0,.5);stroke-width:2}
+.rep .wellhi{fill:#fff;opacity:.8}
+.rep .track{fill:none;stroke:#2d3136;stroke-width:9}
+.rep .seg{fill:#2b2f34;stroke:#3c4147;stroke-width:1.5}
+.rep .lit,.rep .bl{opacity:0}
+.rep .led .lit{fill:none;stroke:var(--led);stroke-width:9}
+.rep .led .bl{fill:none;stroke:var(--led);stroke-width:20;--o:.8}
+.rep .bar .bl{fill:var(--led);--o:.85}
+.rep .led.on .lit,.rep .bar.on .lit{opacity:1}
+.rep .led.on .bl,.rep .bar.on .bl{opacity:.8}
+.rep .led.fl .lit,.rep .led.fl .bl,.rep .led.fa .lit,.rep .led.fa .bl,.rep .bar.fl .lit,.rep .bar.fl .bl{animation:fo 1s step-end infinite}
+.rep .led.fb .lit,.rep .led.fb .bl{animation:fo2 1s step-end infinite}
+.rep .bar.sw .lit,.rep .bar.sw .bl{animation:fs 1.2s step-end infinite}
+.rep .bar.sw.r1 .lit,.rep .bar.sw.r1 .bl{animation-delay:.3s}
+.rep .bar.sw.r2 .lit,.rep .bar.sw.r2 .bl{animation-delay:.6s}
+@keyframes fo{0%{opacity:var(--o,1)}50%{opacity:0}}
+@keyframes fo2{0%{opacity:0}50%{opacity:var(--o,1)}}
+@keyframes fs{0%{opacity:var(--o,1)}25%{opacity:0}}
+.rep .hit{fill:transparent}
+.rep .btn{cursor:pointer;outline:none}
+.rep .btn .cap{transform-box:fill-box;transform-origin:center}
+.rep .btn.pressed .cap{animation:press .22s ease-out}
+@keyframes press{0%{transform:scale(.92)}100%{transform:scale(1)}}
+.rep .hlring{fill:none;stroke:var(--hl);stroke-width:7;opacity:0;pointer-events:none}
+.rep .btn.hl .hlring{opacity:1;animation:hlp 1.1s ease-in-out infinite}
+.rep .btn.hl2 .hlring{opacity:.85;stroke-width:5;stroke-dasharray:12 9;animation:hlp 1.4s ease-in-out infinite}
+.rep .btn:focus-visible .hlring{opacity:1;stroke:var(--accent);stroke-dasharray:none}
+@keyframes hlp{50%{opacity:.3}}
 .rep .btn.shake{animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-.rep .tagdot{display:none}
-/* lights */
-.rep .led{fill:none;stroke:var(--ledoff);stroke-width:10}
-.rep .led.on{stroke:var(--led);filter:drop-shadow(0 0 7px var(--led))}
-.rep .led.fl{animation:flA 1s step-end infinite}
-.rep .led.fa{animation:flA 1s step-end infinite}
-.rep .led.fb{animation:flB 1s step-end infinite}
-@keyframes flA{0%{stroke:var(--led);filter:drop-shadow(0 0 7px var(--led))}50%{stroke:var(--ledoff);filter:none}}
-@keyframes flB{0%{stroke:var(--ledoff);filter:none}50%{stroke:var(--led);filter:drop-shadow(0 0 7px var(--led))}}
-.rep .bar rect{fill:#262a2f;stroke:#454a52;stroke-width:3}
-.rep .bar text{fill:#8b939c;font:700 19px Inter,system-ui,sans-serif;letter-spacing:.09em}
-.rep .bar.on rect{fill:var(--led);stroke:var(--led);filter:drop-shadow(0 0 7px var(--led))}
-.rep .bar.on text{fill:#2a1a00}
-.rep .bar.fl rect{animation:bR 1s step-end infinite}
-.rep .bar.fl text{animation:bT 1s step-end infinite}
-@keyframes bR{0%{fill:var(--led);stroke:var(--led)}50%{fill:#262a2f;stroke:#454a52}}
-@keyframes bT{0%{fill:#2a1a00}50%{fill:#8b939c}}
-.rep .bar.sw rect{animation:bsR 1.2s step-end infinite}
-.rep .bar.sw text{animation:bsT 1.2s step-end infinite}
-@keyframes bsR{0%{fill:var(--led);stroke:var(--led)}25%{fill:#262a2f;stroke:#454a52}}
-@keyframes bsT{0%{fill:#2a1a00}25%{fill:#8b939c}}
-.rep .bar.sw.r1 rect,.rep .bar.sw.r1 text{animation-delay:.3s}
-.rep .bar.sw.r2 rect,.rep .bar.sw.r2 text{animation-delay:.6s}
 .rep .hs{fill:transparent;stroke:transparent;stroke-width:3;cursor:pointer}
-.rep .hs:hover,.rep .hs:focus-visible,.rep .hs.sel{stroke:var(--accent);fill:color-mix(in srgb,var(--accent) 16%,transparent);outline:none}
+.rep .hs:hover,.rep .hs:focus-visible,.rep .hs.sel{stroke:var(--hl);fill:color-mix(in srgb,var(--hl) 14%,transparent);outline:none}
+/* machine stage */
+.stage-host{height:380px;transition:height .56s cubic-bezier(.4,0,.2,1);overflow:hidden;border-radius:14px}
+svg.rep.stage{height:100%;width:100%}
+.rep.stage:not(.zoomed) .pg{pointer-events:none}
+.rep .mhs{fill:transparent;cursor:pointer;outline:none}
+.rep .mhs:hover,.rep .mhs:focus-visible{fill:color-mix(in srgb,var(--hl) 12%,transparent);stroke:var(--hl);stroke-width:2.5;stroke-dasharray:7 6}
+.rep .zhint{fill:none;stroke:var(--hl);stroke-width:3;stroke-dasharray:8 7;animation:zh 1.6s ease-in-out infinite;pointer-events:none}
+@keyframes zh{50%{opacity:.2}}
+.rep.zoomed .mhsg,.rep.zoomed .zhint{display:none}
+.stage-bar{display:flex;align-items:center;gap:8px;min-height:36px}
+.part-cap{margin-top:10px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.part-cap b.t{display:block;margin-bottom:2px}
 .legend-row{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}
 .legend-row:first-child{border-top:0}
 .legend-row .dot{width:12px;height:12px;border-radius:50%;margin-top:6px;flex:none}
@@ -297,9 +308,10 @@ details.card[open]>summary::after{content:"–"}
   <div id="results" class="results" style="margin-top:-6px"></div>
   <div class="tiles" id="tiles"></div>
   <div class="card">
-    <div class="row"><h3>Your front panel</h3><span class="spacer"></span><span class="note">Tap any button</span></div>
+    <div class="stage-bar"><h3 id="stage-title">Your machine</h3><span class="spacer"></span><button class="btn sm ghost" id="stage-back" style="display:none">← Whole machine</button></div>
     <div class="rep-wrap" style="margin-top:10px"><div id="start-rep"></div></div>
-    <p class="note" style="margin-top:10px">This is a simplified picture of the five controls. Your real panel’s artwork and spacing may differ a little. Lights glow amber here; yours may look different.</p>
+    <div id="part-cap" class="part-cap" aria-live="polite"></div>
+    <p class="note" style="margin-top:10px">Original drawing based on your booklet, not Breville artwork. Lights glow amber here; on your machine the colour may differ.</p>
   </div>
 </section>
 
@@ -392,7 +404,7 @@ details.card[open]>summary::after{content:"–"}
     <h3>Where this came from</h3>
     <div class="warnbox">Built from Breville’s own instruction book for the BES500 (Australia and New Zealand and US editions) and Breville’s support pages. Where Breville’s tables disagreed with each other, I used the more conservative step and said so. Always trust what your own machine shows.</div>
     <ul class="srcs" id="srcs" style="padding-left:18px"></ul>
-    <p class="note">Gaps in Breville’s documents: the descaler amount, the cleaning cycle length and the auto-off time are not stated. The panel picture is a simplification. Not an official Breville product.</p>
+    <p class="note">Gaps in Breville’s documents: the descaler amount, the cleaning cycle length and the auto-off time are not stated. The machine and panel pictures are original drawings based on your booklet, not Breville artwork. Not an official Breville product.</p>
   </div>
 </section>
 </main>
@@ -404,13 +416,13 @@ details.card[open]>summary::after{content:"–"}
     <tr><td><b>On / Off</b></td><td>On: tap 1 CUP, 2 CUP or STEAM. Off: press 1 CUP + STEAM together.</td></tr>
     <tr><td><b>Shot sizes</b></td><td>Preset about 30 ml (1 CUP) and 60 ml (2 CUP). Program: hold 1 CUP + 2 CUP for 2 s, tap a cup button to start, tap again to stop.</td></tr>
     <tr><td><b>Milk</b></td><td>MILK TEMP: Warm / Ideal / Hot. MILK FOAM: Low / Medium / High. Lower the wand, then press STEAM.</td></tr>
-    <tr><td><b>Hot water</b></td><td>Lift the wand, press 1 CUP + MILK FOAM. 1 CUP to stop.</td></tr>
+    <tr><td><b>Hot water</b></td><td>Press 1 CUP + MILK FOAM in ready mode. Water comes from the steam wand; any button stops it.</td></tr>
     <tr><td><b>1 CUP + 2 CUP flash in turns</b></td><td>Clean due (200 shots). Disc + tablet in basket, 2 L container, tank to MAX. Hold 1 CUP + 2 CUP for 5 s, tap a cup button. (STEAM skips it for now.)</td></tr>
     <tr><td><b>1 CUP + STEAM flash, in turns with 2 CUP</b></td><td>Descale. Machine off, tank to DESCALE line plus descaler, 2 L container. Hold 1 CUP + STEAM for 5 s, tap one. Refill to MAX when it pauses and tap again.</td></tr>
     <tr><td><b>MILK lights run downward</b></td><td>Lower the steam wand.</td></tr>
     <tr><td><b>STEAM dark, MILK lights all flash</b></td><td>Wand blocked. Hold STEAM 5 s with wand lowered. Still flashing: clear the tip with the cleaning tool.</td></tr>
     <tr><td><b>Buttons dark</b></td><td>Machine off or tank low. Fill and push the tank fully down.</td></tr>
-    <tr><td><b>Machine stops</b></td><td>Thermal cut-out. Press 1 CUP + STEAM, unplug, wait 30 to 60 minutes.</td></tr>
+    <tr><td><b>Machine stops</b></td><td>Thermal cut-out. Hold 1 CUP + STEAM for 5 s, unplug, wait 30 to 60 minutes.</td></tr>
     <tr><td><b>Help</b></td><td>Breville Australia 1300 139 798 · New Zealand 0800 273 845</td></tr>
   </tbody></table>
 </section>
@@ -446,21 +458,30 @@ const LV={mt:['','Warm','Ideal','Hot'],mf:['','Low','Medium','High']};
 const BTN_INFO={
   b1:{name:'1 CUP',does:'Pours one preset shot (about 30 ml) and stops by itself. Press it again mid-shot to stop early.',
     home:'Holding it instead of tapping gives a manual pre-infusion: it soaks the coffee for as long as you hold, then pours when you let go. With nothing in the group head it rinses (purges) the group head.',
-    tip:'1 CUP is part of most button combinations: with STEAM it switches the machine off, with 2 CUP it programs shot size, with MILK FOAM it runs hot water.',go:'prog1'},
+    tip:'1 CUP is part of most button combinations: with STEAM it switches the machine off, with 2 CUP it programs shot size, with MILK FOAM it runs hot water through the steam wand.',go:'prog1'},
   b2:{name:'2 CUP',does:'Pours a double shot (about 60 ml) and stops by itself. Press again to stop early.',
     home:'Works like 1 CUP for manual pre-infusion: hold it, release to start the pour, tap again to stop.',
     tip:'Change the size of either shot by programming it (hold 1 CUP and 2 CUP for 2 seconds).',go:'prog2'},
   st:{name:'STEAM',does:'Starts automatic, hands-free milk texturing. It heats and aerates the milk to the temperature and foam you chose, then stops by itself.',
-    home:'The wand must be lowered into the jug first. If the MILK lights run downward instead, the wand is still up. Holding STEAM for 5 seconds (wand lowered) purges the wand.',
+    home:'The wand must be lowered into the jug first, with the jug resting on the milk temperature sensor on the drip tray. If the MILK lights run downward instead, the wand is still up. Before texturing, a quick purge is recommended: tap STEAM to start it and tap again to stop. Holding STEAM for 5 seconds (wand lowered) purges the wand. Manual milk texturing also exists (booklet p. 13): auto texturing and auto shut-off are off then, so you stop it yourself by pressing STEAM.',
     tip:'STEAM also has jobs in combinations: with 1 CUP it switches the machine off; pressing it on a clean alert skips that alert for now.',go:'basics'},
   mt:{name:'MILK TEMP',does:'Chooses how hot the milk gets: Warm, Ideal or Hot. Each press moves to the next level.',
     home:'The machine remembers your choice and uses it again next time it is switched on.',tip:'Use the Milk setting builder on the How to tab to practise it.',go:'milk'},
   mf:{name:'MILK FOAM',does:'Chooses how much air goes into the milk: Low, Medium or High. Each press moves to the next level.',
-    home:'Remembered between uses, like MILK TEMP.',tip:'MILK FOAM is also the second button for hot water: lift the wand and press 1 CUP + MILK FOAM.',go:'hot'}
+    home:'Remembered between uses, like MILK TEMP.',tip:'MILK FOAM is also the second button for hot water: press 1 CUP + MILK FOAM in ready mode. Any button stops it.',go:'hot'}
+};
+
+const PARTS={
+  panel:{t:'Control panel',d:'Three round buttons (1 CUP, 2 CUP, STEAM) and two rows of milk settings.'},
+  pf:{t:'Portafilter and group head',d:'54 mm stainless steel portafilter. Lock it in before you press 1 CUP or 2 CUP. Warm it under hot water first for a hotter cup.',go:'basics',goL:'Everyday basics'},
+  wand:{t:'Steam wand',d:'Textures milk automatically, and also delivers hot water (1 CUP + MILK FOAM). Always return it to the lowered position after use so it purges itself. Skipping that can block it.',go:'wand',goL:'Steam wand blocked'},
+  tank:{t:'Water tank (1.9 L)',d:'Fill to MAX and push it fully down. When the water runs low, the three main buttons go dark. Refill and they light again.'},
+  sensor:{t:'Milk jug temperature sensor',d:'Stand the milk jug on this pad on the drip tray during automatic texturing. The machine reads the milk temperature through it.',go:'milk',goL:'Milk settings'},
+  tray:{t:'Drip tray and grid',d:'Both lift out for cleaning. The tray has a full indicator that rises through the grid. Empty it before it overflows.'}
 };
 
 const LIGHT_INFO={
-  b1:{t:'1 CUP light',d:'<b>Lit steadily:</b> ready. <b>Dark:</b> machine off or water low. <b>Flashing:</b> shot running (or a program is selected). <b>Flashing in turns with 2 CUP:</b> time for a cleaning cycle (about every 200 shots). <b>Flashing with STEAM in turns with 2 CUP:</b> descale alert.'},
+  b1:{t:'1 CUP light',d:'<b>Lit steadily:</b> ready. <b>Lit on its own just after plugging in:</b> press it to run the first-use cycle. <b>Dark:</b> machine off or water low. <b>Flashing:</b> shot running (or a program is selected). <b>Flashing in turns with 2 CUP:</b> time for a cleaning cycle (about every 200 shots). <b>Flashing with STEAM in turns with 2 CUP:</b> descale alert.'},
   b2:{t:'2 CUP light',d:'<b>Lit steadily:</b> ready. <b>Dark:</b> machine off or water low. <b>Flashing:</b> double shot running. <b>Alternating with 1 CUP:</b> cleaning due. <b>Alternating against 1 CUP and STEAM:</b> descale due.'},
   st:{t:'STEAM light',d:'<b>Lit steadily:</b> ready. <b>Flashing:</b> texturing milk. <b>Off while both MILK lights flash:</b> the steam wand is blocked. <b>Flashing with 1 CUP against 2 CUP for about 15 seconds:</b> descale alert.'},
   mt:{t:'MILK TEMP lights',d:'Show the level you picked: Warm, Ideal or Hot. <b>Running downward together with MILK FOAM:</b> lower the steam wand. <b>All lit and flashing with MILK FOAM:</b> the wand is blocked.'},
@@ -472,6 +493,9 @@ const STATES={
   ready:{label:'Ready',title:'Ready to go',light:'g',
     patch:{},d:'1 CUP, 2 CUP and STEAM are all lit, and your milk settings show on the right. The tank is seated and the machine is warm.',
     do:'Nothing. Make coffee.'},
+  plugin:{label:'Just plugged in',title:'Just plugged in',light:'g',
+    patch:{L:{b2:'off',st:'off'},mt:0,mf:0},d:'Straight after you plug the machine in, only 1 CUP is lit. (Some other regional manuals say all three blink for 3 seconds first.)',
+    do:'On a brand-new machine, press 1 CUP to run the first-use cycle. It rinses the machine and primes the heating, then all the lights come on. Otherwise just tap 1 CUP, 2 CUP or STEAM.',go:'basics'},
   dark:{label:'All dark',title:'Buttons are dark',light:'a',
     patch:{L:{b1:'off',b2:'off',st:'off'},mt:0,mf:0},d:'Either the machine is off, or the water level is too low (the buttons go dark when the tank runs low).',
     do:'Check the power point is on, then tap 1 CUP, 2 CUP or STEAM. If it was working a moment ago, fill the tank and push it fully down until it seats.'},
@@ -517,7 +541,8 @@ const COMBOS=[
   ['Turn off','Press 1 CUP + STEAM together'],
   ['Program a shot size','Hold 1 CUP + 2 CUP for 2 s, then 1 CUP or 2 CUP to start and again to stop'],
   ['Manual pre-infusion','Hold 1 CUP or 2 CUP, release to pour, tap again to stop'],
-  ['Hot water','Lift the wand, press 1 CUP + MILK FOAM. 1 CUP to stop'],
+  ['Hot water (from the wand)','Press 1 CUP + MILK FOAM in ready mode. Any button stops it'],
+  ['Purge before texturing','Tap STEAM to start, tap again to stop'],
   ['Purge the steam wand','Hold STEAM for 5 s with the wand lowered'],
   ['Clean (alert showing)','Hold 1 CUP + 2 CUP for 5 s, then tap one'],
   ['Clean early (alert not showing)','Machine off. Hold 2 CUP + STEAM for 5 s, then tap one'],
@@ -525,7 +550,7 @@ const COMBOS=[
   ['Descale mode','Machine off. Hold 1 CUP + STEAM for 5 s, then tap one'],
   ['Dismiss a descale alert','Press a flashing button'],
   ['Reset shot sizes','Off, hold 1 CUP + 2 CUP for 5 s, then tap 1 CUP or 2 CUP'],
-  ['After a thermal cut-out','Hold 1 CUP + STEAM, unplug, wait 30 to 60 minutes']
+  ['After a thermal cut-out','Hold 1 CUP + STEAM for 5 s, unplug, wait 30 to 60 minutes']
 ];
 
 const TROUBLE=[
@@ -539,7 +564,7 @@ const TROUBLE=[
   {q:'Coffee is not hot enough',s:'warn',a:'Rinse and warm the portafilter under hot water before use, and check the milk jug sits correctly on the sensor if you use milk.'},
   {q:'Milk gets too hot',s:'warn',a:'Check the jug sits correctly on the sensor, and choose a lower MILK TEMP.'},
   {q:'Water drips into the tray after use',s:'ok',a:'Normal. The machine purges automatically after use. Empty the drip tray when its indicator rises through the grid.'},
-  {q:'Machine stops or will not respond',s:'bad',a:'A thermal cut-out may have tripped. Press 1 CUP + STEAM together, unplug it and let it cool for about 30–60 minutes. If it keeps happening, call Breville.'},
+  {q:'Machine stops or will not respond',s:'bad',a:'A thermal cut-out may have tripped. Hold 1 CUP + STEAM together for 5 seconds, unplug it and let it cool for about 30–60 minutes. If it keeps happening, call Breville.'},
   {q:'Too much or too little espresso',s:'warn',a:'Adjust the grind amount, the grind size, or program a new shot volume.'},
   {q:'Lights keep flashing after I cleaned or descaled',s:'warn',a:'Check the pattern again against the Status tab. A clean alert returns until the cycle is completed, and skipping it only postpones it. If a cycle seems stuck, turn it off, unplug for a minute and try again. If that fails, call Breville.'}
 ];
@@ -564,61 +589,173 @@ const SOURCES=[
   {t:'Coffee Blog: descaling the Bambino Plus (water volume, filter removal)',u:'https://coffeeblog.co.uk/?p=16663'}
 ];
 
-/* ============ REPLICA: Bambino Plus front panel (schematic) ============ */
+/* ============ REPLICA: Bambino Plus (original vector drawing, brushed stainless) ============ */
+/* Panel frame is 1000 x 390. The same panel group is used standalone (Lights tab, walkthrough player)
+   and nested inside the full machine drawing (Start tab), which zooms by animating its viewBox. */
+let _rid=0;
+const PW=1000, PH=390;
 const BTN_GEO={
-  b1:{type:'c',cx:140,cy:210,r:58,label:'1 CUP',aria:'1 CUP button'},
-  b2:{type:'c',cx:310,cy:210,r:58,label:'2 CUP',aria:'2 CUP button'},
-  st:{type:'c',cx:480,cy:210,r:58,label:'STEAM',aria:'STEAM button'},
-  mt:{type:'p',cx:670,cy:268,w:150,h:60,label:'MILK TEMP',aria:'MILK TEMP button'},
-  mf:{type:'p',cx:860,cy:268,w:150,h:60,label:'MILK FOAM',aria:'MILK FOAM button'}
+  b1:{type:'c',cx:150,cy:148,r:78,label:'1 CUP',aria:'1 CUP button'},
+  b2:{type:'c',cx:350,cy:148,r:78,label:'2 CUP',aria:'2 CUP button'},
+  st:{type:'c',cx:550,cy:148,r:78,label:'STEAM',aria:'STEAM button'},
+  mt:{type:'s',cx:795,cy:105,r:32,label:'MILK TEMP',aria:'MILK TEMP button'},
+  mf:{type:'s',cx:795,cy:265,r:32,label:'MILK FOAM',aria:'MILK FOAM button'}
 };
-const BAR_TXT={mt:['WARM','IDEAL','HOT'],mf:['LOW','MED','HIGH']};
+const PILL={mt:{cx:692,cy:105},mf:{cx:692,cy:265}};
+const ICON_Y=272, LAB_Y=340;
 function ariaName(id){return BTN_GEO[id]?BTN_GEO[id].label:id;}
+const nn=v=>Math.round(v*10)/10;
 
-function iconFor(id,g){
-  const c=g.cx,y=g.cy;
-  if(id==='b1') return '<g class="ic" transform="translate(0 -14)"><path d="M'+(c-22)+' '+(y-10)+'h38v16a14 14 0 0 1-14 14h-10a14 14 0 0 1-14-14z"/><path d="M'+(c+16)+' '+(y-6)+'h5a7 7 0 0 1 0 14h-5"/></g><text x="'+c+'" y="'+(y+40)+'" text-anchor="middle" class="num">1</text>';
-  if(id==='b2') return '<g class="ic" transform="translate(0 -14)"><path d="M'+(c-22)+' '+(y-10)+'h38v16a14 14 0 0 1-14 14h-10a14 14 0 0 1-14-14z"/><path d="M'+(c+16)+' '+(y-6)+'h5a7 7 0 0 1 0 14h-5"/></g><text x="'+c+'" y="'+(y+40)+'" text-anchor="middle" class="num">2</text>';
-  if(id==='st') return '<g class="ic"><path d="M'+(c-18)+' '+(y-22)+'c10 6-10 12 0 18s-10 12 0 18"/><path d="M'+c+' '+(y-22)+'c10 6-10 12 0 18s-10 12 0 18"/><path d="M'+(c+18)+' '+(y-22)+'c10 6-10 12 0 18s-10 12 0 18"/></g>';
-  if(id==='mt') return '<g class="ic"><path d="M'+(c-8)+' '+(y-16)+'v22a8 8 0 1 0 8 0v-22a4 4 0 0 0-8 0z" transform="translate(4 0)"/></g>';
-  if(id==='mf') return '<g class="ic"><circle cx="'+(c-14)+'" cy="'+(y+6)+'" r="5"/><circle cx="'+(c+2)+'" cy="'+(y-6)+'" r="7"/><circle cx="'+(c+16)+'" cy="'+(y+6)+'" r="5"/></g>';
+function defsMarkup(p){
+  return '<defs>'+
+  '<linearGradient id="'+p+'ss" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b9bec4"/><stop offset=".12" stop-color="#e9ebee"/><stop offset=".28" stop-color="#cbcfd3"/><stop offset=".48" stop-color="#f5f6f7"/><stop offset=".66" stop-color="#c3c7cc"/><stop offset=".85" stop-color="#e4e6e9"/><stop offset="1" stop-color="#aeb4ba"/></linearGradient>'+
+  '<linearGradient id="'+p+'sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".16" stop-color="#fff" stop-opacity=".08"/><stop offset=".72" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".24"/></linearGradient>'+
+  '<pattern id="'+p+'br" width="6" height="3" patternUnits="userSpaceOnUse"><rect width="6" height="1" fill="#000" opacity=".05"/><rect y="1.6" width="6" height=".6" fill="#fff" opacity=".13"/></pattern>'+
+  '<pattern id="'+p+'bm" width="5" height="2.2" patternUnits="userSpaceOnUse"><rect width="5" height=".7" fill="#000" opacity=".03"/><rect y="1.1" width="5" height=".4" fill="#fff" opacity=".09"/></pattern>'+
+  '<radialGradient id="'+p+'cap" cx=".36" cy=".3" r=".9"><stop offset="0" stop-color="#fdfdfd"/><stop offset=".45" stop-color="#d6dade"/><stop offset="1" stop-color="#868d95"/></radialGradient>'+
+  '<radialGradient id="'+p+'dish" cx=".62" cy=".72" r=".85"><stop offset="0" stop-color="#f4f5f6"/><stop offset="1" stop-color="#b3b9bf"/></radialGradient>'+
+  '<linearGradient id="'+p+'lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--ledhi)"/><stop offset="1" style="stop-color:var(--led)"/></linearGradient>'+
+  '<linearGradient id="'+p+'dk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#52565c"/><stop offset=".5" stop-color="#2c2f33"/><stop offset="1" stop-color="#17181b"/></linearGradient>'+
+  '<linearGradient id="'+p+'gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#dfe8ee" stop-opacity=".55"/><stop offset=".5" stop-color="#eef3f6" stop-opacity=".18"/><stop offset="1" stop-color="#cfdbe3" stop-opacity=".5"/></linearGradient>'+
+  '<filter id="'+p+'bl" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>'+
+  '</defs>';
+}
+
+/* ---- printed icons (ink on stainless) ---- */
+function cupPath(){return '<path d="M-24 -14h44v18a20 20 0 0 1-20 20h-4a20 20 0 0 1-20-20z"/><path d="M20 -8h6a9 9 0 0 1 0 18h-8"/><path d="M-30 30h56"/>';}
+function iconInk(id,x,y){
+  const t='<g class="ink" transform="translate('+x+' '+y+')">';
+  if(id==='b1') return t+cupPath()+'</g>';
+  if(id==='b2') return t+'<g transform="translate(-22 2) scale(.74)">'+cupPath()+'</g><g transform="translate(24 -4) scale(.74)">'+cupPath()+'</g></g>';
+  if(id==='st') return t+'<path d="M-24 -26c9 7-9 13 0 20s-9 13 0 20"/><path d="M0 -26c9 7-9 13 0 20s-9 13 0 20"/><path d="M24 -26c9 7-9 13 0 20s-9 13 0 20"/><path d="M-30 30h60"/></g>';
+  if(id==='mt') return t+'<path d="M-6 -24a6 6 0 0 1 12 0v26a12 12 0 1 1-12 0z"/><path d="M-1 6v12" /><path d="M16 -14h8M16 -6h8M16 2h8"/></g>';
+  if(id==='mf') return t+'<path d="M-18 -8h28l-3 30h-22z"/><path d="M10 -3h6a7 7 0 0 1 0 14h-8"/><path d="M-18 -8l-6 -5"/><circle cx="-8" cy="-18" r="4"/><circle cx="4" cy="-20" r="5"/></g>';
   return '';
 }
-function btnMarkup(id){
-  const g=BTN_GEO[id];
+
+/* ---- one stainless push button (cap + shine), inside a transparent hit area ---- */
+function capMarkup(g,p){
+  const r=g.r,x=g.cx,y=g.cy;
+  let h='<circle class="bg" cx="'+x+'" cy="'+y+'" r="'+r+'" fill="url(#'+p+'cap)"/>'+
+    '<circle cx="'+x+'" cy="'+y+'" r="'+nn(r-2.5)+'" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2"/>'+
+    '<circle cx="'+x+'" cy="'+y+'" r="'+nn(r*.8)+'" fill="none" stroke="#000" stroke-opacity=".13" stroke-width="1.5"/>';
   if(g.type==='c'){
-    return '<g class="btn" data-id="'+id+'" role="button" tabindex="0" aria-label="'+g.aria+'"><circle class="bg" cx="'+g.cx+'" cy="'+g.cy+'" r="'+g.r+'"/>'+iconFor(id,g)+'</g>';
+    h+='<circle cx="'+x+'" cy="'+y+'" r="'+nn(r*.64)+'" fill="url(#'+p+'dish)" stroke="#000" stroke-opacity=".18" stroke-width="1.5"/>'+
+       '<circle cx="'+x+'" cy="'+y+'" r="'+nn(r*.42)+'" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/>'+
+       '<circle cx="'+x+'" cy="'+y+'" r="'+nn(r*.22)+'" fill="none" stroke="#000" stroke-opacity=".1" stroke-width="1.5"/>';
+  }else{
+    h+='<circle cx="'+x+'" cy="'+y+'" r="'+nn(r*.55)+'" fill="url(#'+p+'dish)" stroke="#000" stroke-opacity=".18" stroke-width="1.2"/>';
   }
-  return '<g class="btn pill" data-id="'+id+'" role="button" tabindex="0" aria-label="'+g.aria+'"><rect class="bg" x="'+(g.cx-g.w/2)+'" y="'+(g.cy-g.h/2)+'" width="'+g.w+'" height="'+g.h+'" rx="30"/>'+iconFor(id,g)+'</g>';
+  h+='<ellipse cx="'+nn(x-r*.3)+'" cy="'+nn(y-r*.46)+'" rx="'+nn(r*.34)+'" ry="'+nn(r*.13)+'" fill="#fff" opacity=".6" transform="rotate(-24 '+x+' '+y+')"/>';
+  return h;
 }
-function lightsMarkup(){
+function btnMarkup(id,p){
+  const g=BTN_GEO[id], big=g.type==='c';
+  const hit=big?'<rect class="hit" x="'+(g.cx-g.r-18)+'" y="'+(g.cy-g.r-18)+'" width="'+(g.r*2+36)+'" height="'+(LAB_Y+16-(g.cy-g.r-18))+'" rx="26"/>'
+              :'<rect class="hit" x="'+(g.cx-g.r-14)+'" y="'+(g.cy-g.r-14)+'" width="'+(g.r*2+148)+'" height="'+(g.r*2+28+34)+'" rx="22"/>';
+  return '<g class="btn'+(big?'':' small')+'" data-id="'+id+'" role="button" tabindex="0" aria-label="'+g.aria+'">'+hit+
+    '<circle class="hlring" cx="'+g.cx+'" cy="'+g.cy+'" r="'+(g.r+(big?26:16))+'"/>'+
+    '<g class="cap">'+capMarkup(g,p)+'</g></g>';
+}
+
+/* ---- dark recesses the lights sit in ---- */
+function wellsMarkup(){
   let h='';
-  ['b1','b2','st'].forEach(id=>{const g=BTN_GEO[id]; h+='<circle class="led off" data-k="'+id+'" cx="'+g.cx+'" cy="'+g.cy+'" r="'+(g.r+14)+'"/>';});
-  ['mt','mf'].forEach(id=>{
+  ['b1','b2','st'].forEach(id=>{const g=BTN_GEO[id];
+    h+='<circle class="wellhi" cx="'+g.cx+'" cy="'+g.cy+'" r="'+(g.r+21)+'"/><circle class="well" cx="'+g.cx+'" cy="'+g.cy+'" r="'+(g.r+19)+'"/>';});
+  ['mt','mf'].forEach(id=>{const c=PILL[id];
+    h+='<rect class="wellhi" x="'+(c.cx-29)+'" y="'+(c.cy-69)+'" width="58" height="138" rx="29"/><rect class="well" x="'+(c.cx-27)+'" y="'+(c.cy-67)+'" width="54" height="134" rx="27"/>';
     const g=BTN_GEO[id];
+    h+='<circle class="wellhi" cx="'+g.cx+'" cy="'+g.cy+'" r="'+(g.r+8)+'"/><circle class="well" cx="'+g.cx+'" cy="'+g.cy+'" r="'+(g.r+6)+'"/>';});
+  return h;
+}
+function lightsMarkup(p){
+  let h='';
+  ['b1','b2','st'].forEach(id=>{const g=BTN_GEO[id], rr=g.r+10;
+    h+='<g class="led off" data-k="'+id+'"><circle class="track" cx="'+g.cx+'" cy="'+g.cy+'" r="'+rr+'"/><circle class="bl" cx="'+g.cx+'" cy="'+g.cy+'" r="'+rr+'" filter="url(#'+p+'bl)"/><circle class="lit" cx="'+g.cx+'" cy="'+g.cy+'" r="'+rr+'"/></g>';});
+  ['mt','mf'].forEach(id=>{
+    const c=PILL[id];
     for(let lvl=3;lvl>=1;lvl--){
-      const y=62+(3-lvl)*50, x=g.cx-62;
-      h+='<g class="bar off" data-k="'+id+lvl+'" data-lvl="'+lvl+'" data-row="'+(3-lvl)+'"><rect x="'+x+'" y="'+y+'" width="124" height="36" rx="11"/><text x="'+g.cx+'" y="'+(y+25)+'" text-anchor="middle">'+BAR_TXT[id][lvl-1]+'</text></g>';
+      const row=3-lvl, y=c.cy-53+row*38, x=c.cx-10;
+      h+='<g class="bar off" data-k="'+id+lvl+'" data-lvl="'+lvl+'" data-row="'+row+'">'+
+        '<rect class="seg" x="'+x+'" y="'+y+'" width="20" height="30" rx="9"/>'+
+        '<rect class="bl" x="'+(x-4)+'" y="'+(y-4)+'" width="28" height="38" rx="13" filter="url(#'+p+'bl)"/>'+
+        '<rect class="lit" x="'+x+'" y="'+y+'" width="20" height="30" rx="9" fill="url(#'+p+'lg)"/></g>'+
+        '<text class="dig" x="'+(c.cx-38)+'" y="'+(y+23)+'" text-anchor="end">'+lvl+'</text>';
     }
   });
   return h;
 }
-function hsMarkup(){
+function labelsMarkup(){
   let h='';
-  ['b1','b2','st'].forEach(id=>{const g=BTN_GEO[id]; h+='<circle class="hs" tabindex="0" role="button" aria-label="'+g.label+' light" data-hs="'+id+'" cx="'+g.cx+'" cy="'+g.cy+'" r="'+(g.r+22)+'"/>';});
-  ['mt','mf'].forEach(id=>{const g=BTN_GEO[id]; h+='<rect class="hs" tabindex="0" role="button" aria-label="'+g.label+' lights" data-hs="'+id+'" x="'+(g.cx-80)+'" y="48" width="160" height="200" rx="16"/>';});
+  ['b1','b2','st'].forEach(id=>{const g=BTN_GEO[id]; h+=iconInk(id,g.cx,ICON_Y)+'<text class="lab" x="'+g.cx+'" y="'+LAB_Y+'" text-anchor="middle">'+g.label+'</text>';});
+  ['mt','mf'].forEach(id=>{const g=BTN_GEO[id]; h+=iconInk(id,895,g.cy)+'<text class="lab sm" x="845" y="'+(g.cy+68)+'" text-anchor="middle">'+g.label+'</text>';});
   return h;
 }
-function replicaSVG(opts){
-  const labels=['b1','b2','st'].map(id=>{const g=BTN_GEO[id]; return '<text class="lab" x="'+g.cx+'" y="'+(g.cy+g.r+54)+'" text-anchor="middle">'+g.label+'</text>';}).join('')+
-    ['mt','mf'].map(id=>{const g=BTN_GEO[id]; return '<text class="lab" x="'+g.cx+'" y="'+(g.cy+54)+'" text-anchor="middle">'+g.label+'</text>';}).join('');
-  const tags=opts.map?['b1','b2','st','mt','mf'].map(id=>{const g=BTN_GEO[id]; const x=g.type==='c'?g.cx+g.r-6:g.cx+g.w/2-6, y=g.type==='c'?g.cy-g.r+6:g.cy-g.h/2+4; return '<circle class="tagdot" cx="'+x+'" cy="'+y+'" r="11"/>';}).join(''):'';
-  return '<svg class="rep'+(opts.map?' map':'')+'" viewBox="0 0 1000 400" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Breville Bambino Plus front panel (schematic)">'+
-    '<rect class="panel" x="12" y="12" width="976" height="376" rx="48"/>'+
-    '<line class="div" x1="560" y1="44" x2="560" y2="356"/>'+
-    lightsMarkup()+
-    ['b1','b2','st','mt','mf'].map(btnMarkup).join('')+labels+tags+(opts.lightTap?hsMarkup():'')+
-    '</svg>';
+function hsMarkup(){
+  let h='';
+  ['b1','b2','st'].forEach(id=>{const g=BTN_GEO[id]; h+='<circle class="hs" tabindex="0" role="button" aria-label="'+g.label+' light" data-hs="'+id+'" cx="'+g.cx+'" cy="'+g.cy+'" r="'+(g.r+30)+'"/>';});
+  ['mt','mf'].forEach(id=>{const c=PILL[id]; h+='<rect class="hs" tabindex="0" role="button" aria-label="'+BTN_GEO[id].label+' lights" data-hs="'+id+'" x="'+(c.cx-70)+'" y="'+(c.cy-76)+'" width="140" height="152" rx="26"/>';});
+  return h;
+}
+function panelInner(opts,p){
+  return wellsMarkup()+lightsMarkup(p)+labelsMarkup()+['b1','b2','st','mt','mf'].map(id=>btnMarkup(id,p)).join('')+(opts.lightTap?hsMarkup():'');
+}
+function fasciaMarkup(p){
+  return '<rect x="8" y="8" width="984" height="374" rx="58" fill="url(#'+p+'ss)"/>'+
+    '<rect x="8" y="8" width="984" height="374" rx="58" fill="url(#'+p+'br)"/>'+
+    '<rect x="8" y="8" width="984" height="374" rx="58" fill="url(#'+p+'sh)"/>'+
+    '<rect class="edge" x="8" y="8" width="984" height="374" rx="58"/>';
+}
+function replicaSVG(opts,p){
+  return '<svg class="rep" viewBox="0 0 '+PW+' '+PH+'" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Breville Bambino Plus control panel (drawing)">'+
+    defsMarkup(p)+fasciaMarkup(p)+'<g class="pg">'+panelInner(opts,p)+'</g></svg>';
+}
+
+/* ---- the whole machine (front view), with the panel nested at true proportion ---- */
+const VB_M=[0,0,460,760], VB_P=[114,107.5,240,93.6];
+const PANEL_X=126, PANEL_Y=111, PANEL_K=.224;
+function machineSVG(opts,p){
+  const ribs=(()=>{let s='';for(let x=76;x<=384;x+=28) s+='<path d="M'+x+' 34v22"/>';return s;})();
+  const holes='<ellipse cx="108" cy="582" rx="22" ry="6"/><ellipse cx="176" cy="582" rx="22" ry="6"/><ellipse cx="244" cy="582" rx="22" ry="6"/>';
+  return '<svg class="rep stage" viewBox="'+VB_M.join(' ')+'" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Breville Bambino Plus (drawing). Tap the control panel to zoom in.">'+
+    defsMarkup(p)+
+    '<ellipse cx="230" cy="750" rx="214" ry="9" fill="#000" opacity=".2"/>'+
+    /* clear back wall and water tank */
+    '<rect x="58" y="236" width="344" height="396" rx="16" fill="url(#'+p+'gl)" stroke="#7d8790" stroke-opacity=".55" stroke-width="2"/>'+
+    '<rect x="78" y="252" width="304" height="320" rx="10" fill="#8fb7cf" opacity=".16"/>'+
+    '<path d="M94 266V556" stroke="#fff" stroke-opacity=".55" stroke-width="6" stroke-linecap="round"/>'+
+    /* top cup warmer */
+    '<rect x="52" y="20" width="356" height="46" rx="12" fill="url(#'+p+'dk)"/><g stroke="#8f969d" stroke-width="3" stroke-linecap="round">'+ribs+'</g>'+
+    '<rect x="52" y="20" width="356" height="46" rx="12" fill="none" stroke="#cfd3d7" stroke-width="2"/>'+
+    /* head */
+    '<rect x="36" y="56" width="388" height="198" rx="46" fill="url(#'+p+'ss)"/><rect x="36" y="56" width="388" height="198" rx="46" fill="url(#'+p+'bm)"/><rect x="36" y="56" width="388" height="198" rx="46" fill="url(#'+p+'sh)"/><rect class="edge" x="36" y="56" width="388" height="198" rx="46"/>'+
+    '<g class="pg" transform="translate('+PANEL_X+' '+PANEL_Y+') scale('+PANEL_K+')">'+panelInner(opts,p)+'</g>'+
+    '<rect class="zhint" x="108" y="98" width="262" height="114" rx="22"/>'+
+    /* group head + portafilter */
+    '<rect x="132" y="252" width="116" height="26" rx="8" fill="url(#'+p+'ss)" stroke="#7d848b"/>'+
+    '<path d="M118 284h144a10 10 0 0 1 10 10v12h-164v-12a10 10 0 0 1 10-10z" fill="url(#'+p+'ss)" stroke="#7d848b"/>'+
+    '<rect x="118" y="306" width="144" height="12" rx="3" fill="#25272b"/>'+
+    '<rect x="164" y="318" width="52" height="28" fill="url(#'+p+'dk)"/>'+
+    '<ellipse cx="190" cy="374" rx="56" ry="44" fill="#17181b"/><ellipse cx="172" cy="358" rx="26" ry="12" fill="#fff" opacity=".12"/>'+
+    /* drip tray, grid, jug sensor, base */
+    '<polygon points="62,556 398,556 428,608 32,608" fill="#aeb4ba" stroke="#7d848b" stroke-width="2"/><g fill="#2a2d31">'+holes+'</g>'+
+    '<rect x="296" y="568" width="82" height="26" rx="8" fill="#1b1c1f"/><circle cx="337" cy="581" r="6" fill="#5a6066"/>'+
+    '<rect x="24" y="606" width="412" height="30" rx="12" fill="url(#'+p+'ss)" stroke="#7d848b" stroke-width="1.5"/><rect x="370" y="615" width="44" height="12" rx="6" fill="#2a2d31"/>'+
+    '<path d="M16 636H444V716a30 30 0 0 1-30 30H46a30 30 0 0 1-30-30z" fill="url(#'+p+'dk)"/><path d="M16 636H444V716a30 30 0 0 1-30 30H46a30 30 0 0 1-30-30z" fill="url(#'+p+'sh)" opacity=".5"/>'+
+    /* steam wand */
+    '<circle cx="346" cy="262" r="14" fill="url(#'+p+'dk)"/>'+
+    '<path d="M346 272V550" stroke="#8d949b" stroke-width="10" stroke-linecap="round"/><path d="M344 276V546" stroke="#f4f5f6" stroke-width="3" stroke-linecap="round" opacity=".8"/>'+
+    '<rect x="335" y="290" width="22" height="112" rx="10" fill="url(#'+p+'dk)"/><path d="M338 546h16l-3 18h-10z" fill="#1a1b1d"/>'+
+    /* tap targets */
+    '<g class="mhsg">'+
+    '<rect class="mhs" tabindex="0" role="button" aria-label="Control panel. Tap to zoom in." data-part="panel" x="108" y="98" width="262" height="114" rx="22"/>'+
+    '<rect class="mhs" tabindex="0" role="button" aria-label="Portafilter and group head" data-part="pf" x="112" y="254" width="156" height="170" rx="16"/>'+
+    '<rect class="mhs" tabindex="0" role="button" aria-label="Steam wand" data-part="wand" x="320" y="252" width="52" height="320" rx="16"/>'+
+    '<rect class="mhs" tabindex="0" role="button" aria-label="Water tank" data-part="tank" x="62" y="430" width="250" height="118" rx="14"/>'+
+    '<rect class="mhs" tabindex="0" role="button" aria-label="Milk jug temperature sensor" data-part="sensor" x="290" y="562" width="94" height="38" rx="10"/>'+
+    '<rect class="mhs" tabindex="0" role="button" aria-label="Drip tray and grid" data-part="tray" x="22" y="552" width="268" height="88" rx="14"/>'+
+    '</g></svg>';
 }
 
 /* ---- display state ---- */
@@ -655,9 +792,11 @@ function lightRender(R,s){
 /* ---- replica factory ---- */
 function createReplica(host,opts){
   opts=opts||{};
-  host.innerHTML=replicaSVG(opts);
+  const p='r'+(++_rid)+'_';
+  host.innerHTML=opts.stage?machineSVG(opts,p):replicaSVG(opts,p);
   const svg=host.querySelector('svg'), cache={};
-  const R={svg,opts,state:null};
+  const R={svg,opts,state:null,zoomed:!opts.stage};
+  const reduced=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
   R.q=k=>cache[k]||(cache[k]=svg.querySelector('[data-k="'+k+'"]'));
   R.render=s=>{R.state=s; lightRender(R,s);};
   R.btn=id=>svg.querySelector('.btn[data-id="'+id+'"]');
@@ -673,9 +812,47 @@ function createReplica(host,opts){
   };
   R.shake=id=>{const b=R.btn(id)||svg; b.classList.remove('shake'); void b.getBoundingClientRect(); b.classList.add('shake'); setTimeout(()=>b.classList.remove('shake'),400);};
   R.lcdSel=k=>{svg.querySelectorAll('.hs').forEach(h=>h.classList.toggle('sel',h.dataset.hs===k));};
+
+  /* ---- zoom (stage only) ---- */
+  if(opts.stage){
+    host.classList.add('stage-host');
+    let vb=VB_M.slice(), raf=0;
+    const setVB=v=>{vb=v.slice(); svg.setAttribute('viewBox',v.map(nn).join(' '));};
+    const heights=()=>{const w=host.clientWidth||340; return {m:Math.min(400,Math.round(w*1.1)),p:Math.round(w*VB_P[3]/VB_P[2])};};
+    const applyH=()=>{const h=heights(); host.style.height=(R.zoomed?h.p:h.m)+'px';};
+    R.zoom=(on,instant)=>{
+      on=!!on; R.zoomed=on; svg.classList.toggle('zoomed',on);
+      const from=vb.slice(), to=(on?VB_P:VB_M).slice();
+      applyH();
+      cancelAnimationFrame(raf);
+      if(instant||reduced()){setVB(to);}
+      else{
+        const t0=performance.now(), D=560;
+        const step=now=>{
+          let k=Math.min(1,(now-t0)/D); k=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+          setVB(from.map((v,i)=>v+(to[i]-v)*k));
+          if(k<1) raf=requestAnimationFrame(step);
+        };
+        raf=requestAnimationFrame(step);
+      }
+      opts.onZoom&&opts.onZoom(on);
+    };
+    applyH();
+    let lastW=0;
+    if(window.ResizeObserver) new ResizeObserver(()=>{const w=host.clientWidth; if(w&&w!==lastW){lastW=w; applyH();}}).observe(host);
+    const hit=e=>{
+      const m=e.target.closest&&e.target.closest('.mhs'); if(!m||R.zoomed) return false;
+      const part=m.dataset.part;
+      if(part==='panel') R.zoom(true); else opts.onPart&&opts.onPart(part);
+      return true;
+    };
+    svg.addEventListener('click',e=>{hit(e);});
+    svg.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&hit(e)) e.preventDefault();});
+  }
+
   let act=null;
   svg.addEventListener('pointerdown',e=>{
-    const b=e.target.closest&&e.target.closest('.btn'); if(!b||!opts.onTap) return;
+    const b=e.target.closest&&e.target.closest('.btn'); if(!b||!opts.onTap||!R.zoomed) return;
     const id=b.dataset.id; R.press(id); act={id,t0:Date.now()};
   });
   window.addEventListener('pointerup',()=>{
@@ -686,7 +863,7 @@ function createReplica(host,opts){
   svg.addEventListener('keydown',e=>{
     if(e.key!=='Enter'&&e.key!==' ') return;
     const b=e.target.closest&&e.target.closest('.btn'); const h=e.target.closest&&e.target.closest('.hs');
-    if(b&&opts.onTap){e.preventDefault(); R.press(b.dataset.id); opts.onTap(b.dataset.id,e.shiftKey?99999:0);}
+    if(b&&opts.onTap&&R.zoomed){e.preventDefault(); R.press(b.dataset.id); opts.onTap(b.dataset.id,e.shiftKey?99999:0);}
     else if(h){e.preventDefault(); opts.onLcd&&opts.onLcd(h.dataset.hs);}
   });
   svg.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('.hs'); if(h) opts.onLcd&&opts.onLcd(h.dataset.hs);});
@@ -737,12 +914,14 @@ function mkBasics(){
     intro:'The machine has no power button. Switch it on at the power point, then use the buttons below.',
     done:'That is the whole daily routine.',
     steps:[
-      {title:'Turn it on',say:'Tap <b>1 CUP</b>, <b>2 CUP</b> or <b>STEAM</b>. All three light when the tank is seated and the machine is ready.',press:'b1',alt:['b2','st'],after:ap(baseState()),hint:'If the buttons stay dark after switching on, the tank may be low or not pushed fully down.'},
+      {title:'Turn it on',say:'Tap <b>1 CUP</b>, <b>2 CUP</b> or <b>STEAM</b>. All three light when the tank is seated and the machine is ready.',press:'b1',alt:['b2','st'],after:ap(baseState()),hint:'Just after plugging in, only 1 CUP is lit. On a brand-new machine, press 1 CUP to run the first-use cycle. If the buttons stay dark, the tank may be low or not pushed fully down.'},
       {title:'Prepare the coffee',say:'Dose and tamp the coffee (about 15–20 kg), trim with The Razor if you like, and lock the portafilter in. Put a cup under the spout.',noPress:true,next:'Ready'},
       {title:'Pour a shot',say:'Tap <b>1 CUP</b> for a single (about 30 ml) or <b>2 CUP</b> for a double (about 60 ml). The button flashes while it pours and stops by itself.',press:'b1',alt:['b2'],during:ap({L:{b1:'on',b2:'on'}}),after:ap({})},
-      {title:'Lower the steam wand',say:'Fill the jug between MIN and MAX and lower the wand fully into the milk. If you press STEAM with the wand raised, the MILK lights run downward as a reminder.',noPress:true,during:ap({bars:'sweep'}),after:ap({bars:'normal'}),next:'Wand is lowered'},
+      {title:'Quick purge (recommended)',say:'Before texturing, tap <b>STEAM</b> to start a short purge of the wand.',press:'st',after:ap({L:{st:'fl'}})},
+      {title:'Stop the purge',say:'Tap <b>STEAM</b> again to stop it.',press:'st',after:ap({})},
+      {title:'Lower the steam wand',say:'Fill the jug between MIN and MAX and stand it on the milk temperature sensor on the drip tray. Lower the wand fully, with the tip covered by milk. If you press STEAM with the wand raised, the MILK lights run downward as a reminder.',noPress:true,during:ap({bars:'sweep'}),after:ap({bars:'normal'}),next:'Wand is lowered'},
       {title:'Steam the milk',say:'Press <b>STEAM</b>. It flashes while the machine textures the milk, then stops by itself at your chosen temperature.',press:'st',after:ap({})},
-      {title:'Wipe the wand',say:'Wipe the wand with a damp cloth straight away. The machine purges the wand automatically when it goes back down.',noPress:true,next:'Done'},
+      {title:'Wipe the wand',say:'Lift the wand out, wipe it with a damp cloth, then return it fully down. The machine purges it automatically. Skipping this can block the wand.',noPress:true,next:'Done'},
       {title:'Switch it off',say:'Press <b>1 CUP</b> and <b>STEAM</b> together. For cleaning, moving or storage, also switch off at the power point.',press:['b1','st'],after:s=>{Object.assign(s,mergeState(OFF));}}
     ]};
 }
@@ -787,11 +966,11 @@ function mkPre(){
 }
 function mkHot(){
   return {id:'hot',title:'Hot water',sub:'From the steam wand',initial:mergeState(baseState()),
-    intro:'Handy for tea or an americano.',done:'Done.',
+    intro:'Handy for tea or an americano. The water comes out of the steam wand, not the group head.',done:'Done. Remember the water is about 90 °C.',
     steps:[
-      {title:'Position a cup and lift the wand',say:'Place a cup under the steam wand tip and lift the wand up out of its down position. Check your booklet’s hot water diagram if unsure where the water emerges.',noPress:true,next:'Ready'},
+      {title:'Position a cup',say:'Place a cup under the steam wand tip. Cup temperature is about 90 °C, so take care.',noPress:true,next:'Ready'},
       {title:'Start hot water',say:'Press <b>1 CUP</b> and <b>MILK FOAM</b> together while the machine is in ready mode.',press:['b1','mf'],after:ap({})},
-      {title:'Stop when you have enough',say:'Press <b>1 CUP</b> to stop the flow.',press:'b1',after:ap({})}
+      {title:'Stop when you have enough',say:'Press <b>any button</b> to stop the flow.',press:'b1',alt:['b2','st','mt','mf'],after:ap({})}
     ]};
 }
 function mkReset(){
@@ -1073,7 +1252,18 @@ function buildStart(){
   ];
   $('#tiles').innerHTML=tiles.map(t=>'<button class="tile '+t.cls+'" data-tile="'+t.id+'"><span class="ti">'+svgI(t.icon)+'</span><b>'+t.t+'</b><small>'+t.s+'</small></button>').join('');
   $$('[data-tile]').forEach(b=>b.onclick=()=>{const id=b.dataset.tile; if(id==='lights'){showTab('status');} else launch(id,'try');});
-  startRep=createReplica($('#start-rep'),{map:true,onTap:id=>btnSheet(id),state:baseState()});
+  const cap=$('#part-cap'), back=$('#stage-back');
+  const capDefault='<span class="note">Tap the control panel to zoom in. Tap the wand, portafilter, tank or tray to learn what they do.</span>';
+  const capZoom='<span class="note">Tap any button to see what it does and how it combines with others.</span>';
+  cap.innerHTML=capDefault;
+  startRep=createReplica($('#start-rep'),{stage:true,state:baseState(),onTap:id=>btnSheet(id),
+    onZoom:z=>{back.style.display=z?'':'none'; $('#stage-title').textContent=z?'Your front panel':'Your machine'; cap.innerHTML=z?capZoom:capDefault;},
+    onPart:k=>{const p=PARTS[k]; if(!p) return;
+      cap.innerHTML='<b class="t">'+p.t+'</b>'+p.d+(p.go?'<div style="margin-top:8px"><button class="btn sm primary" data-pgo="'+p.go+'">'+svgI('play')+' '+p.goL+'</button></div>':'');
+      const g=$('[data-pgo]',cap); if(g) g.onclick=()=>launch(g.dataset.pgo,k==='sensor'?'builder':'show');
+      if(k==='sensor'&&g) g.onclick=()=>launch('milk','builder');
+      if(window.gsap) gsap.fromTo(cap,{y:6,opacity:.4},{y:0,opacity:1,duration:.25});}});
+  back.onclick=()=>startRep.zoom(false);
 }
 
 /* ---- search ---- */
@@ -1161,7 +1351,7 @@ function tour(){
   const dr=d({showProgress:true,allowClose:true,popoverClass:'ac-tour',steps:[
     {element:'#search-in',popover:{title:'Search anything',description:'Type “flashing”, “descale”, “shot size” or “steam”.'}},
     {element:'#tiles',popover:{title:'Quick jobs',description:'The four things you will most likely need.'}},
-    {element:'#start-rep',popover:{title:'Your panel',description:'Tap any button to see what it does and how it combines with others.'}},
+    {element:'#start-rep',popover:{title:'Your panel',description:'Tap the control panel to zoom in, then tap any button to see what it does and how it combines with others.'}},
     {element:'#tab-how',popover:{title:'How to',description:'Step-by-step guides. “Show me” plays it; “Let me try” lets you tap the buttons.'}},
     {element:'#tab-status',popover:{title:'Lights',description:'What every flashing pattern means, and when to act.'}},
     {element:'#tab-help',popover:{title:'Help',description:'Dial in your shot, a table of button combinations, troubleshooting, and a printable cheat sheet.'}}
