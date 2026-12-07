@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a63e0">
+<title>Aircon Guide: Samsung wired controller</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.0.20/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.20/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.css">
+<style>
+:root{
+  --bg:#f2f5f3;--card:#fff;--ink:#13201a;--mute:#5a6a62;--line:#dde5e0;--accent:#0a63e0;--accent-soft:#e6f0ff;--accent-ink:#fff;
+  --ok:#12803c;--ok-bg:#e2f5e9;--warn:#a85a05;--warn-bg:#fdf0d8;--bad:#c42b2b;--bad-bg:#fde6e6;--info-bg:#eaf1fb;
+  --shadow:0 1px 2px rgba(10,30,20,.06),0 10px 28px rgba(10,30,20,.07);
+  --lcd:#cfd5c8;--lcd-ink:#1b2217;--btn:#fbfbfa;--btn-line:#c9cfcb;--panel:#eceeeb;--bezel:#2b2f2d;--print-ink:#000;
+  --r-every:#12803c;--r-setup:#0a63e0;--r-duct:#8a8f8c;--r-erv:#8a4fd1;
+  --tab-h:64px;
+}
+[data-theme=dark]{
+  --bg:#0e1411;--card:#17201b;--ink:#e7f0eb;--mute:#9bafa4;--line:#27342d;--accent:#6aaeff;--accent-soft:#16283f;--accent-ink:#04101e;
+  --ok:#4ed17f;--ok-bg:#12301f;--warn:#f0b254;--warn-bg:#352612;--bad:#ff7b7b;--bad-bg:#3a1717;--info-bg:#15222f;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.35);
+  --r-every:#4ed17f;--r-setup:#6aaeff;--r-duct:#7d8883;--r-erv:#c39bff;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Variable",Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{line-height:1.2;margin:0}
+h2{font-size:1.35rem;letter-spacing:-.01em}
+h3{font-size:1.05rem}
+p{margin:.4em 0}
+a{color:var(--accent)}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}
+kbd{display:inline-block;padding:.05em .45em;border:1px solid var(--btn-line);border-bottom-width:2px;border-radius:7px;background:var(--btn);color:#1a221e;font-size:.88em;font-weight:600;white-space:nowrap}
+[hidden]{display:none!important}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:10px 14px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.brand>div:last-child{min-width:0}
+.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#0a63e0,#16b8a6);display:grid;place-items:center;color:#fff;flex:none}
+.brand b{display:block;font-size:.98rem;letter-spacing:-.01em}
+.brand small{display:block;color:var(--mute);font-size:.76rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;flex:none}
+.iconbtn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* tabs */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(4,1fr);height:var(--tab-h);padding-bottom:env(safe-area-inset-bottom);background:var(--card);border-top:1px solid var(--line)}
+.tab{border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mute);font-size:.72rem;font-weight:600;position:relative}
+.tab svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tab[aria-selected=true]{color:var(--accent)}
+.tab[aria-selected=true]::before{content:"";position:absolute;top:0;left:28%;right:28%;height:3px;border-radius:0 0 4px 4px;background:var(--accent)}
+.tab .dot{position:absolute;top:8px;right:calc(50% - 20px);width:9px;height:9px;border-radius:50%;background:var(--bad);display:none}
+
+main{max-width:1040px;margin:0 auto;padding:14px 14px calc(var(--tab-h) + 30px)}
+.view{display:none}
+.view.on{display:block}
+.stack>*+*{margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+.card.flat{box-shadow:none}
+.eyebrow{font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.lede{color:var(--mute);margin-top:4px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.spacer{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:3px 10px;font-size:.78rem;font-weight:650;background:var(--accent-soft);color:var(--accent)}
+.pill.ok{background:var(--ok-bg);color:var(--ok)} .pill.warn{background:var(--warn-bg);color:var(--warn)} .pill.bad{background:var(--bad-bg);color:var(--bad)} .pill.gray{background:var(--line);color:var(--mute)} .pill.erv{background:color-mix(in srgb,var(--r-erv) 16%,transparent);color:var(--r-erv)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:13px;border:1px solid var(--line);background:var(--card);padding:10px 15px;font-weight:650;min-height:44px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent}
+.btn.danger{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:.9rem;border-radius:11px}
+.btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* search */
+.search{position:relative}
+.search input{width:100%;padding:13px 14px 13px 44px;border-radius:15px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;box-shadow:var(--shadow)}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;stroke:var(--mute);fill:none;stroke-width:2;stroke-linecap:round}
+.results{margin-top:8px;display:grid;gap:6px}
+.res{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:13px;padding:10px 12px;width:100%}
+.res b{display:block}.res small{color:var(--mute)}
+
+/* tiles */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:14px;box-shadow:var(--shadow);min-height:112px}
+.tile .ti{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.tile .ti svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tile b{font-size:1rem;line-height:1.2}
+.tile small{color:var(--mute);line-height:1.3}
+.tile.t-warn .ti{background:var(--warn-bg);color:var(--warn)} .tile.t-bad .ti{background:var(--bad-bg);color:var(--bad)} .tile.t-ok .ti{background:var(--ok-bg);color:var(--ok)}
+
+/* replica */
+.rep-wrap{background:linear-gradient(180deg,#e9ece9,#dfe3df);border-radius:22px;padding:10px;border:1px solid var(--line)}
+[data-theme=dark] .rep-wrap{background:linear-gradient(180deg,#1f2a25,#17201c)}
+svg.rep{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.rep .bezel{fill:var(--bezel)}
+.rep .lcdbg{fill:var(--lcd)}
+.rep .keypanel{fill:#f6f7f5;stroke:#cfd5d1;stroke-width:2}
+.rep .lcdglare{fill:url(#glare);pointer-events:none}
+.rep .ink{fill:var(--lcd-ink)}
+.rep .lt{fill:var(--lcd-ink);font-family:Inter,system-ui,sans-serif}
+.rep .seg{fill:var(--lcd-ink);opacity:.07}
+.rep .seg.on{opacity:.9}
+.rep .tag rect{fill:none;stroke:var(--lcd-ink);stroke-width:2.5;opacity:.16}
+.rep .tag text{fill:var(--lcd-ink);opacity:.16;font:600 24px Inter,system-ui,sans-serif}
+.rep .tag.on rect{fill:var(--lcd-ink);stroke:none;opacity:.92}
+.rep .tag.on text{fill:var(--lcd);opacity:1}
+.rep .ghost{opacity:.12}.rep .lit{opacity:.92}
+.rep .box{fill:none;stroke:var(--lcd-ink);stroke-width:2.5;opacity:.22}
+.rep .daybox{fill:none;stroke:var(--lcd-ink);stroke-width:3.5;opacity:.9}
+.rep .dayul{fill:var(--lcd-ink);opacity:.9}
+.rep .blink{animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.rep .dim{opacity:.1}
+.rep .led{transition:fill .2s}
+.rep .btn rect.bg,.rep .btn circle.bg{fill:var(--btn);stroke:var(--btn-line);stroke-width:2.2}
+.rep .btn.pill rect.bg{rx:17}
+.rep .btn text{fill:#1d2622;font:600 25px Inter,system-ui,sans-serif;pointer-events:none}
+.rep .btn .sub{fill:#4b5852;font:600 23px Inter,system-ui,sans-serif}
+.rep .btn .ic{stroke:#1d2622;fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.rep .btn.pwr .ic{stroke:#e8590c}
+.rep .lab{fill:#3b4741;font:600 23px Inter,system-ui,sans-serif;pointer-events:none}
+.rep .lab.big{font-size:27px;letter-spacing:.04em}
+.rep .cluster{fill:none;stroke:#aab3ae;stroke-width:2;stroke-dasharray:3 6}
+.rep .btn{cursor:pointer;outline:none;transform-box:fill-box;transform-origin:center}
+.rep .btn:focus-visible rect.bg,.rep .btn:focus-visible circle.bg{stroke:var(--accent);stroke-width:4}
+.rep .btn.pressed{animation:press .22s ease-out}
+@keyframes press{0%{transform:scale(.93)}100%{transform:scale(1)}}
+.rep .btn .tagdot{display:none}
+.rep.map .btn .tagdot{display:block}
+.rep.map .btn.r-everyday .tagdot{fill:var(--r-every)} .rep.map .btn.r-setup .tagdot{fill:var(--r-setup)} .rep.map .btn.r-duct .tagdot{fill:var(--r-duct)} .rep.map .btn.r-erv .tagdot{fill:var(--r-erv)}
+.rep.map .btn.faded{opacity:.28}
+.rep .btn.hl rect.bg,.rep .btn.hl circle.bg{stroke:var(--accent);stroke-width:5;animation:glow 1.1s ease-in-out infinite}
+.rep .btn.hl2 rect.bg,.rep .btn.hl2 circle.bg{stroke:var(--accent);stroke-width:3.5;stroke-dasharray:10 7;animation:glow 1.4s ease-in-out infinite}
+@keyframes glow{50%{filter:drop-shadow(0 0 9px var(--accent))}}
+.rep .btn.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.rep .hs{fill:transparent;stroke:transparent;stroke-width:3;cursor:pointer}
+.rep .hs:hover,.rep .hs:focus-visible,.rep .hs.sel{stroke:var(--accent);fill:color-mix(in srgb,var(--accent) 12%,transparent);outline:none}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:10px 2px 2px}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;font-size:.84rem;font-weight:600}
+.chip i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.chip[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.chip.sel{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+/* sheet */
+.scrim{position:fixed;inset:0;background:rgba(5,15,10,.45);z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:70;max-height:82vh;overflow:auto;background:var(--card);border-radius:24px 24px 0 0;padding:10px 18px calc(24px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(0,0,0,.3);transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);max-width:640px;margin:0 auto}
+.sheet.on{transform:none}
+.sheet .grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 12px}
+.sheet h3{font-size:1.25rem}
+.kv{display:grid;gap:10px;margin-top:12px}
+.kv div{background:var(--bg);border-radius:12px;padding:10px 12px}
+.kv small{display:block;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);font-weight:700;margin-bottom:2px}
+
+/* player */
+.player{position:fixed;inset:0;z-index:80;background:var(--bg);display:flex;flex-direction:column;transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+.player.on{transform:none;visibility:visible}
+.p-top{display:flex;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--card)}
+.p-top .t{flex:1;min-width:0}
+.p-top b{display:block;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-top small{color:var(--mute);display:block}
+.seg2{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.seg2 button{border:0;background:none;padding:8px 11px;font-weight:650;font-size:.85rem;color:var(--mute)}
+.seg2 button.on{background:var(--accent);color:var(--accent-ink)}
+.p-scroll{flex:1;overflow:auto;padding:10px 12px 24px;max-width:760px;width:100%;margin:0 auto}
+.p-replica{position:sticky;top:-2px;z-index:5;background:var(--bg);padding:2px 0 8px}
+.p-replica svg.rep{max-height:44vh}
+.p-progress{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin:2px 0 12px}
+.p-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#16b8a6);border-radius:9px;transition:width .35s}
+.p-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+.p-card .num{font-size:.78rem;font-weight:700;color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+.p-card h3{font-size:1.2rem;margin:4px 0 6px}
+.p-card .say{font-size:1.02rem}
+.p-card .say b{background:var(--accent-soft);color:var(--accent);padding:0 .3em;border-radius:6px}
+.hint{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--info-bg);font-size:.92rem}
+.hint.warn{background:var(--warn-bg)} .hint.bad{background:var(--bad-bg)} .hint.ok{background:var(--ok-bg)}
+.p-ctl{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.p-ctl .spacer{flex:1}
+.p-all{margin-top:12px;font-size:.92rem}
+.p-all summary{cursor:pointer;font-weight:650;color:var(--mute)}
+.p-all ol{padding-left:22px;margin:8px 0}
+.p-all li{padding:2px 0;color:var(--mute)} .p-all li.cur{color:var(--ink);font-weight:650} .p-all li.done{text-decoration:line-through;opacity:.6}
+.donebox{text-align:center;padding:8px}
+.donebox .big{font-size:2.4rem}
+
+/* how-to */
+.tasks{display:grid;gap:10px}
+.task{display:flex;gap:12px;align-items:center;text-align:left;width:100%;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow)}
+.task .ti{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);flex:none}
+.task .ti svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.task b{display:block}.task small{color:var(--mute)}
+.task.danger .ti{background:var(--bad-bg);color:var(--bad)}
+.form{display:grid;gap:12px;margin-top:12px}
+.form label{display:grid;gap:5px;font-weight:650;font-size:.9rem}
+.form select,.form input[type=time],.form input[type=number]{padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;min-height:44px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.days{display:flex;gap:6px;flex-wrap:wrap}
+.days button{width:44px;height:44px;border-radius:13px;border:1px solid var(--line);background:var(--bg);font-weight:700}
+.days button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+table.t{width:100%;border-collapse:collapse;font-size:.9rem}
+table.t th,table.t td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+table.t th{font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--mute)}
+.plan td:first-child{white-space:nowrap}
+
+/* status */
+.state-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.light{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:14px}
+.light .bulb{width:14px;height:14px;border-radius:50%;margin-top:6px;flex:none;box-shadow:0 0 0 4px color-mix(in srgb,currentColor 18%,transparent)}
+.light.g{background:var(--ok-bg);color:var(--ok)} .light.a{background:var(--warn-bg);color:var(--warn)} .light.r{background:var(--bad-bg);color:var(--bad)}
+.light .bulb{background:currentColor}
+.light div{color:var(--ink)}
+.light>div>b:first-child{display:block}
+.code{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;text-align:left;width:100%}
+.code .h{display:flex;gap:10px;align-items:center}
+.code .c{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:700;font-size:1.02rem;min-width:62px}
+.code .b{margin-top:8px;font-size:.93rem;display:none}
+.code[aria-expanded=true] .b{display:block}
+.codes{display:grid;gap:8px;margin-top:10px}
+
+/* ring */
+.ring{--p:0;width:92px;height:92px;border-radius:50%;background:conic-gradient(var(--c,var(--ok)) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center;flex:none}
+.ring i{width:72px;height:72px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:1.25rem;text-align:center;line-height:1.05}
+.ring i small{display:block;font-size:.64rem;font-weight:600;color:var(--mute)}
+
+.toast{position:fixed;left:50%;bottom:calc(var(--tab-h) + 16px);transform:translate(-50%,20px);background:#14201a;color:#fff;padding:10px 16px;border-radius:13px;z-index:120;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;font-size:.92rem}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.note{font-size:.88rem;color:var(--mute)}
+.warnbox{border-left:4px solid var(--warn);background:var(--warn-bg);padding:10px 12px;border-radius:0 12px 12px 0;font-size:.92rem}
+.srcs li{margin:4px 0;font-size:.9rem}
+details.card>summary{cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:center;gap:8px}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::after{content:"+";margin-left:auto;font-size:1.3rem;color:var(--mute)}
+details.card[open]>summary::after{content:"–"}
+
+@media(min-width:900px){
+  main{padding-bottom:40px}
+  .tabs{position:sticky;top:57px;bottom:auto;grid-template-columns:repeat(4,max-content);gap:6px;justify-content:center;height:auto;padding:8px;border:0;background:transparent;z-index:25}
+  .tab{flex-direction:row;gap:8px;padding:9px 16px;border-radius:99px;font-size:.9rem}
+  .tab[aria-selected=true]{background:var(--accent-soft)} .tab[aria-selected=true]::before{display:none}
+  .tiles{grid-template-columns:repeat(4,1fr)}
+  .two{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}
+  .toast{bottom:24px}
+  .p-replica svg.rep{max-height:50vh}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media print{
+  :root{--bg:#fff;--card:#fff;--ink:#000;--line:#bbb;--mute:#333}
+  .top,.tabs,.toast,.scrim,.sheet,.player,.no-print,.rep-wrap{display:none!important}
+  .view{display:none!important}.view.print-on,#cheat{display:block!important}
+  body{font-size:11pt}.card{box-shadow:none;break-inside:avoid}
+}
+
+.rep .tag.half rect,.rep .tag.half text{opacity:.5}
+#cheat{display:none;max-width:800px;margin:0 auto;padding:20px}
+@media print{#cheat{display:block!important}}
+.ac-tour{border-radius:16px!important}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h13a3 3 0 1 0-3-3"/><path d="M3 12h17a3 3 0 1 1-3 3"/><path d="M3 16h8"/></svg></div>
+    <div><b>Aircon Guide</b><small>Samsung wired controller</small></div>
+  </div>
+  <button class="iconbtn" id="b-tour" aria-label="Quick tour"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/></svg></button>
+  <button class="iconbtn" id="b-theme" aria-label="Toggle dark mode"></button>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Sections">
+  <button class="tab" role="tab" id="tab-start" data-tab="start" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Start</button>
+  <button class="tab" role="tab" id="tab-how" data-tab="how" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>How to</button>
+  <button class="tab" role="tab" id="tab-status" data-tab="status" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>Status</button>
+  <button class="tab" role="tab" id="tab-help" data-tab="help" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>Help</button>
+</nav>
+
+<main>
+<!-- ================= START ================= -->
+<section id="view-start" class="view on stack">
+  <div>
+    <div class="eyebrow">Samsung wired controller</div>
+    <h2>What do you need to do?</h2>
+    <p class="lede">A plain-English guide to the panel on your wall: setting the clock and timers, and understanding its lights and messages.</p>
+  </div>
+  <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="search-in" type="search" placeholder="Try “timer”, “filter light”, “E154”…" autocomplete="off" aria-label="Search the guide"></div>
+  <div id="results" class="results" style="margin-top:-6px"></div>
+  <div class="tiles" id="tiles"></div>
+  <div class="card">
+    <div class="row"><h3>Your controller</h3><span class="spacer"></span><span class="note">Tap any button</span></div>
+    <div id="rel-chips" class="legend"></div>
+    <div class="rep-wrap" style="margin-top:10px"><div id="start-rep"></div></div>
+    <p class="note" style="margin-top:10px">The screen shows the state in your photo: Cool, 28 °C, fan Auto, Monday 12:13 PM, green light, no reminders. The drawing is a simulation. Your real panel may look slightly different.</p>
+  </div>
+</section>
+
+<!-- ================= HOW TO ================= -->
+<section id="view-how" class="view stack">
+  <div>
+    <div class="eyebrow">Step by step</div>
+    <h2>How do I…?</h2>
+    <p class="lede">Every guide works two ways: <b>Show me</b> plays it for you; <b>Let me try</b> lets you tap the buttons on a simulated controller to practise before touching the real one.</p>
+  </div>
+  <div id="tasks"></div>
+  <details class="card" id="builder">
+    <summary><span class="pill">Timer builder</span> Plan your own timer</summary>
+    <p class="note" style="margin-top:8px">Choose when the air con should start and stop. I’ll turn it into a personalised walkthrough and a day-by-day plan.</p>
+    <div class="form" id="b-form">
+      <div><label>Which days?</label><div class="days" id="days" style="margin-top:6px"></div><p class="note">The walkthrough follows the first day; you repeat it for the others.</p></div>
+      <div class="card flat">
+        <label class="row" style="font-weight:700"><input type="checkbox" id="f-on-en" checked> Turn ON</label>
+        <div class="f2" style="margin-top:8px"><label>At<input type="time" id="f-on" value="17:30"></label><label>Mode<select id="f-mode"><option>Cool</option><option>Heat</option><option>Fan</option><option>Dry</option><option>Auto</option></select></label></div>
+        <div class="f2" style="margin-top:8px"><label>Temperature °C<input type="number" id="f-temp" min="16" max="30" value="24"></label><label>Fan speed<select id="f-fan"><option>Auto</option><option>Low</option><option>Med</option><option>High</option></select></label></div>
+      </div>
+      <div class="card flat">
+        <label class="row" style="font-weight:700"><input type="checkbox" id="f-off-en" checked> Turn OFF</label>
+        <div style="margin-top:8px"><label>At<input type="time" id="f-off" value="22:00"></label></div>
+      </div>
+    </div>
+    <div class="row" style="margin-top:14px"><button class="btn primary" id="b-go-show">Show me</button><button class="btn" id="b-go-try">Let me try</button></div>
+    <h3 style="margin-top:20px">Your plan</h3>
+    <table class="t plan"><thead><tr><th>Day</th><th>Slot</th><th>Timer</th></tr></thead><tbody id="plan-body"></tbody></table>
+    <textarea id="plan-text" hidden></textarea>
+    <div class="row" style="margin-top:10px"><button class="btn sm" id="b-copy">Copy plan</button></div>
+    <p class="note" style="margin-top:8px">Each day has its own 6 slots. Samsung’s controller stores timers per day, so a Mon–Fri plan means repeating the steps for each of those days.</p>
+  </details>
+</section>
+
+<!-- ================= STATUS ================= -->
+<section id="view-status" class="view stack">
+  <div>
+    <div class="eyebrow">Read your screen</div>
+    <h2>What is it telling me?</h2>
+    <p class="lede">Tap any part of the screen, or choose a state to see how it looks and whether you need to act.</p>
+  </div>
+  <div class="card">
+    <div class="rep-wrap"><div id="status-rep"></div></div>
+    <div class="state-chips" id="state-chips"></div>
+    <div id="state-info" style="margin-top:12px"></div>
+  </div>
+  <div class="card">
+    <h3>Quick triage</h3>
+    <div class="stack" style="margin-top:10px">
+      <div class="light g"><span class="bulb"></span><div><b>Normal, ignore</b>Clean tag, Defrost (heating), Restricted lamp, and the fan running on for a few minutes after you switch off.</div></div>
+      <div class="light a"><span class="bulb"></span><div><b>A small job for you</b>
+        <ul style="margin:6px 0 0;padding-left:18px">
+          <li><b>Filter lamp</b>, or weak/noisy airflow: clean the filter, press Filter Reset. A dusty filter is the usual cause of blocked airflow.</li>
+          <li><b>Padlock</b>: buttons locked, unlock in User Set → 3.</li>
+          <li><b>Clock wrong</b> (often Fri 12:00 PM after a power cut): set it, because timers follow it.</li>
+          <li><b>Timers not running</b>: check the clock, and whether a <b>Central</b> tag is lit. Samsung says timers can be saved but not run under central control.</li>
+        </ul></div></div>
+      <div class="light r"><span class="bulb"></span><div><b>Stop and call for service</b>A red light, the wrench symbol, any <b>E-number</b>, or a burning smell, smoke or strange noise. Switch the unit off, note the code, and don’t keep running it. Don’t open it up yourself.</div></div>
+    </div>
+  </div>
+  <div class="card" id="codes">
+    <h3>Code finder</h3>
+    <p class="note">Samsung uses hundreds of codes and the exact list varies by model. These are the ones a home user is most likely to see. For anything else: switch off, note it, call service.</p>
+    <div class="search" style="margin-top:10px"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="code-q" type="search" placeholder="Type a code, e.g. E154, or a word" autocomplete="off" aria-label="Search codes"></div>
+    <div class="legend" id="sev-chips"><button class="chip" data-sev="ok" aria-pressed="false">Normal</button><button class="chip" data-sev="warn" aria-pressed="false">Attention</button><button class="chip" data-sev="bad" aria-pressed="false">Call service</button></div>
+    <div class="codes" id="code-list"></div>
+  </div>
+</section>
+
+<!-- ================= HELP ================= -->
+<section id="view-help" class="view stack">
+  <div>
+    <div class="eyebrow">Good to know</div>
+    <h2>Help and extras</h2>
+  </div>
+
+  <details class="card" id="erv-card" open>
+    <summary><span class="pill erv">ERV</span> Do I have a ventilator?</summary>
+    <p style="margin-top:10px">An ERV is a separate fresh-air ventilator that some homes have alongside the air conditioner. Your controller has ERV buttons <b>whether or not one is connected</b>, so the buttons alone prove nothing.</p>
+    <h3 style="margin-top:12px">The 30-second test</h3>
+    <ol style="padding-left:20px">
+      <li>Make sure the air conditioner is on.</li>
+      <li>Press the <b>ERV power</b> button (top of the right-hand group).</li>
+      <li><b>Fitted:</b> ERV words (Heat-EX, Auto, By-Pass…) and fan bars appear at the top right of the screen.<br><b>Not fitted:</b> the <b>Restricted</b> lamp lights and nothing else changes. Your own cover says it: “If you press a functional button not supported by the unit, then the Restricted lamp will turn on.”</li>
+      <li>If it did start, press the ERV power button again to turn it off.</li>
+    </ol>
+    <button class="btn sm" id="b-ervbtn">Show me the button</button>
+    <p class="note" style="margin-top:10px">In your photo there are no ERV words, bars or tags lit, so nothing is running there right now.</p>
+  </details>
+
+  <div class="card">
+    <h3>Why does it keep running after I switch it off?</h3>
+    <p>That alone doesn’t mean you have an ERV. Ducted systems commonly keep the indoor fan going, or start a clean/dry routine, after switch-off. Samsung’s manual says that after heating the unit blows for a while to discharge the heat, and the <b>Clean</b> tag shows when auto-clean starts by itself. An ERV’s own after-run delay is a setting of 30–60 minutes, so 5–10 minutes points to ordinary run-on rather than a ventilator.</p>
+    <div class="hint">Next time you switch off, watch the screen. A <b>Clean</b> tag means auto-clean. ERV words or fan bars would mean a ventilator.</div>
+  </div>
+
+  <div class="card">
+    <h3>Buttons that do nothing on a ducted system</h3>
+    <p class="note">Samsung’s manual: with a duct-type indoor unit the air-flow direction can’t be adjusted. These buttons often just light <b>Restricted</b>, which is harmless. Tap one to read more.</p>
+    <div class="legend" id="quirks"></div>
+  </div>
+
+  <div class="card">
+    <h3>Handy settings (User Set menu)</h3>
+    <p class="note">To change one: press <b>User Set</b> → <b>∧ ∨</b> to the menu number → <b>&gt;</b> → (<b>∧ ∨</b> and <b>&gt;</b> again if there is a sub-menu) → <b>∧ ∨</b> to the value → <b>Set</b> → <b>ESC</b>. Menu 1 has no sub-menu in Samsung’s table, so it should go straight to the value.</p>
+    <div style="overflow:auto"><table class="t"><thead><tr><th>#</th><th>Setting</th><th>Default / range</th></tr></thead><tbody id="settings-rows"></tbody></table></div>
+    <p class="note">If the screen shows “NONE”, your indoor unit doesn’t support that function.</p>
+  </div>
+
+  <div class="card">
+    <h3>Filter log</h3>
+    <div class="row" style="margin-top:8px;gap:16px"><div id="ft" class="row" style="gap:16px;flex:1"></div></div>
+    <div class="row" style="margin-top:12px"><button class="btn primary sm" id="ft-log">I cleaned it today</button><button class="btn sm" id="ft-ics">Add fortnightly reminder</button></div>
+    <p class="note" style="margin-top:8px">Stored only on this device. The reminder is a calendar file you can open in your phone’s calendar.</p>
+  </div>
+
+  <div class="card">
+    <h3>Printable cheat sheet</h3>
+    <p class="note">One page for the pantry door or beside the controller.</p>
+    <button class="btn" id="b-print">Print or save as PDF</button>
+  </div>
+
+  <div class="card">
+    <h3>Where this came from</h3>
+    <div class="warnbox">Your controller’s reference <b>DB98-33083B-00</b> maps to Samsung’s MWR-WE10 manual (the PDF you supplied). Your buttons (Wind-Free, Clean, Filter Reset, Room Temp.) look closer to the newer MWR-WE13N, so a few labels differ. The steps for the clock, timers, holidays and settings are the same in both. Where I used a different source, it is flagged. Always trust what your own screen shows.</div>
+    <ul class="srcs" id="srcs" style="padding-left:18px"></ul>
+    <p class="note">Simulated screens are an approximation: the order of fields and buttons is right, but the exact artwork on your LCD may differ. Not an official Samsung product. Not a substitute for a licensed technician: never open or repair the unit yourself.</p>
+  </div>
+</section>
+</main>
+
+<!-- print-only cheat sheet -->
+<section id="cheat">
+  <h2>Air conditioner cheat sheet <small style="font-weight:400">· Samsung wired controller</small></h2>
+  <table class="t"><tbody>
+    <tr><td><b>Set the clock</b></td><td>User Set → ∧∨ to <b>4</b> → &gt; → ∧∨ to <b>2</b> → &gt; → day → &gt; → AM/PM → &gt; → hour → &gt; → minute → <b>Set</b> → <b>ESC</b></td></tr>
+    <tr><td><b>Add a timer</b></td><td>Schedule → (Weekly) &gt; → day &gt; → slot 1–6 &gt; → device (AC) &gt; → AM/PM &gt; → hour &gt; → minute &gt; → On or Off. <b>Off:</b> press Set. <b>On:</b> &gt; → mode &gt; → temp &gt; → fan &gt; → <b>Set</b>. Then <b>ESC</b>.</td></tr>
+    <tr><td><b>Skip a day</b></td><td>Schedule → ∧∨ to <b>Holiday</b> → &gt; → day → <b>Set</b> → <b>ESC</b></td></tr>
+    <tr><td><b>Cancel one timer</b></td><td>Schedule → &gt; → day → &gt; → slot → <b>Delete</b> → <b>Set</b> → <b>ESC</b></td></tr>
+    <tr><td><b>Clear ALL timers</b></td><td>Hold <b>Delete</b> for 5 seconds (cannot be undone)</td></tr>
+    <tr><td><b>Filter lamp on</b></td><td>Switch off → clean filter → dry → refit → hold <b>Filter Reset</b> (the &gt; key) ~2 s</td></tr>
+    <tr><td><b>Red light, wrench, E-code</b></td><td>Switch off, note the code, call service. Don’t open the unit.</td></tr>
+    <tr><td><b>Normal</b></td><td>Clean tag · Defrost (heat) · Restricted lamp · fan runs on after switch-off</td></tr>
+    <tr><td><b>Useful</b></td><td>User Set 1 = auto-stop hours · 2 = temp limits · 3 = locks · 5 = leave summer time off (Qld)</td></tr>
+  </tbody></table>
+</section>
+
+<!-- overlays -->
+<div class="scrim" id="scrim"></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-hidden="true"><div id="sheet-body"></div></aside>
+
+<div class="player" id="player" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Step-by-step guide">
+  <div class="p-top">
+    <button class="iconbtn" id="p-close" aria-label="Close guide"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    <div class="t"><b id="p-title"></b><small id="p-sub"></small></div>
+    <div class="seg2" role="group" aria-label="Mode"><button id="p-m-show">Show me</button><button id="p-m-try" class="on">Let me try</button></div>
+  </div>
+  <div class="p-scroll">
+    <div class="p-replica" id="p-replica"></div>
+    <div class="p-progress"><i id="p-bar"></i></div>
+    <p class="note" id="p-intro" style="margin:0 2px 10px"></p>
+    <div class="p-card" id="p-card"></div>
+    <details class="p-all"><summary>All steps</summary><ol id="p-list"></ol></details>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/7.0.0/fuse.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.js.iife.js" defer></script>
+<script>
+/* ============ DATA ============ */
+const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const DL=['S','M','T','W','T','F','S'];
+const REL={
+  everyday:{label:'Everyday',cls:'r-every',pill:'ok'},
+  setup:{label:'Setup / occasional',cls:'r-setup',pill:''},
+  duct:{label:'Not used on ducted',cls:'r-duct',pill:'gray'},
+  erv:{label:'Only if you have an ERV',cls:'r-erv',pill:'erv'}
+};
+
+/* What every button does, in plain English. rel = how relevant on a home ducted system. */
+const BTN_INFO={
+  power:{name:'Power (air conditioner)',rel:'everyday',
+    does:'Turns the air conditioner on or off. The small light above it is <b>green</b> when all is well and <b>red</b> when the system needs checking.',
+    home:'This is the one you use daily. If a ventilator (ERV) is connected, it can switch both together (that is the factory setting).',
+    tip:'Samsung notes you can switch the unit on/off and change temperature without opening the flip-down cover.'},
+  mode:{name:'Mode',rel:'everyday',
+    does:'Steps through the operating modes: <b>Auto</b>, <b>Cool</b>, <b>Dry</b>, <b>Fan</b>, <b>Heat</b>.',
+    home:'Cool for hot days, Dry for sticky wet-season air, Fan for air movement only (no temperature control), Heat if your system has heating. Your unit may skip modes it does not support.',
+    tip:'Heat mode: right after starting, the unit can blow nothing for a while so it never blows cold air. That is normal.',go:'basics'},
+  tempup:{name:'Temp +',rel:'everyday',does:'Raises the target temperature by 1 °C each press.',
+    home:'Range is 18–30 °C in Cool, Auto and Dry, and 16–30 °C in Heat. You cannot set a temperature in Fan mode.',
+    tip:'Limits can be narrowed in User Set, menu 2.',go:'basics'},
+  tempdown:{name:'Temp −',rel:'everyday',does:'Lowers the target temperature by 1 °C each press.',
+    home:'Range is 18–30 °C in Cool, Auto and Dry, and 16–30 °C in Heat. You cannot set a temperature in Fan mode.',
+    tip:'A 1 °C change on the set point makes a surprisingly big difference to running cost.',go:'basics'},
+  fan:{name:'Fan Speed',rel:'everyday',
+    does:'Cycles the indoor fan speed: Low, Medium, High, Auto (which choices appear depends on the mode).',
+    home:'Cool and Heat: Low / Medium / High / Auto. Fan mode: Low / Medium / High. Dry: Auto only. Your screen shows <b>AUTO</b> beside the fan icon.',
+    tip:'Auto is a good default. It runs harder to reach the temperature, then eases off.',go:'basics'},
+  quiet:{name:'Quiet / Sleep',rel:'everyday',
+    does:'<b>Quiet</b> lowers operating noise. <b>Sleep</b> eases the unit off and turns it off by itself after six hours.',
+    home:'Works only if your indoor unit supports it. If it does not, the <b>Restricted</b> lamp lights, which is harmless.',
+    tip:'Sleep is handy overnight without needing a timer.'},
+  roomtemp:{name:'Room Temp.',rel:'everyday',
+    does:'Shows the current room temperature for about 3 seconds, then goes back to the set temperature.',
+    home:'The reading comes from the controller or return-air sensor, so it can differ from other parts of the house.',
+    tip:'If the display is set to show room temperature already, the Restricted lamp appears.'},
+  schedule:{name:'Schedule',rel:'setup',
+    does:'Opens the timer screen. This is how you set weekly on/off times (up to 6 per day) or mark a Holiday.',
+    home:'Use it to have the air con start before you get home or switch off at bedtime.',tip:'Press ESC at any point to back out without saving.',go:'timer'},
+  userset:{name:'User Set',rel:'setup',
+    does:'Opens the settings menu: clock, auto-stop timer, temperature limits, button locks, backlight and more.',
+    home:'The clock lives here (menu 4). It is the only way to correct the time after a power cut.',go:'clock'},
+  up:{name:'∧ Up  (also “Long”)',rel:'setup',
+    does:'Moves up or increases a value in menus. Printed above it is <b>Long</b>, a long-reach airflow function.',
+    home:'Used constantly in Schedule and User Set. The Long function is for units that support it and normally does nothing on a ducted system.',tip:'Hold it to repeat on most controllers. Try it on the real panel.'},
+  down:{name:'∨ Down  (also S-Plasma Ion)',rel:'setup',
+    does:'Moves down or decreases a value in menus. The dotted-circle symbol under it is <b>S-Plasma Ion</b>, an air-purifier function if fitted.',
+    home:'In menus it simply changes values. S-Plasma is only available if your system has it installed.'},
+  left:{name:'&lt; Left  (also Clean)',rel:'setup',
+    does:'Goes back a field in menus. Printed under it is <b>Clean</b>, the auto-clean function that dries/cleans the indoor unit.',
+    home:'If the unit starts an auto-clean by itself, a <b>Clean</b> tag shows on the display.'},
+  right:{name:'&gt; Right  (also Filter Reset)',rel:'setup',
+    does:'Moves to the next field in menus. Printed under it is <b>Filter Reset</b>, which clears the filter reminder.',
+    home:'After cleaning the filter, press it (Samsung suggests holding about 2 seconds) so the Filter lamp goes out and the next period starts.',go:'filter'},
+  set:{name:'Set',rel:'setup',does:'Saves what you have just entered.',
+    home:'Always press Set to save a clock or timer change, then ESC to leave. ESC alone throws the change away.'},
+  delete:{name:'Delete',rel:'setup',
+    does:'Removes the timer slot you are viewing. <b>Hold for 5 seconds</b> to erase every timer at once (this cannot be undone).',
+    home:'Use sparingly. See the “Cancel one timer” and “Clear all timers” guides.',go:'cancel'},
+  esc:{name:'ESC',rel:'setup',does:'Backs out to the normal screen. Anything not saved with Set is discarded.',home:'Your safety net: pressing ESC repeatedly always gets you back to normal.'},
+  windfree:{name:'Wind-Free (icon)',rel:'duct',
+    does:'Switches Wind-Free Cooling, a gentle, draught-free cooling style.',
+    home:'Wind-Free is a feature of certain cassette units. On a typical ducted system, pressing it just lights the <b>Restricted</b> lamp.'},
+  airflow:{name:'Air Flow',rel:'duct',
+    does:'Swings the louvre up and down.',
+    home:'Samsung’s manual states that with a <b>duct-type indoor unit the air flow direction cannot be adjusted</b>. Pressing it shows the Restricted lamp.'},
+  blade:{name:'Blade',rel:'duct',does:'Picks an individual louvre blade to aim.',
+    home:'Cassette units only. Nothing to do on a ducted system.'},
+  oa:{name:'OA Intake / Humidity',rel:'duct',does:'Outdoor-air intake and humidifying functions for special “MINI AHU” indoor units.',
+    home:'Not applicable to a normal ducted system.'},
+  away:{name:'Away / MDS',rel:'duct',
+    does:'<b>Away</b> runs the unit in an energy-saving way, then switches off after a set time. <b>MDS</b> uses a motion sensor to switch off when the room is empty.',
+    home:'Only on models that include the feature. Otherwise you will just see Restricted.'},
+  ervpower:{name:'ERV power',rel:'erv',does:'Turns the ventilator (energy-recovery ventilator, ERV) on or off.',
+    home:'Press it to find out if you have an ERV: if one is fitted you will see its fan bars and mode words; if not, the <b>Restricted</b> lamp lights. See Help → “Do I have an ERV?”',go:null},
+  ervmode:{name:'ERV mode',rel:'erv',does:'Picks the ventilator mode (Heat-EX, Quiet, Away, By-Pass, Auto, Purifier…).',home:'Only relevant if an ERV is installed.'},
+  ervfan:{name:'ERV fan speed',rel:'erv',does:'Changes the ventilator fan speed.',home:'Only relevant if an ERV is installed.'},
+  esaver:{name:'E.Saver',rel:'erv',does:'Energy-saving ventilation operation.',home:'Only relevant if an ERV is installed.'},
+  cleanup:{name:'Clean up',rel:'erv',does:'Makes the incoming air flow bigger than the outgoing flow to keep odour and dust out.',home:'Only relevant if an ERV is installed.'}
+};
+
+/* What each region of the LCD means */
+const LCD_INFO={
+  mode:{t:'Operating mode',d:'The big word is the current mode: Auto, Cool, Dry, Fan or Heat. In menus this area shows “Main Menu” or “Sub Menu” instead.'},
+  temp:{t:'Set temperature',d:'The target temperature in °C. In Fan mode there is no target. In menus this shows the menu number you are on (small digit = sub-menu).'},
+  fan:{t:'Fan speed',d:'The fan icon and word show indoor fan speed: LOW, MED, HIGH or AUTO.'},
+  days:{t:'Day strip',d:'S M T W T F S. The <b>boxed letter</b> is today. A <b>bar under a letter</b> means that day has at least one weekly timer saved.'},
+  time:{t:'Clock',d:'The current time. If the time is wrong or the day is “Fri 12:00 PM”, power was probably cut and the clock reset.'},
+  timer:{t:'Timer tags',d:'<b>Timer</b>, <b>Weekly</b> and <b>Holiday</b> light up only while you are in the Schedule screens. The numbers 1–6 are the six timer slots for a day, and AC / ERV show which device a slot controls.'},
+  filter:{t:'Filter lamp',d:'Lights when the filter-cleaning period is up. It is a reminder, <b>not</b> a fault. Clean the filter and press Filter Reset.'},
+  clean:{t:'Clean tag',d:'The unit is running its auto-clean / drying routine. Normal. It may keep the fan going for a few minutes after you switch off.'},
+  restricted:{t:'Restricted lamp',d:'You pressed a button that your indoor unit does not support (for example Air Flow on a ducted unit). Harmless.'},
+  icons:{t:'Lock and wrench icons',d:'A <b>padlock</b> means buttons are locked (partially or fully). A <b>wrench</b> means the system needs to be checked: see the red-light guidance.'},
+  defrost:{t:'Defrost',d:'Heating mode only. The outdoor unit is clearing frost and the indoor unit stops blowing for a while. Normal.'},
+  erv:{t:'Ventilator (ERV) area',d:'On a system with an ERV, this part of the screen shows ventilator mode and fan bars. Yours is blank in the photo, which hints that nothing is running here.'}
+};
+
+/* Display states for the status simulator */
+const STATES={
+  normal:{label:'All normal',light:'g',title:'Everything is fine',
+    d:'Green light, no tags lit. The screen shows mode, set temperature, fan speed and the clock.',do:'Nothing to do.',
+    patch:{}},
+  filter:{label:'Filter lamp on',light:'a',title:'Time to clean the filter',
+    d:'The <b>Filter</b> lamp appears when the cleaning period has elapsed. A clogged filter restricts airflow, which can cause weak cooling and extra noise. It is not a fault.',
+    do:'Switch the unit off, clean the filter, then press <b>Filter Reset</b> (the &gt; button) to clear the lamp.',go:'filter',
+    patch:{flags:{filter:true}}},
+  clean:{label:'Clean tag',light:'g',title:'Auto-clean is running',
+    d:'The unit is running its internal clean/dry routine. This can happen on its own after you switch off, so the fan may run for several minutes.',
+    do:'Nothing. Let it finish.',patch:{flags:{clean:true}}},
+  restricted:{label:'Restricted lamp',light:'g',title:'That button isn’t supported',
+    d:'The button you pressed is not supported by your indoor unit (typical on a ducted system: Air Flow, Blade, Wind-Free, OA Intake).',
+    do:'Nothing. It clears itself.',patch:{flags:{restricted:true}}},
+  lock:{label:'Padlock',light:'a',title:'Buttons are locked',
+    d:'A padlock means some or all buttons have been locked in the User Set menu (menu 3).',
+    do:'Press User Set, choose menu 3, and set the lock you want to remove back to 0 (unlock).',patch:{flags:{lock:true}}},
+  defrost:{label:'Defrost',light:'g',title:'Defrosting (Heat mode)',
+    d:'Only in Heat mode. The outdoor unit is clearing frost; the indoor unit blows nothing until it finishes.',
+    do:'Nothing. It ends by itself.',patch:{mode:'Heat',flags:{defrost:true}}},
+  check:{label:'Red light + wrench',light:'r',title:'The system needs checking',
+    d:'A red status light and/or the wrench symbol mean a fault has been detected. Often an <b>E-number</b> is displayed.',
+    do:'Switch the unit off, write down any E-code, and call your installer or Samsung service. Do not keep running it, and never open it up yourself.',
+    patch:{red:true,flags:{wrench:true}}},
+  timer:{label:'Timer saved',light:'g',title:'A weekly timer is set',
+    d:'A bar under a day letter shows that the day has a timer. If a day is marked Holiday, its bar disappears and its timers are skipped.',
+    do:'Nothing, unless you want to change it.',go:'timer',patch:{marks:[1,2,3,4,5]}}
+};
+
+/* Error / display codes, home-user level. Severity: ok | warn | bad */
+const CODES=[
+  {c:'Filter',sev:'warn',diy:true,t:'Filter-cleaning reminder (shown as the Filter lamp, or “CF” on some displays)',
+   d:'Dust on the filter restricts airflow. Clean it, then reset the reminder with Filter Reset.',a:'Clean filter → press Filter Reset.',src:'Samsung support'},
+  {c:'Clean / CI / Cl',sev:'ok',diy:false,t:'Auto-clean running or enabled',d:'The unit is running its automatic cleaning routine.',a:'Nothing needed.',src:'Samsung support'},
+  {c:'dF / Defrost',sev:'ok',diy:false,t:'Defrost in Heat mode',d:'Frost is being cleared from the outdoor unit; the indoor unit stops blowing meanwhile.',a:'Nothing needed. It ends by itself.',src:'Samsung support, Samsung manual'},
+  {c:'Restricted',sev:'ok',diy:false,t:'Unsupported button pressed',d:'Your unit does not support the function you pressed.',a:'Nothing needed.',src:'Samsung manual'},
+  {c:'Ch',sev:'warn',diy:false,t:'Starting is blocked while the crankcase heater is warming the outdoor unit',d:'Can appear on start-up in some systems. The unit starts once warm.',a:'Wait. If it persists for hours, call service.',src:'Third-party list (luce.sg)'},
+  {c:'E101',sev:'bad',diy:false,t:'Communication fault with the indoor unit',d:'Cables or power between units may be faulty. Not a user fix.',a:'Turn off, note the code, call service.',src:'boxt.co.uk, luce.sg'},
+  {c:'E102',sev:'bad',diy:false,t:'Duplicate indoor-unit address',d:'Two units have the same address, a set-up fault.',a:'Call service.',src:'boxt.co.uk'},
+  {c:'E121',sev:'bad',diy:false,t:'Indoor room-temperature sensor fault',d:'The unit cannot read the room temperature.',a:'Call service.',src:'boxt.co.uk, luce.sg'},
+  {c:'E122',sev:'bad',diy:false,t:'Indoor coil (EVAP IN) sensor fault',d:'A coil temperature sensor is disconnected or faulty.',a:'Call service.',src:'boxt.co.uk'},
+  {c:'E154',sev:'bad',diy:false,t:'Indoor fan fault',d:'The indoor fan motor or its control board has a problem. Samsung India says a repeat within 10 s of restarting points to the motor or board.',a:'Turn off at the controller and call service.',src:'luce.sg, Samsung India'},
+  {c:'E201',sev:'bad',diy:false,t:'Indoor/outdoor communication fault',d:'The indoor and outdoor units are not talking to each other.',a:'Call service.',src:'luce.sg'},
+  {c:'E554',sev:'bad',diy:false,t:'Possible refrigerant leak',d:'Listed by third parties as a refrigerant-leak fault.',a:'Turn off and call service promptly.',src:'luce.sg'},
+  {c:'E601',sev:'bad',diy:false,t:'Wired controller ↔ ventilator communication fault',d:'The controller has lost contact for more than two minutes. Seen on systems with a ventilator.',a:'Call service.',src:'Samsung ERV service manual'},
+  {c:'E603',sev:'bad',diy:false,t:'Controller ↔ 7-day scheduler communication fault',d:'Appears only where a separate scheduler module is connected.',a:'Call service.',src:'mypros.plus'},
+  {c:'E604',sev:'bad',diy:false,t:'Wired controller option-setting error',d:'A configuration mismatch at the controller (COM2 port).',a:'Call service.',src:'mypros.plus'},
+  {c:'E836',sev:'warn',diy:false,t:'Periodic inspection due (gas heat-pump models only)',d:'Applies only to GHP models. Not typical for a home ducted system.',a:'Call service for the inspection.',src:'Samsung manual'}
+];
+
+/* User Set menu: home-relevant items */
+const SETTINGS=[
+  {n:'1',t:'Auto-stop timer',d:'Turns the unit off automatically after N hours of running.',def:'0 (off)',r:'0–12 hours',tip:'Handy for “switch off after 3 hours” without a weekly timer.'},
+  {n:'2',t:'Temperature limits',d:'Lower and upper limits for the set temperature.',def:'16 / 30 °C',r:'Lower 16–30, upper 18–30',tip:'Stops anyone setting it to 16 °C.'},
+  {n:'3',t:'Button locks',d:'Locks all buttons or individual ones (power, mode, temperature, fan, schedule).',def:'Unlocked',r:'0 = unlock, 1 = lock',tip:'If you see a padlock and buttons do nothing, unlock here.'},
+  {n:'4',t:'Clock',d:'Sub-menu 1: year/month/date. Sub-menu 2: day, AM/PM, hour, minute.',def:'Fri 12:00 PM (after a power cut)',r:'',tip:'Queensland has no daylight saving: you only ever need this when the clock is wrong.',go:'clock'},
+  {n:'5',t:'Summer time',d:'Automatic daylight-saving shift.',def:'Off',r:'0 = no use, 1 = use',tip:'Leave it off in Brisbane.'},
+  {n:'6',t:'Backlight and lights',d:'How long the screen stays lit, and whether the green and red status lights are used.',def:'5 seconds; both lights on',r:'0–30 sec',tip:'Keep the red light enabled so a fault is not hidden.'},
+  {n:'8',t:'Smart tuning',d:'Fine-tunes the automatic fan behaviour.',def:'0',r:'−2 to +2',tip:'Only if Auto fan feels consistently too strong or too weak.'},
+  {n:'0',t:'Reset to defaults',d:'Resets User Set options to factory values (not the clock).',def:'—',r:'0 = no, 1 = reset',tip:'Last resort if settings are muddled.'},
+  {n:'7',t:'Ventilator after-run delay',d:'ERV interlock delay, 30–60 minutes.',def:'Off, 30 min',r:'30–60 minutes',tip:'Only matters if an ERV is fitted.',erv:true}
+];
+
+const SOURCES=[
+  {t:'Samsung MWR-WE10 wired remote controller user manual (DB98-32810A-09), the PDF you supplied. Source for schedule, holiday, cancel, clock and User Set procedures.',u:null},
+  {t:'Samsung MWR-WE13N user manual summary (display, buttons, Wind-Free, Clean, Filter Reset). Your panel appears closest to this model.',u:'https://manual-pdf.com/brands/samsung/mwr-we13n'},
+  {t:'Samsung — How to clean the ducted indoor unit filter',u:'https://www.samsung.com/ae/b2b-faqs/air-conditioning-solutions/how-to-clean-the-ducted-indoor-unit-filter/'},
+  {t:'Samsung Australia — Cleaning multi-type air conditioner filter',u:'https://www.samsung.com/au/support/home-appliances/clean-multi-type-air-conditioner-filter/'},
+  {t:'Samsung — Error codes on Samsung indoor air conditioner',u:'https://www.samsung.com/ae/support/home-appliances/error-codes-on-samsung-indoor-air-conditioner/'},
+  {t:'luce.sg — Samsung air conditioner error code list (third party)',u:'https://www.luce.sg/blog/samsung-air-conditioner-error-codes'},
+  {t:'BOXT — Samsung air conditioning fault codes (third party)',u:'https://www.boxt.co.uk/air-conditioning/guides/samsung-air-conditioning-fault-codes'}
+];
+
+/* ============ REPLICA (controller drawing + simulated LCD) ============ */
+const SEGMAP={'0':'abcdef','1':'bc','2':'abdeg','3':'abcdg','4':'bcfg','5':'acdfg','6':'acdefg','7':'abc','8':'abcdefg','9':'abcdfg','-':'g',' ':''};
+const _segCache={};
+function segPaths(w,h,t){
+  const key=w+'|'+h+'|'+t; if(_segCache[key]) return _segCache[key];
+  const g=1.6, ht=t/2, m=h/2;
+  const H=y=>'M'+(ht+g)+','+y+' L'+(t+g)+','+(y-ht)+' L'+(w-t-g)+','+(y-ht)+' L'+(w-ht-g)+','+y+' L'+(w-t-g)+','+(y+ht)+' L'+(t+g)+','+(y+ht)+'Z';
+  const V=(x,y1,y2)=>'M'+x+','+(y1+g)+' L'+(x+ht)+','+(y1+g+ht)+' L'+(x+ht)+','+(y2-g-ht)+' L'+x+','+(y2-g)+' L'+(x-ht)+','+(y2-g-ht)+' L'+(x-ht)+','+(y1+g+ht)+'Z';
+  return _segCache[key]={a:H(ht),g:H(m),d:H(h-ht),f:V(ht,ht,m),b:V(w-ht,ht,m),e:V(ht,m,h-ht),c:V(w-ht,m,h-ht)};
+}
+function segDigits(k,n,x,y,w,h,t,gap){
+  const p=segPaths(w,h,t); let o='<g data-k="'+k+'" transform="translate('+(0.0875*(y+h/2)).toFixed(1)+' 0) skewX(-5)">';
+  for(let i=0;i<n;i++){
+    o+='<g transform="translate('+(x+i*(w+gap))+','+y+')">';
+    'abcdefg'.split('').forEach(s=>{o+='<path class="seg" data-s="'+s+'" d="'+p[s]+'"/>';});
+    o+='</g>';
+  }
+  return o+'</g>';
+}
+function setDigits(g,str){
+  if(!g) return; const kids=g.children;
+  for(let i=0;i<kids.length;i++){
+    const ch=str[i]===undefined?' ':str[i], on=SEGMAP[ch]||'';
+    kids[i].querySelectorAll('.seg').forEach(p=>p.classList.toggle('on',on.indexOf(p.dataset.s)>-1));
+  }
+}
+function tagEl(k,x,y,w,h,label,fs){
+  return '<g class="tag" data-k="'+k+'"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="7"/><text x="'+(x+w/2)+'" y="'+(y+h*0.72)+'" text-anchor="middle" style="font-size:'+(fs||24)+'px">'+label+'</text></g>';
+}
+function fanIcon(k,cx,cy,sc){
+  let o='<g data-k="'+k+'" transform="translate('+cx+' '+cy+') scale('+sc+')" class="fanic">';
+  [0,120,240].forEach(a=>{o+='<ellipse class="ink" cx="0" cy="-13" rx="7.5" ry="13" transform="rotate('+a+')"/>';});
+  return o+'<circle cx="0" cy="0" r="4.5" fill="var(--lcd)"/></g>';
+}
+function lockIcon(k,cx,cy,sc){
+  return '<g data-k="'+k+'" transform="translate('+cx+' '+cy+') scale('+sc+')"><rect class="ink" x="-13" y="-4" width="26" height="22" rx="4"/><path d="M-8,-4 V-10 a8,8 0 0 1 16,0 V-4" fill="none" stroke="var(--lcd-ink)" stroke-width="4"/></g>';
+}
+function wrenchIcon(k,cx,cy,sc){
+  return '<g data-k="'+k+'" transform="translate('+cx+' '+cy+') scale('+sc+')"><path class="ink" d="M-16,16 L2,-2 a11,11 0 0 1 13,-13 l-7,7 5,5 7,-7 a11,11 0 0 1 -13,13 L-10,22 Z"/></g>';
+}
+
+const HS_BOXES={
+  mode:[[36,26,276,72]],temp:[[36,138,250,142]],fan:[[36,290,280,130]],defrost:[[36,92,134,38]],
+  days:[[330,70,424,76]],time:[[330,196,424,82]],timer:[[330,24,424,46],[330,146,424,44]],
+  filter:[[772,340,192,38]],clean:[[772,380,192,38]],restricted:[[772,300,192,38]],icons:[[358,300,330,116]],erv:[[764,24,214,246]]
+};
+
+function lcdMarkup(lcdTap){
+  let o='<rect class="bezel" x="0" y="0" width="1000" height="448" rx="26"/><rect class="lcdbg" x="18" y="16" width="964" height="416" rx="12"/>';
+  o+='<text class="lt" data-k="mode" x="46" y="82" font-size="56" font-weight="600">Cool</text>';
+  o+=tagEl('defrost',46,94,122,32,'Defrost',22);
+  o+='<text class="lt" x="48" y="152" font-size="26" font-weight="600" opacity=".7">Set Temp:</text>';
+  o+=segDigits('tempD',2,52,162,62,108,15,16);
+  o+='<text class="lt" data-k="deg" x="206" y="196" font-size="34" font-weight="600">°C</text>';
+  o+=segDigits('subD',1,214,224,24,46,7,0);
+  o+=tagEl('acfan',46,298,120,34,'AC Fan',24);
+  o+=fanIcon('fanic',84,378,1.1);
+  o+='<text class="lt" data-k="fan" x="132" y="394" font-size="42" font-weight="700">AUTO</text>';
+  // centre box
+  o+='<rect class="box" x="328" y="18" width="424" height="262" rx="12"/>';
+  o+=tagEl('t_timer',342,30,90,32,'Timer',24)+tagEl('t_weekly',442,30,100,32,'Weekly',24)+tagEl('t_holiday',552,30,110,32,'Holiday',24);
+  for(let i=0;i<7;i++){
+    const cx=366+i*54;
+    o+='<g data-k="d'+i+'"><rect class="daybox" x="'+(cx-24)+'" y="76" width="48" height="54" rx="6"/><text class="lt" x="'+cx+'" y="118" text-anchor="middle" font-size="38" font-weight="600">'+DL[i]+'</text><rect class="dayul" x="'+(cx-17)+'" y="134" width="34" height="5"/></g>';
+  }
+  for(let i=1;i<=6;i++) o+=tagEl('s'+i,342+(i-1)*40,148,34,34,i,24);
+  o+=tagEl('t_ac',590,148,64,34,'AC',24)+tagEl('t_erv',662,148,70,34,'ERV',24);
+  o+=tagEl('t_time',342,208,62,30,'Time',20);
+  o+='<text class="lt" data-k="am" x="418" y="230" font-size="26" font-weight="600">AM</text><text class="lt" data-k="pm" x="418" y="260" font-size="26" font-weight="600">PM</text>';
+  o+=segDigits('hourD',2,478,200,34,62,9,8);
+  o+='<g data-k="colon"><circle class="ink" cx="568" cy="222" r="5"/><circle class="ink" cx="568" cy="246" r="5"/></g>';
+  o+=segDigits('minD',2,584,200,34,62,9,8);
+  o+='<text class="lt" data-k="on" x="678" y="230" font-size="26" font-weight="600">On</text><text class="lt" data-k="off" x="678" y="260" font-size="26" font-weight="600">Off</text>';
+  // ERV zone (ghost)
+  o+='<g data-k="ervz" class="ghost"><text class="lt" x="770" y="52" font-size="20" font-weight="600">Heat-EX  Quiet</text><text class="lt" x="770" y="82" font-size="20" font-weight="600">Away By-Pass Auto</text><text class="lt" x="770" y="112" font-size="20" font-weight="600">Purifier</text>'+tagEl('ervcu',862,92,96,28,'Clean up',18)+tagEl('ervfs',772,150,112,32,'ERV Fan',20)+'</g>';
+  // bottom box
+  o+='<rect class="box" x="350" y="296" width="612" height="122" rx="12"/>';
+  o+=lockIcon('lock',392,346,1.5)+wrenchIcon('wrench',478,350,1.3);
+  o+=tagEl('restricted',780,304,164,34,'Restricted',24)+tagEl('filter',780,342,164,34,'Filter',26)+tagEl('clean',780,380,164,34,'Clean',24);
+  return o;
+}
+
+function hsMarkup(){
+  let o='';
+  Object.keys(HS_BOXES).forEach(k=>{HS_BOXES[k].forEach(b=>{
+    o+='<rect class="hs" tabindex="0" role="button" aria-label="'+LCD_INFO[k].t+'" data-hs="'+k+'" x="'+b[0]+'" y="'+b[1]+'" width="'+b[2]+'" height="'+b[3]+'" rx="10"/>';
+  });});
+  return o;
+}
+
+/* ---- keypad ---- */
+const IC={
+  power:'<path d="M0,-17 V-4"/><path d="M-12,-10 A17,17 0 1 0 12,-10"/>',
+  up:'<path d="M-15,7 L0,-8 L15,7"/>',down:'<path d="M-15,-7 L0,8 L15,-7"/>',
+  left:'<path d="M7,-15 L-8,0 L7,15"/>',right:'<path d="M-7,-15 L8,0 L-7,15"/>',
+  plus:'<path d="M-14,0 H14 M0,-14 V14"/>',minus:'<path d="M-14,0 H14"/>',
+  wind:'<path d="M-20,-10 H6 a6,6 0 1 0 -6,-6"/><path d="M-20,0 H16 a6,6 0 1 1 -6,6"/><path d="M-20,10 H0"/>',
+  fan:'<circle r="3"/><path d="M0,-4 C-10,-12 -4,-24 4,-18 C6,-14 3,-8 0,-4Z M3.5,2 C13,-3 22,6 15,12 C11,14 6,8 3.5,2Z M-3.5,2 C-6,13 -18,15 -19,6 C-17,1 -10,0 -3.5,2Z"/>',
+  swing:'<path d="M-14,-6 H14"/><path d="M-14,4 H14"/><path d="M-8,12 L0,18 L8,12"/>',
+  plasma:'<circle r="1.1"/><circle cx="14" cy="0" r="1.1"/><circle cx="9.9" cy="9.9" r="1.1"/><circle cx="0" cy="14" r="1.1"/><circle cx="-9.9" cy="9.9" r="1.1"/><circle cx="-14" cy="0" r="1.1"/><circle cx="-9.9" cy="-9.9" r="1.1"/><circle cx="0" cy="-14" r="1.1"/><circle cx="9.9" cy="-9.9" r="1.1"/>',
+  quiet:'<path d="M-12,-4 H-6 L2,-12 V12 L-6,4 H-12Z"/><path d="M9,-6 a8,8 0 0 1 0,12"/>'
+};
+function relOf(id){return (BTN_INFO[id]||{}).rel||'setup';}
+function ariaName(id){return (BTN_INFO[id]?BTN_INFO[id].name:id).replace(/&[a-z]+;/g,'').replace(/\s+/g,' ');}
+function bShape(id,cx,cy,w,h,inner,o){
+  o=o||{};
+  const x=cx-w/2,y=cy-h/2,rx=o.pill?h/2:16;
+  return '<g class="btn r-'+relOf(id)+(o.pill?' pill':'')+(o.cls?' '+o.cls:'')+'" data-id="'+id+'" tabindex="0" role="button" aria-label="'+ariaName(id)+'">'+
+    (o.circle?'<circle class="bg" cx="'+cx+'" cy="'+cy+'" r="'+w/2+'"/>':'<rect class="bg" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'"/>')+
+    '<g transform="translate('+cx+' '+cy+')">'+(inner||'')+'</g>'+
+    '<circle class="tagdot" cx="'+(x+w-9)+'" cy="'+(y+9)+'" r="7"/></g>';
+}
+const ic=(n,s)=>'<g class="ic"'+(s?' transform="scale('+s+')"':'')+'>'+IC[n]+'</g>';
+const tx=(t,dy,cls)=>'<text'+(cls?' class="'+cls+'"':'')+' text-anchor="middle" y="'+(dy||9)+'">'+t+'</text>';
+const lab=(t,x,y,cls)=>'<text class="lab'+(cls?' '+cls:'')+'" x="'+x+'" y="'+y+'" text-anchor="middle">'+t+'</text>';
+
+function keypadMarkup(){
+  let o='<rect class="keypanel" x="0" y="466" width="1000" height="414" rx="26"/>';
+  o+='<rect class="led" data-k="led" x="70" y="524" width="60" height="12" rx="4" fill="#3ee06c"/>';
+  o+='<rect class="cluster" x="24" y="520" width="350" height="334" rx="22"/><rect x="170" y="506" width="68" height="28" fill="#f6f7f5"/>'+lab('AC',204,529,'big');
+  o+='<rect class="cluster" x="708" y="520" width="244" height="334" rx="22"/><rect x="796" y="506" width="74" height="28" fill="#f6f7f5"/>'+lab('ERV',833,529,'big');
+  // AC cluster
+  o+=bShape('power',99,584,86,76,ic('power'),{cls:'pwr'});
+  o+=bShape('mode',206,588,86,76,tx('Mode'));
+  o+=bShape('windfree',315,584,92,34,'',{pill:1})+'<g transform="translate(315 628) scale(.5)" class="ic" style="stroke:#4b5852;fill:none;stroke-width:4;stroke-linecap:round;pointer-events:none">'+IC.wind+'</g>';
+  o+=bShape('tempup',112,662,86,56,ic('plus'))+bShape('tempdown',112,742,86,56,ic('minus'));
+  o+=lab('Temp.',112,709).replace('class="lab"','class="lab" style="font-size:19px"');
+  o+=bShape('fan',218,670,76,70,tx('Fan',-2)+tx('Speed',22));
+  o+=bShape('quiet',322,664,92,34,'',{pill:1})+lab('Quiet/Sleep',322,708);
+  o+=bShape('airflow',229,749,80,68,tx('Air',-2)+tx('Flow',22));
+  o+=bShape('oa',331,742,92,32,'',{pill:1})+lab('OA Intake',331,778)+lab('/Humidity',331,801);
+  o+=bShape('roomtemp',139,815,62,62,tx('Room',-2,'sub')+tx('Temp.',22,'sub'),{circle:1});
+  o+=bShape('blade',240,815,62,62,tx('Blade',8,'sub'),{circle:1});
+  o+=bShape('away',337,815,92,30,'',{pill:1})+lab('Away/MDS',337,850);
+  // centre cluster
+  o+=bShape('schedule',441,580,114,34,'',{pill:1})+lab('Schedule',441,618);
+  o+=bShape('userset',648,580,114,34,'',{pill:1})+lab('User Set',648,618);
+  o+=lab('Long',546,586);
+  o+=bShape('up',546,642,74,62,ic('up'));
+  o+=bShape('left',463,716,70,64,ic('left'))+lab('Clean',464,764);
+  o+=bShape('set',546,716,68,62,tx('Set',8));
+  o+=bShape('right',629,716,70,64,ic('right'))+lab('Filter',629,764)+lab('Reset',629,786);
+  o+=bShape('down',546,792,74,62,ic('down'));
+  o+='<g class="ic" transform="translate(546 838) scale(.55)" style="stroke:#4b5852;fill:#4b5852;pointer-events:none">'+IC.plasma+'</g>';
+  o+=bShape('delete',452,830,92,30,'',{pill:1})+lab('Delete',452,866);
+  o+=bShape('esc',640,830,92,30,'',{pill:1})+lab('ESC',640,866);
+  // ERV cluster
+  o+=bShape('ervpower',831,588,84,76,ic('power'));
+  o+=bShape('ervmode',823,676,82,68,tx('Mode'));
+  o+=bShape('ervfan',812,756,80,68,tx('Fan',-2)+tx('Speed',22));
+  o+=bShape('esaver',756,826,92,30,'',{pill:1})+lab('E.Saver',756,862);
+  o+=bShape('cleanup',864,826,92,30,'',{pill:1})+lab('Clean up',864,862);
+  return o;
+}
+
+function ledStrip(){
+  return '<rect class="led" data-k="led" x="46" y="470" width="70" height="14" rx="5" fill="#3ee06c"/><text x="132" y="484" font-size="26" font-weight="600" style="fill:var(--mute);font-family:Inter,system-ui,sans-serif">Status light: green = normal, red = check</text>';
+}
+function replicaSVG(opts){
+  const lcdOnly=!!opts.lcdOnly;
+  return '<svg class="rep'+(opts.map?' map':'')+'" viewBox="0 0 1000 '+(lcdOnly?506:880)+'" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Samsung wired controller replica">'+
+    lcdMarkup()+(opts.lcdTap?hsMarkup():'')+(lcdOnly?ledStrip():keypadMarkup())+'</svg>';
+}
+
+/* ---- default display state ---- */
+function baseState(){
+  return {on:true,mode:'Cool',temp:28,fan:'AUTO',day:1,ampm:'PM',h:12,m:13,marks:[],view:'normal',menuNo:null,subNo:null,
+    sMode:'Weekly',sDay:null,sSlot:null,sDev:null,sAmpm:null,sH:null,sM:null,sOn:null,sOp:null,sTemp:null,sFan:null,
+    flags:{},red:false,blink:null};
+}
+function mergeState(s,p){
+  const o=Object.assign({},s,p||{}); o.flags=Object.assign({},s.flags,(p&&p.flags)||{}); o.marks=(p&&p.marks)?p.marks.slice():s.marks.slice(); return o;
+}
+
+/* ---- LCD renderer ---- */
+function lcdRender(R,s){
+  const q=R.q, on=s.on!==false, view=s.view;
+  const tm=(view==='timer'||view==='holiday'), menu=(view==='menu'), sub=(view==='sub');
+  const T=(k,v)=>{const e=q(k); if(e) e.textContent=v;};
+  const cls=(k,c,f)=>{const e=q(k); if(e) e.classList.toggle(c,!!f);};
+  const fl=s.flags||{};
+  // clear blink
+  R.svg.querySelectorAll('.blink').forEach(e=>e.classList.remove('blink'));
+  const bl=(k,f)=>{const e=q(k); if(e) e.classList.add('blink');};
+  const B=s.blink;
+  // mode label
+  let ml=menu?'Main Menu':sub?'Sub Menu':(tm&&s.sOp?s.sOp:(on?s.mode:''));
+  T('mode',ml); q('mode').setAttribute('font-size',ml.length>6?38:56);
+  cls('defrost','on',on&&fl.defrost);
+  // temp digits
+  let tv='  ', sv=' ', showDeg=false;
+  if(menu||sub){tv=String(s.menuNo==null?'':s.menuNo).padStart(2,' ');sv=sub?String(s.subNo==null?'':s.subNo):' ';}
+  else if(on){const v=(tm&&s.sTemp!=null)?s.sTemp:(s.mode==='Fan'?null:s.temp); tv=v==null?'--':String(v).padStart(2,' '); showDeg=v!=null;}
+  setDigits(q('tempD'),tv); setDigits(q('subD'),sv);
+  q('deg').style.opacity=showDeg?1:0;
+  // fan
+  const fv=on&&!menu&&!sub?((tm&&s.sFan!=null)?String(s.sFan).toUpperCase():s.fan):'';
+  T('fan',fv); cls('acfan','on',on&&!menu&&!sub); q('fanic').style.opacity=(fv?1:0.1);
+  // weekdays
+  const sel=(tm&&s.sDay!=null)?s.sDay:s.day;
+  for(let i=0;i<7;i++){
+    const g=q('d'+i); g.querySelector('.daybox').style.display=(i===sel)?'':'none';
+    g.querySelector('.dayul').style.display=(s.marks.indexOf(i)>-1)?'':'none';
+    g.querySelector('text').style.opacity=1;
+    if(i===sel && B==='day') g.querySelector('.daybox').classList.add('blink');
+  }
+  // timer tags
+  cls('t_timer','on',tm); cls('t_weekly','on',tm&&s.sMode==='Weekly'); cls('t_holiday','on',tm&&s.sMode==='Holiday');
+  if(B==='smode'){bl('t_weekly');bl('t_holiday');}
+  for(let i=1;i<=6;i++){cls('s'+i,'on',tm&&s.sSlot===i); cls('s'+i,'half',tm&&s.sSlot!==i&&view==='timer');}
+  if(B==='slot'&&s.sSlot!=null) bl('s'+s.sSlot); else if(B==='slot') for(let i=1;i<=6;i++) bl('s'+i);
+  const dv=tm?s.sDev:null;
+  cls('t_ac','on',dv==='AC'||dv==='AC + ERV'); cls('t_erv','on',dv==='ERV'||dv==='AC + ERV');
+  cls('t_ac','half',tm&&dv==null); cls('t_erv','half',tm&&dv==null);
+  if(B==='dev'){bl('t_ac');bl('t_erv');}
+  // time
+  const ap=(tm&&s.sAmpm!=null)?s.sAmpm:s.ampm, hh=(tm&&s.sH!=null)?s.sH:s.h, mm=(tm&&s.sM!=null)?s.sM:s.m;
+  cls('am','ghost',ap!=='AM'); cls('am','lit',ap==='AM'); cls('pm','ghost',ap!=='PM'); cls('pm','lit',ap==='PM');
+  if(B==='ampm') bl(ap==='AM'?'am':'pm');
+  setDigits(q('hourD'),String(hh).padStart(2,' ')); setDigits(q('minD'),String(mm).padStart(2,'0'));
+  if(B==='hour') bl('hourD'); if(B==='min') bl('minD');
+  const so=tm?s.sOn:null;
+  cls('on','ghost',so!=='On'); cls('on','lit',so==='On'); cls('off','ghost',so!=='Off'); cls('off','lit',so==='Off');
+  if(B==='onoff'){bl('on');bl('off');}
+  // blink on big fields
+  if(B==='menu'||B==='temp') bl('tempD'); if(B==='sub') bl('subD'); if(B==='opmode') bl('mode'); if(B==='fan'){bl('fan');}
+  // lamps / icons
+  cls('filter','on',!!fl.filter); cls('clean','on',!!fl.clean); cls('restricted','on',!!fl.restricted);
+  q('lock').style.opacity=fl.lock?0.92:0.1; q('wrench').style.opacity=(fl.wrench||s.red)?0.92:0.1;
+  // LED
+  const led=q('led'); if(led){led.setAttribute('fill',s.red?'#ff3b30':(on?'#3ee06c':'#6d7a73')); led.classList.toggle('blink',!!s.red);}
+}
+
+/* ---- replica factory ---- */
+function createReplica(host,opts){
+  opts=opts||{};
+  host.innerHTML=replicaSVG(opts);
+  const svg=host.querySelector('svg'), cache={};
+  const R={svg,opts,state:null};
+  R.q=k=>cache[k]||(cache[k]=svg.querySelector('[data-k="'+k+'"]'));
+  R.render=s=>{R.state=s; lcdRender(R,s);};
+  R.btn=id=>svg.querySelector('.btn[data-id="'+id+'"]');
+  R.hl=(main,soft)=>{
+    svg.querySelectorAll('.btn').forEach(b=>{b.classList.remove('hl','hl2');});
+    (main||[]).forEach(id=>{const b=R.btn(id); if(b) b.classList.add('hl');});
+    (soft||[]).forEach(id=>{const b=R.btn(id); if(b&&!b.classList.contains('hl')) b.classList.add('hl2');});
+  };
+  R.press=id=>{
+    const b=R.btn(id); if(!b) return;
+    b.classList.remove('pressed'); void b.getBoundingClientRect(); b.classList.add('pressed');
+    setTimeout(()=>b.classList.remove('pressed'),260);
+  };
+  R.shake=id=>{const b=R.btn(id)||svg; b.classList.remove('shake'); void b.getBoundingClientRect(); b.classList.add('shake'); setTimeout(()=>b.classList.remove('shake'),400);};
+  R.relFilter=rel=>{svg.querySelectorAll('.btn').forEach(b=>b.classList.toggle('faded',!!rel&&!b.classList.contains('r-'+rel)));};
+  R.lcdSel=k=>{svg.querySelectorAll('.hs').forEach(h=>h.classList.toggle('sel',h.dataset.hs===k));};
+  // pointer handling
+  let act=null; const rep=opts.repeatIds||[];
+  const clear=()=>{if(act){clearTimeout(act.t1);clearInterval(act.t2);}};
+  svg.addEventListener('pointerdown',e=>{
+    const b=e.target.closest&&e.target.closest('.btn'); if(!b) return;
+    const id=b.dataset.id; R.press(id);
+    act={id,t0:Date.now()};
+    if(rep.indexOf(id)>-1){
+      opts.onRepeat&&opts.onRepeat(id);
+      act.t1=setTimeout(()=>{act.t2=setInterval(()=>opts.onRepeat&&opts.onRepeat(id),110);},450);
+    }
+  });
+  const up=()=>{
+    if(!act) return; clear(); const a=act; act=null;
+    if(rep.indexOf(a.id)>-1) return;
+    opts.onTap&&opts.onTap(a.id,Date.now()-a.t0);
+  };
+  window.addEventListener('pointerup',up); window.addEventListener('pointercancel',()=>{clear();act=null;});
+  svg.addEventListener('keydown',e=>{
+    if(e.key!=='Enter'&&e.key!==' ') return;
+    const b=e.target.closest&&e.target.closest('.btn'); const h=e.target.closest&&e.target.closest('.hs');
+    if(b){e.preventDefault(); R.press(b.dataset.id); if(rep.indexOf(b.dataset.id)>-1) opts.onRepeat&&opts.onRepeat(b.dataset.id); else opts.onTap&&opts.onTap(b.dataset.id,e.shiftKey?99999:0);}
+    else if(h){e.preventDefault(); opts.onLcd&&opts.onLcd(h.dataset.hs);}
+  });
+  svg.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('.hs'); if(h) opts.onLcd&&opts.onLcd(h.dataset.hs);});
+  R.render(opts.state||baseState());
+  return R;
+}
+
+/* ============ UTILS ============ */
+const $=(s,r)=> (r||document).querySelector(s);
+const $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v;}catch(e){return d;}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const range=(a,b)=>{const r=[];for(let i=a;i<=b;i++)r.push(i);return r;};
+const ICON={
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  timer:'<path d="M10 2h4"/><path d="M12 14l3-3"/><circle cx="12" cy="14" r="8"/>',
+  filter:'<path d="M3 5h18l-7 8v6l-4 2v-8z"/>',
+  power:'<path d="M12 3v9"/><path d="M6.4 6.6a8 8 0 1 0 11.2 0"/>',
+  trash:'<path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/>',
+  cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 15l6 0"/>',
+  x:'<path d="M18 6L6 18M6 6l12 12"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+  home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',
+  list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+  alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>',
+  help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  moon:'<path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10z"/>',
+  play:'<path d="M6 4l14 8-14 8z"/>',
+  hand:'<path d="M9 11V5a2 2 0 0 1 4 0v6M13 10V7a2 2 0 0 1 4 0v8a6 6 0 0 1-6 6H9a5 5 0 0 1-4-2l-2-3a2 2 0 0 1 3-2l1 1"/>',
+  cup:'<path d="M5 8h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M16 9h2a2 2 0 0 1 0 5h-2"/>',
+  flag:'<path d="M5 21V4M5 4h12l-2 4 2 4H5"/>',
+  pwr:'<path d="M12 3v9"/><path d="M6.4 6.6a8 8 0 1 0 11.2 0"/>'
+};
+const svgI=n=>'<svg viewBox="0 0 24 24">'+(ICON[n]||'')+'</svg>';
+
+/* ============ WALKTHROUGH SCRIPTS ============ */
+const OPT={
+  hour:range(1,12),min:range(0,59),ampm:['AM','PM'],day:range(0,6),slot:range(1,6),dev:['AC + ERV','AC','ERV'],onoff:['On','Off'],
+  mode:['Auto','Cool','Dry','Fan','Heat'],fan:['Low','Med','High','Auto'],smode:['Weekly','Holiday']
+};
+const fmtVal=(k,v)=>{
+  if(k==='sDay'||k==='day') return DAYS[v];
+  if(k==='m'||k==='sM') return String(v).padStart(2,'0');
+  return String(v);
+};
+const off=(arr,v,n)=>arr[(arr.indexOf(v)+n)%arr.length];
+function A(key,opts,target,from,extra){return Object.assign({key,opts,target,from,btns:['up','down']},extra||{});}
+const hhmm=(h,m,ap)=>h+':'+String(m).padStart(2,'0')+' '+ap;
+
+function mkClock(){
+  const n=new Date(Date.now()+60000);
+  const T={day:n.getDay(),ampm:n.getHours()>=12?'PM':'AM',h:(n.getHours()%12)||12,m:n.getMinutes()};
+  const from={day:T.day===5?4:5,ampm:'PM',h:12,m:0};
+  if(T.h===12&&T.m===0&&T.ampm==='PM') from.m=30;
+  const init=mergeState(baseState(),{day:from.day,ampm:from.ampm,h:from.h,m:from.m});
+  const steps=[
+    {title:'Open the settings menu',say:'Press <b>User Set</b>. The screen changes to the <b>Main Menu</b> and a menu number flashes.',press:'userset',after:s=>{s.view='menu';s.menuNo=1;}},
+    {title:'Choose menu 4 (clock)',say:'Press <b>∧</b> or <b>∨</b> until the number shows <b>4</b>, then press <b>&gt;</b>.',adjust:A('menuNo',range(1,8),4,1),press:'right',blink:'menu',after:s=>{s.view='sub';s.subNo=1;}},
+    {title:'Choose sub-menu 2 (day and time)',say:'Press <b>∧</b> or <b>∨</b> to show <b>2</b> (sub-menu 1 is the date), then press <b>&gt;</b>.',adjust:A('subNo',[1,2],2,1),press:'right',blink:'sub',
+      hint:'Samsung’s example sets the year/month/date first (sub-menu 1). The date is not shown anywhere day to day, so for a quick fix sub-menu 2 is all you need.'},
+    {title:'Set today’s day',say:'The day letter flashes. Press <b>∧ ∨</b> to choose <b>'+DAYS[T.day]+'</b>, then <b>&gt;</b>.',adjust:A('day',OPT.day,T.day,from.day),press:'right',blink:'day'},
+    {title:'Set AM or PM',say:'Choose <b>'+T.ampm+'</b> with <b>∧ ∨</b>, then <b>&gt;</b>.',adjust:A('ampm',OPT.ampm,T.ampm,from.ampm),press:'right',blink:'ampm'},
+    {title:'Set the hour',say:'Choose <b>'+T.h+'</b> with <b>∧ ∨</b>, then <b>&gt;</b>.',adjust:A('h',OPT.hour,T.h,from.h),press:'right',blink:'hour'},
+    {title:'Set the minute',say:'Choose <b>'+String(T.m).padStart(2,'0')+'</b> with <b>∧ ∨</b>.',adjust:A('m',OPT.min,T.m,from.m),press:'set',blink:'min',
+      hint:'Tip: set the minute <b>one minute ahead</b> of your phone, then press <b>Set</b> the moment your phone reaches that minute. Next you press Set to save.'},
+    {title:'Save it',say:'Press <b>Set</b>. The clock is saved and you drop back to the sub-menu.',press:'set',blink:null},
+    {title:'Leave the menu',say:'Press <b>ESC</b> to return to the normal screen. Check the day and time look right.',press:'esc',after:s=>{s.view='normal';s.menuNo=null;s.subNo=null;}}
+  ];
+  return {id:'clock',title:'Set the clock',sub:'About a minute',initial:init,steps,
+    intro:'Using your device’s time: <b>'+DAYS[T.day]+' '+hhmm(T.h,T.m,T.ampm)+'</b> (one minute ahead). After a power cut the controller falls back to Fri 12:00 PM.',
+    done:'Clock set to <b>'+DAYS[T.day]+' '+hhmm(T.h,T.m,T.ampm)+'</b>. Timers rely on this clock, so it matters.'};
+}
+
+function slotSteps(kind,slot,c,d){
+  const st=[], lbl=kind==='On'?'Timer ON':'Timer OFF';
+  st.push({title:lbl+': open Schedule',say:'Press <b>Schedule</b>. The <b>Timer</b> screen appears with <b>Weekly</b> flashing.',press:'schedule',after:s=>{s.view='timer';s.sMode='Weekly';}});
+  st.push({title:'Stay on “Weekly”',say:'It should say <b>Weekly</b> (<b>∧ ∨</b> flips between Weekly and Holiday). Press <b>&gt;</b>.',press:'right',blink:'smode'});
+  st.push({title:'Pick the day: '+DAYS[d],say:'Press <b>∧ ∨</b> to show <b>'+DAYS[d]+'</b>, then <b>&gt;</b>.',adjust:A('sDay',OPT.day,d,off(OPT.day,d,3)),press:'right',blink:'day',
+    hint:slot===1?'Samsung says you can pick several days in one go, but does not explain how. Doing one day at a time is the safe route. Your plan list below shows each one.':null});
+  st.push({title:'Timer slot '+slot,say:'Each day has 6 slots. Choose slot <b>'+slot+'</b>, then <b>&gt;</b>. A slot that is already used shows a flashing frame.',adjust:A('sSlot',OPT.slot,slot,off(OPT.slot,slot,2)),press:'right',blink:'slot'});
+  st.push({title:'Device: Air Conditioner',say:'Choose <b>AC</b> (air conditioner only), then <b>&gt;</b>.',adjust:A('sDev','AC + ERV|AC|ERV'.split('|'),'AC','AC + ERV'),press:'right',blink:'dev',
+    hint:'Only devices that are actually connected can be chosen. If you have no ventilator, you may only see AC.'});
+  st.push({title:'AM or PM',say:'Choose <b>'+c.ampm+'</b>, then <b>&gt;</b>.',adjust:A('sAmpm',OPT.ampm,c.ampm,off(OPT.ampm,c.ampm,1)),press:'right',blink:'ampm'});
+  st.push({title:'Hour',say:'Choose <b>'+c.h+'</b>, then <b>&gt;</b>.',adjust:A('sH',OPT.hour,c.h,off(OPT.hour,c.h,5)),press:'right',blink:'hour'});
+  st.push({title:'Minute',say:'Choose <b>'+String(c.m).padStart(2,'0')+'</b>, then <b>&gt;</b>.',adjust:A('sM',OPT.min,c.m,off(OPT.min,c.m,20)),press:'right',blink:'min'});
+  const mark=s=>{if(s.marks.indexOf(d)<0)s.marks.push(d);};
+  if(kind==='Off'){
+    st.push({title:'Choose Off, then save',say:'Choose <b>Off</b> with <b>∧ ∨</b>, then press <b>Set</b>. An Off timer needs nothing else. A bar appears under <b>'+DAYS[d]+'</b> and it saves after about 3 seconds.',adjust:A('sOn',OPT.onoff,'Off','On'),press:'set',blink:'onoff',after:mark});
+  } else {
+    st.push({title:'Choose On',say:'Choose <b>On</b> with <b>∧ ∨</b>, then <b>&gt;</b>.',adjust:A('sOn',OPT.onoff,'On','Off'),press:'right',blink:'onoff'});
+    st.push({title:'Mode',say:'Choose <b>'+c.mode+'</b>, then <b>&gt;</b>. Some modes may be unavailable on your system.',adjust:A('sOp',OPT.mode,c.mode,off(OPT.mode,c.mode,2)),press:'right',blink:'opmode'});
+    if(c.mode!=='Fan'){
+      const lo=c.mode==='Heat'?16:18;
+      st.push({title:'Temperature',say:'Choose <b>'+c.temp+' °C</b> with <b>∧ ∨</b> (1 °C steps), then <b>&gt;</b>.',adjust:A('sTemp',range(lo,30),c.temp,c.temp>=26?c.temp-3:c.temp+3),press:'right',blink:'temp'});
+    }
+    if(c.mode==='Cool'||c.mode==='Fan'||c.mode==='Heat'){
+      st.push({title:'Fan speed',say:'Choose <b>'+c.fan+'</b>, then <b>&gt;</b>.',adjust:A('sFan',OPT.fan,c.fan,off(OPT.fan,c.fan,2)),press:'right',blink:'fan'});
+    }
+    st.push({title:'Save this timer',say:'Press <b>Set</b>. A bar appears under <b>'+DAYS[d]+'</b> and the timer saves after about 3 seconds.',press:'set',blink:null,after:mark});
+  }
+  st.push({title:'Leave the timer screen',say:'Press <b>ESC</b>. '+(kind==='On'?'Next we add the matching OFF time.':'Done.'),press:'esc',after:s=>{s.view='normal';['sDay','sSlot','sDev','sAmpm','sH','sM','sOn','sOp','sTemp','sFan'].forEach(k=>s[k]=null);}});
+  return st;
+}
+function mkTimer(cfg){
+  const d=cfg.day, steps=[];
+  if(cfg.on.enabled) slotSteps('On',cfg.onSlot||1,cfg.on,d).forEach(x=>steps.push(x));
+  if(cfg.off.enabled) slotSteps('Off',cfg.offSlot||2,cfg.off,d).forEach(x=>steps.push(x));
+  const init=mergeState(baseState(),{});
+  const parts=[]; if(cfg.on.enabled)parts.push('on at <b>'+hhmm(cfg.on.h,cfg.on.m,cfg.on.ampm)+'</b> ('+cfg.on.mode+(cfg.on.mode!=='Fan'?' '+cfg.on.temp+' °C':'')+')'); if(cfg.off.enabled)parts.push('off at <b>'+hhmm(cfg.off.h,cfg.off.m,cfg.off.ampm)+'</b>');
+  return {id:'timer',title:'Set a timer: '+DAYS[d],sub:steps.length+' steps',initial:init,steps,
+    intro:'This walks through '+DAYS[d]+': '+parts.join(', ')+'.',
+    done:DAYS[d]+' is set: '+parts.join(', ')+'. Repeat the same steps for each other day you want. Samsung’s controller stores timers per day.'};
+}
+
+function mkHoliday(){
+  const init=mergeState(baseState(),{day:1,marks:[1,2,3,4,5]});
+  const steps=[
+    {title:'Open Schedule',say:'Press <b>Schedule</b>. The Timer screen appears.',press:'schedule',after:s=>{s.view='timer';s.sMode='Weekly';}},
+    {title:'Switch to “Holiday”',say:'Press <b>∧ ∨</b> until <b>Holiday</b> lights, then <b>&gt;</b>.',adjust:A('sMode',OPT.smode,'Holiday','Weekly'),press:'right',blink:'smode'},
+    {title:'Choose the day to skip',say:'Press <b>∧ ∨</b> to choose the day you want skipped (here <b>Wed</b>), then press <b>Set</b>.',adjust:A('sDay',OPT.day,3,1),press:'set',blink:'day',
+      hint:'You can only choose days that already have a timer (a bar under the letter).'},
+    {title:'Leave',say:'The bar under that day disappears: its timers will not run. Press <b>ESC</b> to exit.',press:'esc',blink:null,after:s=>{s.marks=s.marks.filter(x=>x!==3);s.view='normal';s.sDay=null;s.sMode='Weekly';}}
+  ];
+  return {id:'holiday',title:'Skip a day (Holiday)',sub:'Under a minute',initial:init,steps,
+    intro:'Marking a day as a <b>Holiday</b> stops that day’s weekly timers from running. Example: skip Wednesday.',
+    done:'Wednesday’s timers are now skipped. The manual does not describe a separate “undo holiday” step, so re-check the day strip afterwards.'};
+}
+
+function mkCancel(){
+  const init=mergeState(baseState(),{day:1,marks:[1,2,3,4,5]});
+  const steps=[
+    {title:'Open Schedule',say:'Press <b>Schedule</b>. <b>Weekly</b> flashes.',press:'schedule',after:s=>{s.view='timer';s.sMode='Weekly';}},
+    {title:'Pick the day',say:'Press <b>&gt;</b>, then <b>∧ ∨</b> to choose the day (here <b>Wed</b>), then <b>&gt;</b>.',adjust:A('sDay',OPT.day,3,1),press:'right',blink:'day'},
+    {title:'Pick the slot',say:'Choose the timer number to cancel (here <b>2</b>), then press <b>Delete</b>.',adjust:A('sSlot',OPT.slot,2,1),press:'delete',blink:'slot'},
+    {title:'Save the cancellation',say:'Press <b>Set</b> to confirm.',press:'set',blink:null},
+    {title:'Leave',say:'Press <b>ESC</b> to return to the normal screen.',press:'esc',after:s=>{s.view='normal';s.sDay=null;s.sSlot=null;}}
+  ];
+  return {id:'cancel',title:'Cancel one timer',sub:'About a minute',initial:init,steps,
+    intro:'Removes a single timer slot (for example Wednesday’s OFF time) and leaves the others alone.',
+    done:'That slot is cancelled. The day keeps its other timers.'};
+}
+
+function mkClearAll(){
+  const init=mergeState(baseState(),{day:1,marks:[1,2,3,4,5]});
+  const steps=[
+    {title:'Think first',say:'This erases <b>every</b> weekly timer, on every day, and cannot be undone. If you only want to remove one, use “Cancel one timer”.',noPress:true,next:'I understand, continue',hintClass:'bad'},
+    {title:'Hold Delete for 5 seconds',say:'Press and <b>hold Delete</b> for 5 full seconds, then let go.',press:'delete',hold:5,after:s=>{s.marks=[];}}
+  ];
+  return {id:'clearall',title:'Clear ALL timers',sub:'5 seconds',initial:init,steps,danger:true,
+    intro:'The “factory reset” for timers.',done:'Every day marker is gone: no timers remain. You can create new ones any time.'};
+}
+
+function mkFilter(){
+  const init=mergeState(baseState(),{day:1,flags:{filter:true}});
+  const steps=[
+    {title:'Switch the unit off',say:'Press <b>Power</b>. Cleaning is safest with the unit off. If you can reach the isolating switch, turn that off too.',press:'power',after:s=>{s.on=false;}},
+    {title:'Take the filter out',say:'Open the return-air grille or filter access on the indoor unit. Samsung’s ducted-unit guide: press both hooks and take the filter downward.',noPress:true,next:'Filter is out',
+      hint:'Where the filter sits depends on how your system was installed. If you cannot find it, check your handover notes or ask your installer.'},
+    {title:'Clean it',say:'Vacuum or soft-brush the dust off. If it is very dusty, rinse under running water. Don’t scrub hard.',noPress:true,next:'Cleaned'},
+    {title:'Dry it completely',say:'Dry in a ventilated place. A damp filter can smell. Don’t refit it wet.',noPress:true,next:'Dry'},
+    {title:'Put it back',say:'Refit the filter and close the grille.',noPress:true,next:'Refitted'},
+    {title:'Reset the reminder',say:'Press and <b>hold Filter Reset</b> (the <b>&gt;</b> key) for about 2 seconds. The <b>Filter</b> lamp goes out.',press:'right',hold:2,after:s=>{s.flags.filter=false;},
+      hint:'Samsung says to reset every time you clean, even if the lamp is not showing. If a quick tap doesn’t clear it, hold for 2 seconds.'},
+    {title:'Switch back on',say:'Press <b>Power</b> to restart the air conditioner.',press:'power',after:s=>{s.on=true;}}
+  ];
+  return {id:'filter',title:'Filter lamp is on',sub:'About 10 minutes',initial:init,steps,
+    intro:'The Filter lamp means “cleaning time”. It is a reminder, not a fault.',
+    done:'Filter cleaned and reminder reset. Samsung suggests cleaning about every two weeks, more often in dusty homes.'};
+}
+
+function mkBasics(){
+  const init=mergeState(baseState(),{on:false,mode:'Auto',temp:28,fan:'AUTO'});
+  const steps=[
+    {title:'Turn it on',say:'Press the orange <b>Power</b> button. The green light comes on above it.',press:'power',after:s=>{s.on=true;}},
+    {title:'Choose Cool',say:'Press <b>Mode</b> until the screen says <b>Cool</b>.',adjust:{key:'mode',opts:OPT.mode,target:'Cool',from:'Auto',btns:['mode'],auto:true},blink:'opmode'},
+    {title:'Set the temperature',say:'Press <b>Temp −</b> until it shows <b>24</b>. (<b>+</b> raises it.) Each press is 1 °C.',adjust:{key:'temp',opts:range(18,30),target:24,from:28,btns:['tempup','tempdown'],auto:true,clamp:true},blink:'temp'},
+    {title:'Pick a fan speed',say:'Press <b>Fan Speed</b> until it shows <b>LOW</b>. (AUTO is a good everyday choice.)',adjust:{key:'fan',opts:['LOW','MED','HIGH','AUTO'],target:'LOW',from:'AUTO',btns:['fan'],auto:true},blink:'fan'},
+    {title:'Turn it off',say:'Press <b>Power</b> again. The fan may keep running for several minutes while the unit dries itself. That is normal.',press:'power',after:s=>{s.on=false;}}
+  ];
+  return {id:'basics',title:'Everyday basics',sub:'1 minute',initial:init,steps,
+    intro:'On, mode, temperature and fan. This one you can also do with the cover closed.',done:'That is everything you need day to day.'};
+}
+
+const TASKS=[
+  {id:'basics',icon:'power',t:'Everyday basics',s:'On, mode, temperature, fan, off',g:'Daily'},
+  {id:'clock',icon:'clock',t:'Set the clock',s:'Needed after a power cut',g:'Setup'},
+  {id:'timer',icon:'timer',t:'Set a timer',s:'Weekly on and off times',g:'Setup',builder:true},
+  {id:'holiday',icon:'cal',t:'Skip a day (Holiday)',s:'Pause timers for a day',g:'Setup'},
+  {id:'cancel',icon:'x',t:'Cancel one timer',s:'Remove a single slot',g:'Setup'},
+  {id:'clearall',icon:'trash',t:'Clear ALL timers',s:'Hold Delete 5 seconds',g:'Setup',danger:true},
+  {id:'filter',icon:'filter',t:'Filter lamp is on',s:'Clean it, then reset the reminder',g:'Upkeep'}
+];
+const SCRIPTS={basics:mkBasics,clock:mkClock,holiday:mkHoliday,cancel:mkCancel,clearall:mkClearAll,filter:mkFilter};
+
+/* ============ PLAYER ============ */
+const Player=(function(){
+  let S=null,i=0,mode='try',live={},token=0,playing=false,rep=null,finished=false;
+  const el=()=>$('#player');
+  function baseAt(k){
+    const s=mergeState(S.initial,{});
+    for(let j=0;j<k;j++){const st=S.steps[j]; if(st.adjust) s[st.adjust.key]=st.adjust.target; if(st.after) st.after(s);}
+    return s;
+  }
+  function stateAt(k){
+    const s=baseAt(k), st=S.steps[k];
+    if(st){
+      if(st.adjust){
+        const key=st.adjust.key;
+        if(k in live) s[key]=live[k]; else if(st.adjust.from!==undefined) s[key]=st.adjust.from;
+      }
+      s.blink=st.blink||null;
+    }
+    return s;
+  }
+  function curVal(k){const st=S.steps[k]; return stateAt(k)[st.adjust.key];}
+  function mainBtns(st){ if(!st) return [[],[]]; if(st.adjust&&st.adjust.auto) return [st.adjust.btns,[]]; return [st.press?[st.press]:[],st.adjust?st.adjust.btns:[]]; }
+  function setLive(v){live[i]=v; draw(false);}
+  function adj(btnId){
+    const st=S.steps[i]; if(!st||!st.adjust) return false; const a=st.adjust;
+    if(a.btns.indexOf(btnId)<0) return false;
+    const dir=(a.btns.length>1&&a.btns[1]===btnId)?-1:1; const o=a.opts;
+    let idx=o.indexOf(curVal(i)); if(idx<0) idx=0; idx+=dir;
+    idx=a.clamp?Math.max(0,Math.min(o.length-1,idx)):(idx+o.length)%o.length;
+    setLive(o[idx]);
+    if(a.auto&&o[idx]===a.target){const at=i; setTimeout(()=>{if(i===at&&mode==='try')advance();},500);}
+    return true;
+  }
+  function hint(msg,cls){const h=$('#p-hint'); if(!h)return; h.className='hint '+(cls||'warn'); h.innerHTML=msg; h.hidden=false;}
+  function onTap(id,held){
+    if(mode!=='try'||i>=S.steps.length) return;
+    const st=S.steps[i];
+    if(st.adjust&&adj(id)) return;
+    if(st.press&&id===st.press){
+      if(st.adjust&&!st.adjust.auto&&curVal(i)!==st.adjust.target){rep.shake(id);hint('Not yet: use <b>∧ ∨</b> until it shows <b>'+esc(fmtVal(st.adjust.key,st.adjust.target))+'</b>, then press this.','warn');return;}
+      if(st.hold&&held<st.hold*1000-200){rep.shake(id);hint('Keep holding it for <b>'+st.hold+' seconds</b> before you let go.','warn');return;}
+      advance(); return;
+    }
+    rep.shake(id);
+    const want=st.press?ariaName(st.press):(st.adjust?st.adjust.btns.map(ariaName).join(' / '):'the Next button below');
+    hint('Not that one. Now: <b>'+esc(want)+'</b>.','warn');
+  }
+  function onRepeat(id){
+    if(mode!=='try'||i>=S.steps.length) return;
+    const st=S.steps[i]; if(st.adjust&&adj(id)) return;
+    rep.shake(id);
+  }
+  function advance(){
+    if(i<S.steps.length){i++;}
+    if(window.gsap){const c=$('#p-card'); gsap.fromTo(c,{y:14,opacity:.2},{y:0,opacity:1,duration:.35,ease:'power2.out'});}
+    draw(true);
+  }
+  function back(){ if(i>0){token++;playing=false;i=Math.min(i,S.steps.length)-1;delete live[i];finished=false;draw(true);} }
+  function draw(full){
+    const total=S.steps.length;
+    $('#p-bar').style.width=(Math.min(i,total)/total*100)+'%';
+    if(i>=total){
+      rep.render(baseAt(total)); rep.hl([],[]);
+      $('#p-card').innerHTML='<div class="donebox"><div class="big">✅</div><h3>All done</h3><p>'+S.done+'</p>'+(S.after?'<div style="text-align:left;margin-top:10px">'+S.after+'</div>':'')+
+        '<div class="p-ctl" style="justify-content:center"><button class="btn" id="p-again">Do it again</button><button class="btn primary" id="p-fin">Close</button></div></div>';
+      $('#p-again').onclick=()=>open(S._factory?S._factory():S,mode,true); $('#p-fin').onclick=close;
+      if(!finished){finished=true; if(window.confetti&&!S.danger) confetti({particleCount:110,spread:70,origin:{y:.35},disableForReducedMotion:true});}
+      renderList(); return;
+    }
+    const st=S.steps[i], s=stateAt(i);
+    rep.render(s);
+    const mb=mainBtns(st); rep.hl(mb[0],mb[1]);
+    const a=st.adjust; let target='';
+    if(a){const cv=curVal(i); target='<div class="hint ok" style="margin-top:10px">Target: <b>'+esc(fmtVal(a.key,a.target))+'</b> &nbsp;·&nbsp; showing: <b>'+esc(fmtVal(a.key,cv))+'</b></div>';}
+    const hold=st.hold?'<div class="hint" style="margin-top:10px">⏱ Hold for <b>'+st.hold+' seconds</b>.</div>':'';
+    const extra=st.hint?'<div class="hint '+(st.hintClass||'')+'">'+st.hint+'</div>':'';
+    const tryMode=mode==='try';
+    let ctl='<div class="p-ctl">';
+    ctl+='<button class="btn" id="p-back" '+(i===0?'disabled':'')+'>← Back</button><span class="spacer"></span>';
+    if(a&&!(a.auto&&curVal(i)===a.target)&&tryMode) ctl+='<button class="btn ghost" id="p-fill">Fill it in</button>';
+    if(!tryMode) ctl+='<button class="btn" id="p-pp">'+(playing?'Pause':'Play')+'</button>';
+    ctl+='<button class="btn '+(st.noPress?'primary':'')+'" id="p-next">'+(st.noPress?esc(st.next||'Next'):'Next →')+'</button></div>';
+    $('#p-card').innerHTML='<div class="num">Step '+(i+1)+' of '+total+'</div><h3>'+esc(st.title)+'</h3><div class="say">'+st.say+'</div>'+target+hold+extra+'<div class="hint warn" id="p-hint" hidden></div>'+
+      (tryMode&&!st.noPress&&i===0?'<div class="note" style="margin-top:8px">👆 Tap the glowing button on the controller above, just like the real thing.</div>':'')+ctl;
+    $('#p-back').onclick=back;
+    $('#p-next').onclick=()=>{if(playing)return; if(st.adjust&&!st.adjust.auto) {delete live[i];} advance();};
+    const f=$('#p-fill'); if(f) f.onclick=()=>{ live[i]=a.target; draw(false); if(a.auto) setTimeout(advance,350); };
+    const pp=$('#p-pp'); if(pp) pp.onclick=()=>{ if(playing){token++;playing=false;draw(false);} else play(); };
+    renderList();
+  }
+  function renderList(){
+    const ol=$('#p-list'); ol.innerHTML=S.steps.map((st,k)=>'<li class="'+(k===i?'cur':k<i?'done':'')+'">'+esc(st.title)+'</li>').join('');
+  }
+  function fmtTarget(st){return '';}
+  async function play(){
+    const my=++token; playing=true; if(i>=S.steps.length){i=0;live={};finished=false;} draw(false);
+    while(my===token&&i<S.steps.length){
+      const st=S.steps[i]; await sleep(1100); if(my!==token) return;
+      if(st.adjust){
+        const a=st.adjust,o=a.opts; let idx=o.indexOf(curVal(i)); if(idx<0)idx=0; const t=o.indexOf(a.target);
+        const n=o.length; const fwd=(t-idx+n)%n; let dir=fwd<=n/2?1:-1, steps=dir===1?fwd:n-fwd;
+        if(a.clamp){dir=t>=idx?1:-1;steps=Math.abs(t-idx);}
+        const gap=Math.max(70,Math.min(260,1500/Math.max(1,steps)));
+        for(let k=0;k<steps&&my===token;k++){
+          idx=a.clamp?idx+dir:(idx+dir+n)%n; const b=a.btns.length>1?(dir===1?a.btns[0]:a.btns[1]):a.btns[0];
+          rep.press(b); setLive(o[idx]); await sleep(gap);
+        }
+        if(my!==token) return; await sleep(450);
+      }
+      if(st.press){ rep.press(st.press); await sleep(st.hold?Math.min(st.hold*450,1800):300); }
+      else if(!st.adjust){ await sleep(1500); }
+      if(my!==token) return;
+      advance(); await sleep(500);
+    }
+    if(my===token){playing=false;}
+  }
+  function setMode(m){
+    mode=m; token++; playing=false;
+    $('#p-m-show').classList.toggle('on',m==='show'); $('#p-m-try').classList.toggle('on',m==='try');
+    if(i>=S.steps.length){i=0;finished=false;}
+    live={}; draw(false);
+    if(m==='show') play();
+  }
+  function open(script,m,keepOpen){
+    S=script; i=0; live={}; token++; playing=false; finished=false; mode=m||'try';
+    if(!rep){ rep=createReplica($('#p-replica'),{repeatIds:['up','down','tempup','tempdown'],onTap,onRepeat}); }
+    $('#p-title').textContent=S.title; $('#p-sub').innerHTML=S.sub?S.sub:'';
+    $('#p-intro').innerHTML=S.intro||'';
+    $('#p-m-show').classList.toggle('on',mode==='show'); $('#p-m-try').classList.toggle('on',mode==='try');
+    el().classList.add('on'); el().removeAttribute('aria-hidden'); document.body.style.overflow='hidden';
+    $('.p-scroll',el()).scrollTop=0; draw(false);
+    if(mode==='show') play();
+  }
+  function close(){ token++; playing=false; el().classList.remove('on'); el().setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
+  function init(){
+    $('#p-close').onclick=close; $('#p-m-show').onclick=()=>setMode('show'); $('#p-m-try').onclick=()=>setMode('try');
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&el().classList.contains('on')) close();});
+  }
+  return {open,close,init,get active(){return el().classList.contains('on');},get state(){return {i,mode,S};},_adj:adj,_tap:onTap,_adv:()=>advance()};
+})();
+
+/* ============ APP ============ */
+let startRep=null, statusRep=null, curTab='start', fuseSearch=null, fuseCodes=null, searchIndex=[];
+const toast=(m,ms)=>{const t=$('#toast'); t.textContent=m; t.classList.add('on'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('on'),ms||2600);};
+
+/* ---- tabs ---- */
+function showTab(name,noScroll){
+  curTab=name;
+  $$('.view').forEach(v=>v.classList.toggle('on',v.id==='view-'+name));
+  $$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===name?'true':'false'));
+  if(!noScroll) window.scrollTo({top:0,behavior:'instant' in window?'instant':'auto'});
+  const v=$('#view-'+name);
+  if(window.gsap&&v&&!matchMedia('(prefers-reduced-motion:reduce)').matches) gsap.fromTo(v,{opacity:0,y:10},{opacity:1,y:0,duration:.32,ease:'power2.out'});
+  try{history.replaceState(null,'','#'+name);}catch(e){}
+}
+
+/* ---- info sheet ---- */
+function openSheet(html){
+  $('#sheet-body').innerHTML=html; $('#scrim').classList.add('on'); $('#sheet').classList.add('on'); $('#sheet').setAttribute('aria-hidden','false');
+  if(window.gsap&&!matchMedia('(prefers-reduced-motion:reduce)').matches) gsap.from('#sheet-body > *',{y:8,opacity:0,duration:.3,stagger:.04,delay:.08});
+}
+function closeSheet(){ $('#scrim').classList.remove('on'); $('#sheet').classList.remove('on'); $('#sheet').setAttribute('aria-hidden','true'); }
+function btnSheet(id){
+  const b=BTN_INFO[id]; if(!b) return;
+  const r=REL[b.rel];
+  let h='<div class="grab"></div><div class="row"><h3>'+b.name+'</h3><span class="spacer"></span><span class="pill '+r.pill+'">'+r.label+'</span></div>';
+  h+='<div class="kv"><div><small>What it does</small>'+b.does+'</div><div><small>On your system</small>'+b.home+'</div>'+(b.tip?'<div><small>Good to know</small>'+b.tip+'</div>':'')+'</div>';
+  const go=b.go;
+  h+='<div class="row" style="margin-top:14px">'+(go?'<button class="btn primary" data-go="'+go+'">'+svgI('play')+' Show me how</button>':'')+'<button class="btn" id="sheet-close">Close</button></div>';
+  openSheet(h);
+  $('#sheet-close').onclick=closeSheet;
+  const g=$('[data-go]',$('#sheet')); if(g) g.onclick=()=>{closeSheet();launch(g.dataset.go,'show');};
+}
+function launch(id,mode){
+  if(id==='timer'){ showTab('how'); const c=$('#builder'); if(c){c.open=true; c.scrollIntoView({behavior:'smooth',block:'start'});} return; }
+  const f=SCRIPTS[id]; if(!f) return; Player.open(f(),mode||'try');
+}
+
+/* ---- Start view ---- */
+function buildStart(){
+  const tiles=[
+    {id:'clock',icon:'clock',t:'Set the clock',s:'Wrong time after a power cut',cls:''},
+    {id:'timer',icon:'timer',t:'Set a timer',s:'Weekly on and off times',cls:''},
+    {id:'filter',icon:'filter',t:'Filter lamp is on',s:'Clean it and reset',cls:'t-warn'},
+    {id:'red',icon:'alert',t:'Red light or error',s:'What to do',cls:'t-bad'},
+  ];
+  $('#tiles').innerHTML=tiles.map(t=>'<button class="tile '+t.cls+'" data-tile="'+t.id+'"><span class="ti">'+svgI(t.icon)+'</span><b>'+t.t+'</b><small>'+t.s+'</small></button>').join('');
+  $$('[data-tile]').forEach(b=>b.onclick=()=>{const id=b.dataset.tile; if(id==='red'){showTab('status');selectState('check');} else launch(id,'try');});
+  startRep=createReplica($('#start-rep'),{map:true,onTap:id=>btnSheet(id),state:mergeState(baseState(),{})});
+  const chips=[{k:null,l:'All buttons',c:'#888'},{k:'everyday',l:'Everyday',c:'var(--r-every)'},{k:'setup',l:'Setup',c:'var(--r-setup)'},{k:'duct',l:'Not on ducted',c:'var(--r-duct)'},{k:'erv',l:'ERV only',c:'var(--r-erv)'}];
+  $('#rel-chips').innerHTML=chips.map((c,i)=>'<button class="chip" data-rel="'+(c.k||'')+'" aria-pressed="'+(i===0)+'"><i style="background:'+c.c+'"></i>'+c.l+'</button>').join('');
+  $$('#rel-chips .chip').forEach(b=>b.onclick=()=>{$$('#rel-chips .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));startRep.relFilter(b.dataset.rel||null);});
+}
+
+/* ---- search ---- */
+function buildSearchIndex(){
+  const kw={clock:'time day wrong power cut reset set clock',timer:'schedule timer program on off weekly start stop auto',holiday:'holiday away skip pause day off',cancel:'delete remove timer cancel',clearall:'erase all timers reset delete everything',filter:'filter clean dust reminder lamp cf blocked blockage clogged',basics:'on off temperature fan mode cool heat daily basics'};
+  TASKS.forEach(t=>searchIndex.push({k:'task',title:t.t,sub:t.s,kw:kw[t.id]||'',go:()=>launch(t.id,'try')}));
+  Object.keys(BTN_INFO).forEach(id=>{const b=BTN_INFO[id]; searchIndex.push({k:'button',title:b.name.replace(/&[a-z]+;/g,''),sub:b.does.replace(/<[^>]+>/g,'').slice(0,90),kw:'button '+id,go:()=>{showTab('start',true);btnSheet(id);}});});
+  Object.keys(STATES).forEach(id=>{const s=STATES[id]; searchIndex.push({k:'status',title:s.title,sub:s.label,kw:'status screen display meaning '+s.label,go:()=>{showTab('status');selectState(id);}});});
+  CODES.forEach(c=>searchIndex.push({k:'code',title:c.c+': '+c.t,sub:c.a,kw:'error code fault '+c.c,go:()=>{showTab('status');const i=$('#code-q');i.value=c.c;i.dispatchEvent(new Event('input'));$('#codes').scrollIntoView({behavior:'smooth'});}}));
+  searchIndex.push({k:'help',title:'Do I have an ERV?',sub:'A 30-second test on the controller',kw:'erv ventilator fresh air run on after off',go:()=>{showTab('help');$('#erv-card').open=true;$('#erv-card').scrollIntoView({behavior:'smooth'});}});
+  searchIndex.push({k:'help',title:'Why does it keep running after I switch it off?',sub:'Fan run-on and auto-clean',kw:'runs after off keeps running fan 5 minutes',go:()=>{showTab('help');$('#erv-card').open=true;$('#erv-card').scrollIntoView({behavior:'smooth'});}});
+  if(window.Fuse) fuseSearch=new Fuse(searchIndex,{keys:[{name:'title',weight:.5},{name:'kw',weight:.35},{name:'sub',weight:.15}],threshold:.38,ignoreLocation:true,minMatchCharLength:2});
+}
+function runSearch(q){
+  q=q.trim(); const box=$('#results'); if(!q){box.innerHTML='';return;}
+  let hits;
+  if(fuseSearch) hits=fuseSearch.search(q).slice(0,6).map(r=>r.item);
+  else{const t=q.toLowerCase().split(/\s+/); hits=searchIndex.filter(x=>t.every(w=>(x.title+' '+x.sub+' '+x.kw).toLowerCase().indexOf(w)>-1)).slice(0,6);}
+  box.innerHTML=hits.length?hits.map((h,i)=>'<button class="res" data-i="'+i+'"><span class="pill gray">'+h.k+'</span><span><b>'+esc(h.title)+'</b><small>'+esc(h.sub)+'</small></span></button>').join(''):'<div class="note">No match. Try “timer”, “filter”, “clock” or a code like E154.</div>';
+  $$('.res',box).forEach(b=>b.onclick=()=>{hits[+b.dataset.i].go();});
+}
+
+/* ---- How-to ---- */
+function buildHow(){
+  const groups=['Daily','Setup','Upkeep'];
+  $('#tasks').innerHTML=groups.map(g=>'<div class="eyebrow" style="margin:14px 2px 6px">'+g+'</div><div class="tasks">'+TASKS.filter(t=>t.g===g).map(t=>
+    '<button class="task'+(t.danger?' danger':'')+'" data-task="'+t.id+'"><span class="ti">'+svgI(t.icon)+'</span><span><b>'+t.t+'</b><small>'+t.s+'</small></span><span class="spacer"></span><span class="pill gray">Try it</span></button>').join('')+'</div>').join('');
+  $$('[data-task]').forEach(b=>b.onclick=()=>{const id=b.dataset.task; if(id==='timer'){const c=$('#builder');c.open=true;c.scrollIntoView({behavior:'smooth',block:'start'});} else launch(id,'try');});
+  // builder
+  const dayBtns=DAYS.map((d,i)=>'<button type="button" data-d="'+i+'" aria-pressed="'+(i>=1&&i<=5)+'">'+d.slice(0,2)+'</button>').join('');
+  $('#days').innerHTML=dayBtns;
+  $$('#days button').forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true'); plan();});
+  $('#b-form').addEventListener('input',plan);
+  $('#b-go-show').onclick=()=>buildTimer('show'); $('#b-go-try').onclick=()=>buildTimer('try');
+  $('#b-copy').onclick=()=>{const t=$('#plan-text').value; (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Plan copied'),()=>{$('#plan-text').select();document.execCommand&&document.execCommand('copy');toast('Plan copied');});};
+  plan();
+}
+function t24(v){const p=(v||'00:00').split(':'); let H=+p[0],M=+p[1]; const ap=H>=12?'PM':'AM'; let h=H%12; if(h===0)h=12; return {h,m:M,ampm:ap};}
+function readCfg(){
+  const on=t24($('#f-on').value), off=t24($('#f-off').value);
+  const days=$$('#days button').filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>+b.dataset.d);
+  return {days,
+    on:Object.assign(on,{enabled:$('#f-on-en').checked,mode:$('#f-mode').value,temp:Math.min(30,Math.max($('#f-mode').value==='Heat'?16:18,Math.round(+$('#f-temp').value)||24)),fan:$('#f-fan').value}),
+    off:Object.assign(off,{enabled:$('#f-off-en').checked})};
+}
+function plan(){
+  const c=readCfg(); const fan=$('#f-fan'); fan.disabled=(c.on.mode==='Dry'||c.on.mode==='Auto'); $('#f-temp').disabled=c.on.mode==='Fan';
+  const rows=[]; const lines=[];
+  c.days.forEach(d=>{
+    if(c.on.enabled){const t=hhmm(c.on.h,c.on.m,c.on.ampm)+' · '+c.on.mode+(c.on.mode!=='Fan'?' '+c.on.temp+' °C':'')+((c.on.mode==='Cool'||c.on.mode==='Fan'||c.on.mode==='Heat')?' · fan '+c.on.fan:''); rows.push('<tr><td>'+DAYS[d]+'</td><td>1</td><td><span class="pill ok">ON</span> '+t+'</td></tr>'); lines.push(DAYS[d]+' · slot 1 · ON '+t);}
+    if(c.off.enabled){const t=hhmm(c.off.h,c.off.m,c.off.ampm); rows.push('<tr><td>'+DAYS[d]+'</td><td>2</td><td><span class="pill bad">OFF</span> '+t+'</td></tr>'); lines.push(DAYS[d]+' · slot 2 · OFF '+t);}
+  });
+  $('#plan-body').innerHTML=rows.length?rows.join(''):'<tr><td colspan="3" class="note">Pick at least one day and one timer.</td></tr>';
+  $('#plan-text').value='Air con timer plan\n'+lines.join('\n');
+  $('#b-go-show').disabled=$('#b-go-try').disabled=!rows.length;
+}
+function buildTimer(mode){
+  const c=readCfg(); const d=c.days.length?c.days[0]:1;
+  const cfg={day:d,on:c.on,off:c.off,onSlot:1,offSlot:2};
+  const s=mkTimer(cfg);
+  if(c.days.length>1) s.after='<div class="hint"><b>Now repeat for:</b> '+c.days.slice(1).map(x=>DAYS[x]).join(', ')+'. Same steps, just pick the other day each time. Your plan list is on the How to tab.</div>';
+  Player.open(s,mode);
+}
+
+/* ---- Status ---- */
+function selectState(id){
+  const s=STATES[id]; if(!s) return;
+  const st=mergeState(baseState(),Object.assign({day:1},s.patch)); st.mode=s.patch.mode||'Cool';
+  statusRep.render(st); statusRep.lcdSel(null);
+  $$('#state-chips .chip').forEach(c=>c.classList.toggle('sel',c.dataset.s===id));
+  const tl={g:'Fine',a:'Needs a little attention',r:'Needs action'}[s.light];
+  $('#state-info').innerHTML='<div class="light '+s.light+'"><span class="bulb"></span><div><b>'+s.title+' <span class="pill '+({g:'ok',a:'warn',r:'bad'}[s.light])+'">'+tl+'</span></b>'+s.d+'<div style="margin-top:8px"><b style="display:block">What to do</b>'+s.do+'</div>'+(s.go?'<div style="margin-top:10px"><button class="btn sm primary" data-go="'+s.go+'">'+svgI('play')+' Show me how</button></div>':'')+'</div></div>';
+  const g=$('#state-info [data-go]'); if(g) g.onclick=()=>launch(g.dataset.go,'show');
+  if(window.gsap) gsap.fromTo('#state-info',{y:8,opacity:.3},{y:0,opacity:1,duration:.3});
+}
+function lcdTap(k){
+  const i=LCD_INFO[k]; if(!i) return; statusRep.lcdSel(k);
+  $('#state-chips').querySelectorAll('.chip').forEach(c=>c.classList.remove('sel'));
+  $('#state-info').innerHTML='<div class="light g"><span class="bulb"></span><div><b>'+i.t+'</b>'+i.d+'</div></div>';
+  if(window.gsap) gsap.fromTo('#state-info',{y:8,opacity:.3},{y:0,opacity:1,duration:.3});
+}
+function buildStatus(){
+  statusRep=createReplica($('#status-rep'),{lcdOnly:true,lcdTap:true,onLcd:lcdTap,state:mergeState(baseState(),{})});
+  $('#state-chips').innerHTML=Object.keys(STATES).map(k=>'<button class="chip" data-s="'+k+'">'+STATES[k].label+'</button>').join('');
+  $$('#state-chips .chip').forEach(b=>b.onclick=()=>selectState(b.dataset.s));
+  $('#state-info').innerHTML='<div class="light g"><span class="bulb"></span><div><b>Tap any part of the screen, or pick a state above.</b>The picture shows what the display would look like, and whether you need to do anything.</div></div>';
+  // codes
+  fuseCodes=window.Fuse?new Fuse(CODES,{keys:['c','t','d'],threshold:.35,ignoreLocation:true}):null;
+  const render=(list)=>{
+    $('#code-list').innerHTML=list.length?list.map((c,i)=>'<button class="code" aria-expanded="false" data-i="'+CODES.indexOf(c)+'"><div class="h"><span class="c">'+esc(c.c)+'</span><span style="flex:1;text-align:left">'+esc(c.t)+'</span><span class="pill '+c.sev.replace('ok','ok').replace('warn','warn').replace('bad','bad')+'">'+({ok:'Normal',warn:'Attention',bad:'Call service'}[c.sev])+'</span></div><div class="b"><div>'+esc(c.d)+'</div><div style="margin-top:6px"><b>What to do:</b> '+esc(c.a)+'</div><div class="note" style="margin-top:4px">Source: '+esc(c.src)+'</div></div></button>').join(''):'<div class="note">No match. Any code starting with E that is not listed: switch off, note the number, call service.</div>';
+    $$('#code-list .code').forEach(b=>b.onclick=()=>b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true'));
+  };
+  const q=$('#code-q'); let sev=null;
+  const apply=()=>{const v=q.value.trim(); let list=v?(fuseCodes?fuseCodes.search(v).map(r=>r.item):CODES.filter(c=>(c.c+' '+c.t+' '+c.d).toLowerCase().indexOf(v.toLowerCase())>-1)):CODES; if(sev) list=list.filter(c=>c.sev===sev); render(list);};
+  q.addEventListener('input',apply);
+  $$('#sev-chips .chip').forEach(b=>b.onclick=()=>{const was=b.getAttribute('aria-pressed')==='true'; $$('#sev-chips .chip').forEach(x=>x.setAttribute('aria-pressed','false')); if(!was){b.setAttribute('aria-pressed','true');sev=b.dataset.sev;}else sev=null; apply();});
+  apply();
+}
+
+/* ---- Help ---- */
+function buildHelp(){
+  $('#settings-rows').innerHTML=SETTINGS.map(s=>'<tr><td><b>'+s.n+'</b></td><td><b>'+s.t+'</b>'+(s.erv?' <span class="pill erv">ERV</span>':'')+'<br><span class="note">'+s.d+'</span>'+(s.tip?'<br><span class="note">💡 '+s.tip+'</span>':'')+'</td><td>'+s.def+(s.r?'<br><span class="note">'+s.r+'</span>':'')+'</td></tr>').join('');
+  $('#quirks').innerHTML=['airflow','blade','windfree','oa','away'].map(id=>'<button class="chip" data-b="'+id+'">'+ariaName(id)+'</button>').join('');
+  $$('#quirks [data-b]').forEach(b=>b.onclick=()=>btnSheet(b.dataset.b));
+  $('#b-ervbtn').onclick=()=>{showTab('start');startRep.hl(['ervpower'],[]);setTimeout(()=>$('#start-rep').scrollIntoView({behavior:'smooth',block:'center'}),80);toast('Press the ERV power button (top of the right-hand group)',4200);setTimeout(()=>startRep.hl([],[]),9000);};
+  $('#srcs').innerHTML=SOURCES.map(s=>'<li>'+(s.u?'<a href="'+s.u+'" target="_blank" rel="noopener noreferrer">'+esc(s.t)+'</a>':esc(s.t))+'</li>').join('');
+  $('#b-print').onclick=()=>window.print();
+  buildFilterTracker();
+}
+function daysSince(iso){const d=new Date(iso+'T00:00:00'); return Math.floor((Date.now()-d.getTime())/86400000);}
+function buildFilterTracker(){
+  const draw=()=>{
+    const last=lsGet('ac.filter.last',''); const box=$('#ft');
+    if(!last){ box.innerHTML='<div class="ring" style="--p:0"><i>–<small>days</small></i></div><div><b>No cleaning logged yet</b><p class="note">Log it each time you clean the filter, and I’ll show how long it has been.</p></div>'; return; }
+    const n=Math.max(0,daysSince(last)); const p=Math.min(100,n/14*100); const c=n>=14?'var(--bad)':n>=10?'var(--warn)':'var(--ok)';
+    box.innerHTML='<div class="ring" style="--p:'+p+';--c:'+c+'"><i>'+n+'<small>days</small></i></div><div><b>'+(n>=14?'Due now':'Last cleaned '+n+' day'+(n===1?'':'s')+' ago')+'</b><p class="note">Samsung suggests about every 2 weeks. Your controller’s Filter lamp is the final word.</p></div>';
+  };
+  $('#ft-log').onclick=()=>{const d=new Date(); const iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); lsSet('ac.filter.last',iso); draw(); toast('Logged. Remember to press Filter Reset on the controller too.',3500); if(window.confetti) confetti({particleCount:50,spread:50,origin:{y:.8},disableForReducedMotion:true});};
+  $('#ft-ics').onclick=()=>{
+    const d=new Date(); d.setDate(d.getDate()+14); const ymd=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+    const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Aircon Guide//EN','BEGIN:VEVENT','UID:aircon-filter-'+Date.now()+'@guide','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART;VALUE=DATE:'+ymd,'RRULE:FREQ=WEEKLY;INTERVAL=2','SUMMARY:Clean the air conditioner filter','DESCRIPTION:Switch off, clean the filter, dry it fully, refit it and press Filter Reset on the wall controller.','BEGIN:VALARM','TRIGGER:PT0S','ACTION:DISPLAY','DESCRIPTION:Clean the air conditioner filter','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'})); a.download='aircon-filter-reminder.ics'; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500); toast('Calendar file downloaded');
+  };
+  draw();
+}
+
+/* ---- theme + tour ---- */
+function setTheme(t){document.documentElement.setAttribute('data-theme',t); lsSet('ac.theme',t); $('#b-theme').innerHTML=svgI(t==='dark'?'sun':'moon');}
+function tour(){
+  const d=window.driver&&window.driver.js&&window.driver.js.driver;
+  if(!d){toast('Tabs along the bottom: Start, How to, Status, Help',4000);return;}
+  const dr=d({showProgress:true,allowClose:true,popoverClass:'ac-tour',steps:[
+    {element:'#search-in',popover:{title:'Search anything',description:'Type “timer”, “filter”, “clock”, or an error code like E154.'}},
+    {element:'#tiles',popover:{title:'Quick jobs',description:'The four things you will most likely need.'}},
+    {element:'#start-rep',popover:{title:'Your controller',description:'Tap any button to see what it does. Colour dots show which ones matter on a home ducted system.'}},
+    {element:'#tab-how',popover:{title:'How to',description:'Step-by-step guides. “Show me” plays it; “Let me try” lets you tap the buttons.'}},
+    {element:'#tab-status',popover:{title:'Status',description:'What the lamps, tags and codes on your screen mean, and when to call for help.'}},
+    {element:'#tab-help',popover:{title:'Help',description:'The ERV test, useful settings, a filter log, and a printable cheat sheet.'}}
+  ]}); showTab('start'); setTimeout(()=>dr.drive(),150); lsSet('ac.toured','1');
+}
+
+/* ---- init ---- */
+function init(){
+  setTheme(lsGet('ac.theme',matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+  $('#b-theme').onclick=()=>setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
+  $('#b-tour').onclick=tour;
+  $$('.tab').forEach(t=>t.onclick=()=>showTab(t.dataset.tab));
+  $('#scrim').onclick=closeSheet;
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();});
+  buildStart(); buildSearchIndex(); buildHow(); buildStatus(); buildHelp(); Player.init();
+  $('#search-in').addEventListener('input',e=>runSearch(e.target.value));
+  const h=(location.hash||'').replace('#',''); showTab(['start','how','status','help'].indexOf(h)>-1?h:'start',true);
+  if(!lsGet('ac.toured','')){ setTimeout(()=>{const busy=document.querySelector('.player.on,.sheet.on'); const onStart=document.querySelector('#view-start.on'); if(!busy&&onStart) toast('New here? Tap the ? at the top for a 30-second tour.',5000);},1200); lsSet('ac.toured','1'); }
+  window.__ready=true;
+}
+window.addEventListener('DOMContentLoaded',init);
+
+
+</script>
+</body>
+</html>
