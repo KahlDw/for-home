@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#8a4510">
+<title>Espresso Guide: Breville Bambino Plus</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.0.20/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.20/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.css">
+<style>
+:root{
+  --bg:#f2f5f3;--card:#fff;--ink:#13201a;--mute:#5a6a62;--line:#dde5e0;--accent:#8a4510;--accent-soft:#f6e9db;--accent-ink:#fff;
+  --ok:#12803c;--ok-bg:#e2f5e9;--warn:#a85a05;--warn-bg:#fdf0d8;--bad:#c42b2b;--bad-bg:#fde6e6;--info-bg:#eaf1fb;
+  --shadow:0 1px 2px rgba(10,30,20,.06),0 10px 28px rgba(10,30,20,.07);
+  --lcd:#cfd5c8;--lcd-ink:#1b2217;--btn:#fbfbfa;--btn-line:#c9cfcb;--panel:#eceeeb;--bezel:#2b2f2d;--print-ink:#000;
+  --r-every:#12803c;--r-setup:#0a63e0;--r-duct:#8a8f8c;--r-erv:#8a4fd1;
+  --tab-h:64px;
+}
+[data-theme=dark]{
+  --bg:#0e1411;--card:#17201b;--ink:#e7f0eb;--mute:#9bafa4;--line:#27342d;--accent:#f2a65a;--accent-soft:#3a2614;--accent-ink:#1b1006;
+  --ok:#4ed17f;--ok-bg:#12301f;--warn:#f0b254;--warn-bg:#352612;--bad:#ff7b7b;--bad-bg:#3a1717;--info-bg:#15222f;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.35);
+  --r-every:#4ed17f;--r-setup:#6aaeff;--r-duct:#7d8883;--r-erv:#c39bff;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Variable",Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{line-height:1.2;margin:0}
+h2{font-size:1.35rem;letter-spacing:-.01em}
+h3{font-size:1.05rem}
+p{margin:.4em 0}
+a{color:var(--accent)}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}
+kbd{display:inline-block;padding:.05em .45em;border:1px solid var(--btn-line);border-bottom-width:2px;border-radius:7px;background:var(--btn);color:#1a221e;font-size:.88em;font-weight:600;white-space:nowrap}
+[hidden]{display:none!important}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:10px 14px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.brand>div:last-child{min-width:0}
+.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#8a4510,#d98a3d);display:grid;place-items:center;color:#fff;flex:none}
+.brand b{display:block;font-size:.98rem;letter-spacing:-.01em}
+.brand small{display:block;color:var(--mute);font-size:.76rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;flex:none}
+.iconbtn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* tabs */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(4,1fr);height:var(--tab-h);padding-bottom:env(safe-area-inset-bottom);background:var(--card);border-top:1px solid var(--line)}
+.tab{border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mute);font-size:.72rem;font-weight:600;position:relative}
+.tab svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tab[aria-selected=true]{color:var(--accent)}
+.tab[aria-selected=true]::before{content:"";position:absolute;top:0;left:28%;right:28%;height:3px;border-radius:0 0 4px 4px;background:var(--accent)}
+.tab .dot{position:absolute;top:8px;right:calc(50% - 20px);width:9px;height:9px;border-radius:50%;background:var(--bad);display:none}
+
+main{max-width:1040px;margin:0 auto;padding:14px 14px calc(var(--tab-h) + 30px)}
+.view{display:none}
+.view.on{display:block}
+.stack>*+*{margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+.card.flat{box-shadow:none}
+.eyebrow{font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.lede{color:var(--mute);margin-top:4px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.spacer{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:3px 10px;font-size:.78rem;font-weight:650;background:var(--accent-soft);color:var(--accent)}
+.pill.ok{background:var(--ok-bg);color:var(--ok)} .pill.warn{background:var(--warn-bg);color:var(--warn)} .pill.bad{background:var(--bad-bg);color:var(--bad)} .pill.gray{background:var(--line);color:var(--mute)} .pill.erv{background:color-mix(in srgb,var(--r-erv) 16%,transparent);color:var(--r-erv)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:13px;border:1px solid var(--line);background:var(--card);padding:10px 15px;font-weight:650;min-height:44px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent}
+.btn.danger{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:.9rem;border-radius:11px}
+.btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* search */
+.search{position:relative}
+.search input{width:100%;padding:13px 14px 13px 44px;border-radius:15px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;box-shadow:var(--shadow)}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;stroke:var(--mute);fill:none;stroke-width:2;stroke-linecap:round}
+.results{margin-top:8px;display:grid;gap:6px}
+.res{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:13px;padding:10px 12px;width:100%}
+.res b{display:block}.res small{color:var(--mute)}
+
+/* tiles */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:14px;box-shadow:var(--shadow);min-height:112px}
+.tile .ti{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.tile .ti svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tile b{font-size:1rem;line-height:1.2}
+.tile small{color:var(--mute);line-height:1.3}
+.tile.t-warn .ti{background:var(--warn-bg);color:var(--warn)} .tile.t-bad .ti{background:var(--bad-bg);color:var(--bad)} .tile.t-ok .ti{background:var(--ok-bg);color:var(--ok)}
+
+/* replica */
+.rep-wrap{background:linear-gradient(180deg,#e9e6e2,#dedad5);border-radius:22px;padding:10px;border:1px solid var(--line)}
+[data-theme=dark] .rep-wrap{background:linear-gradient(180deg,#2a2420,#1e1a17)}
+svg.rep{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:10px 2px 2px}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;font-size:.84rem;font-weight:600}
+.chip i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.chip[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.chip.sel{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+/* sheet */
+.scrim{position:fixed;inset:0;background:rgba(5,15,10,.45);z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:70;max-height:82vh;overflow:auto;background:var(--card);border-radius:24px 24px 0 0;padding:10px 18px calc(24px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(0,0,0,.3);transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);max-width:640px;margin:0 auto}
+.sheet.on{transform:none}
+.sheet .grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 12px}
+.sheet h3{font-size:1.25rem}
+.kv{display:grid;gap:10px;margin-top:12px}
+.kv div{background:var(--bg);border-radius:12px;padding:10px 12px}
+.kv small{display:block;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);font-weight:700;margin-bottom:2px}
+
+/* player */
+.player{position:fixed;inset:0;z-index:80;background:var(--bg);display:flex;flex-direction:column;transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+.player.on{transform:none;visibility:visible}
+.p-top{display:flex;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--card)}
+.p-top .t{flex:1;min-width:0}
+.p-top b{display:block;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-top small{color:var(--mute);display:block}
+.seg2{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.seg2 button{border:0;background:none;padding:8px 11px;font-weight:650;font-size:.85rem;color:var(--mute)}
+.seg2 button.on{background:var(--accent);color:var(--accent-ink)}
+.p-scroll{flex:1;overflow:auto;padding:10px 12px 24px;max-width:760px;width:100%;margin:0 auto}
+.p-replica{position:sticky;top:-2px;z-index:5;background:var(--bg);padding:2px 0 8px}
+.p-replica svg.rep{max-height:44vh}
+.p-progress{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin:2px 0 12px}
+.p-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#d98a3d);border-radius:9px;transition:width .35s}
+.p-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+.p-card .num{font-size:.78rem;font-weight:700;color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+.p-card h3{font-size:1.2rem;margin:4px 0 6px}
+.p-card .say{font-size:1.02rem}
+.p-card .say b{background:var(--accent-soft);color:var(--accent);padding:0 .3em;border-radius:6px}
+.hint{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--info-bg);font-size:.92rem}
+.hint.warn{background:var(--warn-bg)} .hint.bad{background:var(--bad-bg)} .hint.ok{background:var(--ok-bg)}
+.p-ctl{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.p-ctl .spacer{flex:1}
+.p-all{margin-top:12px;font-size:.92rem}
+.p-all summary{cursor:pointer;font-weight:650;color:var(--mute)}
+.p-all ol{padding-left:22px;margin:8px 0}
+.p-all li{padding:2px 0;color:var(--mute)} .p-all li.cur{color:var(--ink);font-weight:650} .p-all li.done{text-decoration:line-through;opacity:.6}
+.donebox{text-align:center;padding:8px}
+.donebox .big{font-size:2.4rem}
+
+/* how-to */
+.tasks{display:grid;gap:10px}
+.task{display:flex;gap:12px;align-items:center;text-align:left;width:100%;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow)}
+.task .ti{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);flex:none}
+.task .ti svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.task b{display:block}.task small{color:var(--mute)}
+.task.danger .ti{background:var(--bad-bg);color:var(--bad)}
+.form{display:grid;gap:12px;margin-top:12px}
+.form label{display:grid;gap:5px;font-weight:650;font-size:.9rem}
+.form select,.form input[type=time],.form input[type=number]{padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;min-height:44px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.days{display:flex;gap:6px;flex-wrap:wrap}
+.days button{width:44px;height:44px;border-radius:13px;border:1px solid var(--line);background:var(--bg);font-weight:700}
+.days button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+table.t{width:100%;border-collapse:collapse;font-size:.9rem}
+table.t th,table.t td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+table.t th{font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--mute)}
+.plan td:first-child{white-space:nowrap}
+
+/* status */
+.state-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.light{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:14px}
+.light .bulb{width:14px;height:14px;border-radius:50%;margin-top:6px;flex:none;box-shadow:0 0 0 4px color-mix(in srgb,currentColor 18%,transparent)}
+.light.g{background:var(--ok-bg);color:var(--ok)} .light.a{background:var(--warn-bg);color:var(--warn)} .light.r{background:var(--bad-bg);color:var(--bad)}
+.light .bulb{background:currentColor}
+.light div{color:var(--ink)}
+.light>div>b:first-child{display:block}
+.code{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;text-align:left;width:100%}
+.code .h{display:flex;gap:10px;align-items:center}
+.code .c{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:700;font-size:1.02rem;min-width:62px}
+.code .b{margin-top:8px;font-size:.93rem;display:none}
+.code[aria-expanded=true] .b{display:block}
+.codes{display:grid;gap:8px;margin-top:10px}
+
+/* ring */
+.ring{--p:0;width:92px;height:92px;border-radius:50%;background:conic-gradient(var(--c,var(--ok)) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center;flex:none}
+.ring i{width:72px;height:72px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:1.25rem;text-align:center;line-height:1.05}
+.ring i small{display:block;font-size:.64rem;font-weight:600;color:var(--mute)}
+
+.toast{position:fixed;left:50%;bottom:calc(var(--tab-h) + 16px);transform:translate(-50%,20px);background:#14201a;color:#fff;padding:10px 16px;border-radius:13px;z-index:120;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;font-size:.92rem}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.note{font-size:.88rem;color:var(--mute)}
+.warnbox{border-left:4px solid var(--warn);background:var(--warn-bg);padding:10px 12px;border-radius:0 12px 12px 0;font-size:.92rem}
+.srcs li{margin:4px 0;font-size:.9rem}
+details.card>summary{cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:center;gap:8px}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::after{content:"+";margin-left:auto;font-size:1.3rem;color:var(--mute)}
+details.card[open]>summary::after{content:"–"}
+
+@media(min-width:900px){
+  main{padding-bottom:40px}
+  .tabs{position:sticky;top:57px;bottom:auto;grid-template-columns:repeat(4,max-content);gap:6px;justify-content:center;height:auto;padding:8px;border:0;background:transparent;z-index:25}
+  .tab{flex-direction:row;gap:8px;padding:9px 16px;border-radius:99px;font-size:.9rem}
+  .tab[aria-selected=true]{background:var(--accent-soft)} .tab[aria-selected=true]::before{display:none}
+  .tiles{grid-template-columns:repeat(4,1fr)}
+  .two{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}
+  .toast{bottom:24px}
+  .p-replica svg.rep{max-height:50vh}
+}
+@media(prefers-reduced-motion:reduce){*:not(.led):not(.bar):not(.bar *){animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media print{
+  :root{--bg:#fff;--card:#fff;--ink:#000;--line:#bbb;--mute:#333}
+  .top,.tabs,.toast,.scrim,.sheet,.player,.no-print,.rep-wrap{display:none!important}
+  .view{display:none!important}.view.print-on,#cheat{display:block!important}
+  body{font-size:11pt}.card{box-shadow:none;break-inside:avoid}
+}
+
+#cheat{display:none;max-width:800px;margin:0 auto;padding:20px}
+@media print{#cheat{display:block!important}}
+.ac-tour{border-radius:16px!important}
+
+/* ---- espresso panel replica ---- */
+.rep{--led:#ffc24d;--ledoff:#454a52}
+.rep .panel{fill:#1d2024;stroke:#3a3f46;stroke-width:3}
+.rep .div{stroke:#34393f;stroke-width:3;stroke-dasharray:3 9}
+.rep .btn .bg{fill:#2b3036;stroke:#5a616a;stroke-width:3}
+.rep .btn .ic{fill:none;stroke:#d9dee3;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.rep .btn .num{fill:#d9dee3;font:700 30px Inter,system-ui,sans-serif;pointer-events:none}
+.rep .lab{fill:#c3cad1;font:700 25px Inter,system-ui,sans-serif;letter-spacing:.07em;pointer-events:none}
+.rep .btn{cursor:pointer;outline:none;transform-box:fill-box;transform-origin:center}
+.rep .btn:focus-visible .bg{stroke:var(--accent);stroke-width:5}
+.rep .btn.pressed{animation:press .22s ease-out}
+@keyframes press{0%{transform:scale(.93)}100%{transform:scale(1)}}
+.rep .btn.hl .bg{stroke:#fff;stroke-width:6;animation:glow 1.1s ease-in-out infinite}
+.rep .btn.hl2 .bg{stroke:#fff;stroke-width:4;stroke-dasharray:10 8;animation:glow 1.4s ease-in-out infinite}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px #fff)}}
+.rep .btn.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.rep .tagdot{display:none}
+/* lights */
+.rep .led{fill:none;stroke:var(--ledoff);stroke-width:10}
+.rep .led.on{stroke:var(--led);filter:drop-shadow(0 0 7px var(--led))}
+.rep .led.fl{animation:flA 1s step-end infinite}
+.rep .led.fa{animation:flA 1s step-end infinite}
+.rep .led.fb{animation:flB 1s step-end infinite}
+@keyframes flA{0%{stroke:var(--led);filter:drop-shadow(0 0 7px var(--led))}50%{stroke:var(--ledoff);filter:none}}
+@keyframes flB{0%{stroke:var(--ledoff);filter:none}50%{stroke:var(--led);filter:drop-shadow(0 0 7px var(--led))}}
+.rep .bar rect{fill:#262a2f;stroke:#454a52;stroke-width:3}
+.rep .bar text{fill:#8b939c;font:700 19px Inter,system-ui,sans-serif;letter-spacing:.09em}
+.rep .bar.on rect{fill:var(--led);stroke:var(--led);filter:drop-shadow(0 0 7px var(--led))}
+.rep .bar.on text{fill:#2a1a00}
+.rep .bar.fl rect{animation:bR 1s step-end infinite}
+.rep .bar.fl text{animation:bT 1s step-end infinite}
+@keyframes bR{0%{fill:var(--led);stroke:var(--led)}50%{fill:#262a2f;stroke:#454a52}}
+@keyframes bT{0%{fill:#2a1a00}50%{fill:#8b939c}}
+.rep .bar.sw rect{animation:bsR 1.2s step-end infinite}
+.rep .bar.sw text{animation:bsT 1.2s step-end infinite}
+@keyframes bsR{0%{fill:var(--led);stroke:var(--led)}25%{fill:#262a2f;stroke:#454a52}}
+@keyframes bsT{0%{fill:#2a1a00}25%{fill:#8b939c}}
+.rep .bar.sw.r1 rect,.rep .bar.sw.r1 text{animation-delay:.3s}
+.rep .bar.sw.r2 rect,.rep .bar.sw.r2 text{animation-delay:.6s}
+.rep .hs{fill:transparent;stroke:transparent;stroke-width:3;cursor:pointer}
+.rep .hs:hover,.rep .hs:focus-visible,.rep .hs.sel{stroke:var(--accent);fill:color-mix(in srgb,var(--accent) 16%,transparent);outline:none}
+.legend-row{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}
+.legend-row:first-child{border-top:0}
+.legend-row .dot{width:12px;height:12px;border-radius:50%;margin-top:6px;flex:none}
+.legend-row .dot.g{background:var(--ok)}.legend-row .dot.a{background:var(--warn)}.legend-row .dot.r{background:var(--bad)}
+.legend-row b{display:block}
+.legend-row small{color:var(--mute)}
+.dial ul{margin:8px 0 0;padding-left:20px}
+.task .pill{white-space:nowrap}
+.rep-wrap{max-width:640px;margin-left:auto;margin-right:auto}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v2M12 3v2"/></svg></div>
+    <div><b>Espresso Guide</b><small>Breville Bambino Plus (BES500)</small></div>
+  </div>
+  <button class="iconbtn" id="b-tour" aria-label="Quick tour"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/></svg></button>
+  <button class="iconbtn" id="b-theme" aria-label="Toggle dark mode"></button>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Sections">
+  <button class="tab" role="tab" id="tab-start" data-tab="start" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Start</button>
+  <button class="tab" role="tab" id="tab-how" data-tab="how" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>How to</button>
+  <button class="tab" role="tab" id="tab-status" data-tab="status" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>Lights</button>
+  <button class="tab" role="tab" id="tab-help" data-tab="help" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>Help</button>
+</nav>
+
+<main>
+<!-- ================= START ================= -->
+<section id="view-start" class="view on stack">
+  <div>
+    <div class="eyebrow">Breville Bambino Plus</div>
+    <h2>What do you need to do?</h2>
+    <p class="lede">A plain-English guide to your machine’s five buttons and lights: what flashing means, how to program it, and how to clean and descale.</p>
+  </div>
+  <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="search-in" type="search" placeholder="Try “flashing”, “descale”, “shot size”…" autocomplete="off" aria-label="Search the guide"></div>
+  <div id="results" class="results" style="margin-top:-6px"></div>
+  <div class="tiles" id="tiles"></div>
+  <div class="card">
+    <div class="row"><h3>Your front panel</h3><span class="spacer"></span><span class="note">Tap any button</span></div>
+    <div class="rep-wrap" style="margin-top:10px"><div id="start-rep"></div></div>
+    <p class="note" style="margin-top:10px">This is a simplified picture of the five controls. Your real panel’s artwork and spacing may differ a little. Lights glow amber here; yours may look different.</p>
+  </div>
+</section>
+
+<!-- ================= HOW TO ================= -->
+<section id="view-how" class="view stack">
+  <div>
+    <div class="eyebrow">Step by step</div>
+    <h2>How do I…?</h2>
+    <p class="lede">Every guide works two ways: <b>Show me</b> plays it for you; <b>Let me try</b> lets you tap the buttons on a simulated panel to practise first.</p>
+  </div>
+  <div id="tasks"></div>
+  <details class="card" id="builder">
+    <summary><span class="pill">Milk builder</span> Choose your milk settings</summary>
+    <p class="note" style="margin-top:8px">Pick the temperature and foam you want. I’ll turn it into a walkthrough that starts from a different setting, so you see the presses needed.</p>
+    <div class="form" id="b-form">
+      <div class="f2" style="margin-top:8px"><label>Temperature<select id="f-mt"><option value="1">Warm</option><option value="2" selected>Ideal</option><option value="3">Hot</option></select></label><label>Foam<select id="f-mf"><option value="1">Low</option><option value="2" selected>Medium</option><option value="3">High</option></select></label></div>
+    </div>
+    <div class="row" style="margin-top:14px"><button class="btn primary" id="b-go-show">Show me</button><button class="btn" id="b-go-try">Let me try</button></div>
+    <p class="note" style="margin-top:10px">Both settings are remembered by the machine. The booklet does not say which drink suits which level, so choose by taste.</p>
+  </details>
+</section>
+
+<!-- ================= LIGHTS ================= -->
+<section id="view-status" class="view stack">
+  <div>
+    <div class="eyebrow">Read your lights</div>
+    <h2>What is it telling me?</h2>
+    <p class="lede">Tap any light on the panel, or choose a pattern to see how it looks and whether you need to act.</p>
+  </div>
+  <div class="card">
+    <div class="rep-wrap"><div id="status-rep"></div></div>
+    <div class="state-chips" id="state-chips"></div>
+    <div id="state-info" style="margin-top:12px"></div>
+  </div>
+  <div class="card">
+    <h3>Quick triage</h3>
+    <div class="stack" style="margin-top:10px">
+      <div class="light g"><span class="bulb"></span><div><b>Normal, ignore</b>Lights flashing during a shot or while steaming; a pulsing pump sound; a little water dripping into the tray after use (automatic purge).</div></div>
+      <div class="light a"><span class="bulb"></span><div><b>A small job for you</b>
+        <ul style="margin:6px 0 0;padding-left:18px">
+          <li><b>1 CUP and 2 CUP flash in turns:</b> cleaning cycle due (about 200 shots).</li>
+          <li><b>1 CUP + STEAM flash, in turns with 2 CUP:</b> descale.</li>
+          <li><b>MILK lights run downward:</b> lower the wand.</li>
+          <li><b>STEAM dark, MILK lights all flashing:</b> wand blocked.</li>
+          <li><b>Buttons dark:</b> fill and seat the tank (or it is off).</li>
+          <li><b>Drip tray indicator has risen through the grid:</b> empty the tray.</li>
+        </ul></div></div>
+      <div class="light r"><span class="bulb"></span><div><b>Stop and get help</b>Smoke, a burning smell, water leaking from the base, a damaged cord or plug, or a machine that stays dead after 30 to 60 minutes of cooling. Switch off, unplug, and call Breville (Australia 1300 139 798, New Zealand 0800 273 845). Don’t open it up.</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>All the patterns</h3>
+    <div style="margin-top:6px" id="legend"></div>
+  </div>
+</section>
+
+<!-- ================= HELP ================= -->
+<section id="view-help" class="view stack">
+  <div>
+    <div class="eyebrow">Good to know</div>
+    <h2>Help and extras</h2>
+  </div>
+
+  <details class="card dial" id="dial-card" open>
+    <summary><span class="pill">Brew</span> Dial in your shot</summary>
+    <p class="note" style="margin-top:8px">Tap what you are seeing and get the fixes in order of what to try first.</p>
+    <div class="legend" id="dial-chips"></div>
+    <div id="dial-out" style="margin-top:10px"></div>
+    <p class="note" style="margin-top:10px">The basics: tamp at about 15 to 20 kg, trim with The Razor, use fresh beans (about 5 to 20 days from roast), warm the portafilter. Change one thing at a time.</p>
+  </details>
+
+  <div class="card">
+    <h3>Button combinations</h3>
+    <div style="overflow:auto"><table class="t"><thead><tr><th>To…</th><th>Do this</th></tr></thead><tbody id="combo-rows"></tbody></table></div>
+  </div>
+
+  <div class="card" id="trouble">
+    <h3>Troubleshooting</h3>
+    <div class="search" style="margin-top:10px"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="tr-q" type="search" placeholder="Describe the problem, e.g. “drips” or “no steam”" autocomplete="off" aria-label="Search troubleshooting"></div>
+    <div class="codes" id="tr-list" style="margin-top:10px"></div>
+  </div>
+
+  <div class="card">
+    <h3>Printable cheat sheet</h3>
+    <p class="note">One page for the cupboard door next to the machine.</p>
+    <button class="btn" id="b-print">Print or save as PDF</button>
+  </div>
+
+  <div class="card">
+    <h3>Where this came from</h3>
+    <div class="warnbox">Built from Breville’s own instruction book for the BES500 (Australia and New Zealand and US editions) and Breville’s support pages. Where Breville’s tables disagreed with each other, I used the more conservative step and said so. Always trust what your own machine shows.</div>
+    <ul class="srcs" id="srcs" style="padding-left:18px"></ul>
+    <p class="note">Gaps in Breville’s documents: the descaler amount, the cleaning cycle length and the auto-off time are not stated. The panel picture is a simplification. Not an official Breville product.</p>
+  </div>
+</section>
+</main>
+
+<!-- print-only cheat sheet -->
+<section id="cheat">
+  <h2>Espresso cheat sheet <small style="font-weight:400">· Breville Bambino Plus BES500</small></h2>
+  <table class="t"><tbody>
+    <tr><td><b>On / Off</b></td><td>On: tap 1 CUP, 2 CUP or STEAM. Off: press 1 CUP + STEAM together.</td></tr>
+    <tr><td><b>Shot sizes</b></td><td>Preset about 30 ml (1 CUP) and 60 ml (2 CUP). Program: hold 1 CUP + 2 CUP for 2 s, tap a cup button to start, tap again to stop.</td></tr>
+    <tr><td><b>Milk</b></td><td>MILK TEMP: Warm / Ideal / Hot. MILK FOAM: Low / Medium / High. Lower the wand, then press STEAM.</td></tr>
+    <tr><td><b>Hot water</b></td><td>Lift the wand, press 1 CUP + MILK FOAM. 1 CUP to stop.</td></tr>
+    <tr><td><b>1 CUP + 2 CUP flash in turns</b></td><td>Clean due (200 shots). Disc + tablet in basket, 2 L container, tank to MAX. Hold 1 CUP + 2 CUP for 5 s, tap a cup button. (STEAM skips it for now.)</td></tr>
+    <tr><td><b>1 CUP + STEAM flash, in turns with 2 CUP</b></td><td>Descale. Machine off, tank to DESCALE line plus descaler, 2 L container. Hold 1 CUP + STEAM for 5 s, tap one. Refill to MAX when it pauses and tap again.</td></tr>
+    <tr><td><b>MILK lights run downward</b></td><td>Lower the steam wand.</td></tr>
+    <tr><td><b>STEAM dark, MILK lights all flash</b></td><td>Wand blocked. Hold STEAM 5 s with wand lowered. Still flashing: clear the tip with the cleaning tool.</td></tr>
+    <tr><td><b>Buttons dark</b></td><td>Machine off or tank low. Fill and push the tank fully down.</td></tr>
+    <tr><td><b>Machine stops</b></td><td>Thermal cut-out. Press 1 CUP + STEAM, unplug, wait 30 to 60 minutes.</td></tr>
+    <tr><td><b>Help</b></td><td>Breville Australia 1300 139 798 · New Zealand 0800 273 845</td></tr>
+  </tbody></table>
+</section>
+
+<!-- overlays -->
+<div class="scrim" id="scrim"></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-hidden="true"><div id="sheet-body"></div></aside>
+
+<div class="player" id="player" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Step-by-step guide">
+  <div class="p-top">
+    <button class="iconbtn" id="p-close" aria-label="Close guide"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    <div class="t"><b id="p-title"></b><small id="p-sub"></small></div>
+    <div class="seg2" role="group" aria-label="Mode"><button id="p-m-show">Show me</button><button id="p-m-try" class="on">Let me try</button></div>
+  </div>
+  <div class="p-scroll">
+    <div class="p-replica" id="p-replica"></div>
+    <div class="p-progress"><i id="p-bar"></i></div>
+    <p class="note" id="p-intro" style="margin:0 2px 10px"></p>
+    <div class="p-card" id="p-card"></div>
+    <details class="p-all"><summary>All steps</summary><ol id="p-list"></ol></details>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/7.0.0/fuse.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.js.iife.js" defer></script>
+<script>
+/* ============ DATA ============ */
+const LV={mt:['','Warm','Ideal','Hot'],mf:['','Low','Medium','High']};
+
+const BTN_INFO={
+  b1:{name:'1 CUP',does:'Pours one preset shot (about 30 ml) and stops by itself. Press it again mid-shot to stop early.',
+    home:'Holding it instead of tapping gives a manual pre-infusion: it soaks the coffee for as long as you hold, then pours when you let go. With nothing in the group head it rinses (purges) the group head.',
+    tip:'1 CUP is part of most button combinations: with STEAM it switches the machine off, with 2 CUP it programs shot size, with MILK FOAM it runs hot water.',go:'prog1'},
+  b2:{name:'2 CUP',does:'Pours a double shot (about 60 ml) and stops by itself. Press again to stop early.',
+    home:'Works like 1 CUP for manual pre-infusion: hold it, release to start the pour, tap again to stop.',
+    tip:'Change the size of either shot by programming it (hold 1 CUP and 2 CUP for 2 seconds).',go:'prog2'},
+  st:{name:'STEAM',does:'Starts automatic, hands-free milk texturing. It heats and aerates the milk to the temperature and foam you chose, then stops by itself.',
+    home:'The wand must be lowered into the jug first. If the MILK lights run downward instead, the wand is still up. Holding STEAM for 5 seconds (wand lowered) purges the wand.',
+    tip:'STEAM also has jobs in combinations: with 1 CUP it switches the machine off; pressing it on a clean alert skips that alert for now.',go:'basics'},
+  mt:{name:'MILK TEMP',does:'Chooses how hot the milk gets: Warm, Ideal or Hot. Each press moves to the next level.',
+    home:'The machine remembers your choice and uses it again next time it is switched on.',tip:'Use the Milk setting builder on the How to tab to practise it.',go:'milk'},
+  mf:{name:'MILK FOAM',does:'Chooses how much air goes into the milk: Low, Medium or High. Each press moves to the next level.',
+    home:'Remembered between uses, like MILK TEMP.',tip:'MILK FOAM is also the second button for hot water: lift the wand and press 1 CUP + MILK FOAM.',go:'hot'}
+};
+
+const LIGHT_INFO={
+  b1:{t:'1 CUP light',d:'<b>Lit steadily:</b> ready. <b>Dark:</b> machine off or water low. <b>Flashing:</b> shot running (or a program is selected). <b>Flashing in turns with 2 CUP:</b> time for a cleaning cycle (about every 200 shots). <b>Flashing with STEAM in turns with 2 CUP:</b> descale alert.'},
+  b2:{t:'2 CUP light',d:'<b>Lit steadily:</b> ready. <b>Dark:</b> machine off or water low. <b>Flashing:</b> double shot running. <b>Alternating with 1 CUP:</b> cleaning due. <b>Alternating against 1 CUP and STEAM:</b> descale due.'},
+  st:{t:'STEAM light',d:'<b>Lit steadily:</b> ready. <b>Flashing:</b> texturing milk. <b>Off while both MILK lights flash:</b> the steam wand is blocked. <b>Flashing with 1 CUP against 2 CUP for about 15 seconds:</b> descale alert.'},
+  mt:{t:'MILK TEMP lights',d:'Show the level you picked: Warm, Ideal or Hot. <b>Running downward together with MILK FOAM:</b> lower the steam wand. <b>All lit and flashing with MILK FOAM:</b> the wand is blocked.'},
+  mf:{t:'MILK FOAM lights',d:'Show the level you picked: Low, Medium or High. <b>Running downward together with MILK TEMP:</b> lower the steam wand. <b>All lit and flashing with MILK TEMP:</b> the wand is blocked.'}
+};
+
+/* patch: L = ring lights (off/on/fl/fa/fb), mt/mf = selected level (0 = none), bars = normal|sweep|blocked */
+const STATES={
+  ready:{label:'Ready',title:'Ready to go',light:'g',
+    patch:{},d:'1 CUP, 2 CUP and STEAM are all lit, and your milk settings show on the right. The tank is seated and the machine is warm.',
+    do:'Nothing. Make coffee.'},
+  dark:{label:'All dark',title:'Buttons are dark',light:'a',
+    patch:{L:{b1:'off',b2:'off',st:'off'},mt:0,mf:0},d:'Either the machine is off, or the water level is too low (the buttons go dark when the tank runs low).',
+    do:'Check the power point is on, then tap 1 CUP, 2 CUP or STEAM. If it was working a moment ago, fill the tank and push it fully down until it seats.'},
+  shot:{label:'Shot running',title:'Making a shot',light:'g',
+    patch:{L:{b1:'fl',b2:'on',st:'on'}},d:'The button you pressed flashes while the shot pours. It stops by itself at the programmed volume.',
+    do:'Nothing. Press the flashing button again if you want to stop early.'},
+  steaming:{label:'Steaming',title:'Texturing milk',light:'g',
+    patch:{L:{b1:'on',b2:'on',st:'fl'}},d:'STEAM flashes while the machine heats and aerates the milk. It stops by itself at your chosen temperature.',
+    do:'Keep the jug under the wand. When it stops, wipe the wand with a damp cloth.'},
+  lower:{label:'Lower the wand',title:'Lower the steam wand',light:'a',
+    patch:{bars:'sweep'},d:'The MILK TEMP and MILK FOAM lights run downward in a repeating sweep. The wand is still in the raised position.',
+    do:'Lower the wand fully into the jug, then press STEAM again.'},
+  blocked:{label:'Wand blocked',title:'Steam wand is blocked',light:'a',
+    patch:{L:{b1:'on',b2:'on',st:'off'},bars:'blocked'},d:'STEAM goes dark, and every MILK TEMP and MILK FOAM light is lit and flashing. Texturing is stopped until the wand is cleared.',
+    do:'Purge the wand (hold STEAM 5 seconds with the wand lowered). If it keeps flashing, clear the tip with the cleaning tool.',go:'wand'},
+  clean:{label:'Clean me',title:'Time for a cleaning cycle',light:'a',
+    patch:{L:{b1:'fa',b2:'fb',st:'on'}},d:'1 CUP and 2 CUP flash in turns. The machine counts shots and asks for a clean after about 200 extractions. This is a back-flush of the group head and is separate from descaling.',
+    do:'Run the cleaning cycle with the disc and a tablet. You can skip it for now by pressing STEAM, but the alert returns next time you switch on.',go:'clean'},
+  descale:{label:'Descale',title:'Time to descale',light:'a',
+    patch:{L:{b1:'fa',st:'fa',b2:'fb'}},d:'1 CUP and STEAM flash together, in turns with 2 CUP, for about 15 seconds when you switch on. Scale is building up inside.',
+    do:'Press any flashing button to dismiss it for now, but plan the descale soon. It takes a while, so choose a quiet moment.',go:'descale'},
+  descaling:{label:'Descaling',title:'Descale in progress',light:'g',
+    patch:{L:{b1:'fl',st:'fl',b2:'off'}},d:'1 CUP and STEAM flash together while the descale solution runs through. It pauses by itself when the solution runs out.',
+    do:'Leave it. Do not remove the tank. When it pauses with both buttons lit, refill the tank to MAX, empty the container and press a lit button.',go:'descale'},
+  programming:{label:'Programming',title:'Programming a shot size',light:'g',
+    patch:{L:{b1:'fl',b2:'fl',st:'off'}},d:'You held 1 CUP and 2 CUP for 2 seconds. Both flash, waiting for you to pick which shot to program.',
+    do:'Press 1 CUP or 2 CUP to start the pour, then press it again when the cup has enough.',go:'prog1'}
+};
+
+const LEGEND=[
+  ['All three buttons lit steadily','Ready','g'],
+  ['Buttons all dark','Off, or water low. Fill and seat the tank','a'],
+  ['One button flashing','Doing that job (shot, or steaming)','g'],
+  ['1 CUP and 2 CUP flash in turns','Cleaning cycle due (200 shots)','a'],
+  ['1 CUP and STEAM together, in turns with 2 CUP, about 15 s','Descale due','a'],
+  ['1 CUP and STEAM flash together (during a descale)','Descale running. Leave it','g'],
+  ['MILK lights run downward','Lower the steam wand','a'],
+  ['STEAM dark, all MILK lights flashing','Steam wand blocked','a']
+];
+
+const COMBOS=[
+  ['Turn on','Tap 1 CUP, 2 CUP or STEAM'],
+  ['Turn off','Press 1 CUP + STEAM together'],
+  ['Program a shot size','Hold 1 CUP + 2 CUP for 2 s, then 1 CUP or 2 CUP to start and again to stop'],
+  ['Manual pre-infusion','Hold 1 CUP or 2 CUP, release to pour, tap again to stop'],
+  ['Hot water','Lift the wand, press 1 CUP + MILK FOAM. 1 CUP to stop'],
+  ['Purge the steam wand','Hold STEAM for 5 s with the wand lowered'],
+  ['Clean (alert showing)','Hold 1 CUP + 2 CUP for 5 s, then tap one'],
+  ['Clean early (alert not showing)','Machine off. Hold 2 CUP + STEAM for 5 s, then tap one'],
+  ['Skip a clean alert','Press STEAM. It returns at next power-on'],
+  ['Descale mode','Machine off. Hold 1 CUP + STEAM for 5 s, then tap one'],
+  ['Dismiss a descale alert','Press a flashing button'],
+  ['Reset shot sizes','Off, hold 1 CUP + 2 CUP for 5 s, then tap 1 CUP or 2 CUP'],
+  ['After a thermal cut-out','Hold 1 CUP + STEAM, unplug, wait 30 to 60 minutes']
+];
+
+const TROUBLE=[
+  {q:'Nothing comes out of the group head',s:'warn',a:'Fill the tank above MIN and push it fully down so it seats. Check the basket holes are not blocked and the tamp is not too hard or the grind too fine. If the problem persists, descale.'},
+  {q:'Espresso only drips',s:'warn',a:'Grind slightly coarser, use a little less coffee (trim with The Razor), tamp at about 15–20 kg, and clear the basket holes with the cleaning tool pin. Also check the tank is seated.'},
+  {q:'Espresso runs too fast',s:'warn',a:'Grind slightly finer, add a little more coffee or trim with The Razor, and tamp at about 15–20 kg.'},
+  {q:'Water runs around the edge of the portafilter',s:'warn',a:'Insert the portafilter and rotate it until you feel resistance. Wipe the basket rim clean. Use a little less coffee and trim the dose.'},
+  {q:'Loud noise but no water',s:'warn',a:'The tank is probably empty or too low. Refill above MIN and seat it fully.'},
+  {q:'No steam',s:'warn',a:'Wait for the machine to reach temperature. Fill and seat the tank. Clear a blocked wand (see Steam wand blocked). If it persists, descale. Fresh beans (about 5–20 days from roast) also texture milk better.'},
+  {q:'Pump pulses or pumps noisily',s:'ok',a:'Normal. The pump cycles during extraction and steaming. No action needed.'},
+  {q:'Coffee is not hot enough',s:'warn',a:'Rinse and warm the portafilter under hot water before use, and check the milk jug sits correctly on the sensor if you use milk.'},
+  {q:'Milk gets too hot',s:'warn',a:'Check the jug sits correctly on the sensor, and choose a lower MILK TEMP.'},
+  {q:'Water drips into the tray after use',s:'ok',a:'Normal. The machine purges automatically after use. Empty the drip tray when its indicator rises through the grid.'},
+  {q:'Machine stops or will not respond',s:'bad',a:'A thermal cut-out may have tripped. Press 1 CUP + STEAM together, unplug it and let it cool for about 30–60 minutes. If it keeps happening, call Breville.'},
+  {q:'Too much or too little espresso',s:'warn',a:'Adjust the grind amount, the grind size, or program a new shot volume.'},
+  {q:'Lights keep flashing after I cleaned or descaled',s:'warn',a:'Check the pattern again against the Status tab. A clean alert returns until the cycle is completed, and skipping it only postpones it. If a cycle seems stuck, turn it off, unplug for a minute and try again. If that fails, call Breville.'}
+];
+
+const DIAL=[
+  {k:'fast',l:'Runs too fast / watery',a:['Grind a notch finer','Add a little more coffee, or trim the dose with The Razor','Tamp firmly and level (about 15–20 kg)'],g:false},
+  {k:'drip',l:'Only drips / very slow',a:['Grind a notch coarser','Use a little less coffee and trim with The Razor','Tamp at about 15–20 kg, not harder','Clear the basket holes with the cleaning tool pin','Check the tank is fully seated'],g:false},
+  {k:'crema',l:'No crema',a:['Use fresher beans (about 5–20 days from roast; pre-ground within a week)','Grind finer','Tamp evenly'],g:false},
+  {k:'sour',l:'Tastes sour or thin',a:['Grind finer so the water takes longer','Check you are using enough coffee','Warm the portafilter first'],g:true},
+  {k:'bitter',l:'Tastes bitter or harsh',a:['Grind coarser so the water flows faster','Use a little less coffee','Stop the shot a little sooner by programming a smaller volume'],g:true},
+  {k:'cold',l:'Cup is not hot',a:['Warm the portafilter under hot water','Warm the cup','Check the machine is fully ready (all three buttons lit)'],g:false},
+  {k:'size',l:'Wrong amount in the cup',a:['Program the shot (hold 1 CUP + 2 CUP for 2 s)','Or reset to defaults of about 30 ml and 60 ml'],g:false}
+];
+
+const SOURCES=[
+  {t:'Breville BES500 instruction book (Australia and New Zealand)',u:'https://assets.breville.com/BES500/BES500_ANZ_IB_K23_LR.pdf'},
+  {t:'Breville BES500 instruction book (US, 2025 edition)',u:'https://assets.breville.com/BES500/BES500_USCM_IB_Y25_LR.pdf'},
+  {t:'Breville: what flashing lights mean',u:'https://www.breville.com/en-us/support/article/ka0QU000002ko77YAA'},
+  {t:'Breville: how to perform a cleaning cycle',u:'https://www.breville.com/en-au/my-products/producthub/bes500/cleaning-guides/how-to-perform-a-cleaning-cycle'},
+  {t:'Breville: how to perform a descale',u:'https://breville.com/inspiration/en-us/tutorials/the-bambino-plus/cleaning-guides/how-to-perform-a-descale'},
+  {t:'Instruction book text, care and cleaning page (ManualsLib)',u:'https://manualslib.mx/manual/179522/Breville-The-Bambino-Plus.html?page=15'},
+  {t:'Coffee Blog: descaling the Bambino Plus (water volume, filter removal)',u:'https://coffeeblog.co.uk/?p=16663'}
+];
+
+/* ============ REPLICA: Bambino Plus front panel (schematic) ============ */
+const BTN_GEO={
+  b1:{type:'c',cx:140,cy:210,r:58,label:'1 CUP',aria:'1 CUP button'},
+  b2:{type:'c',cx:310,cy:210,r:58,label:'2 CUP',aria:'2 CUP button'},
+  st:{type:'c',cx:480,cy:210,r:58,label:'STEAM',aria:'STEAM button'},
+  mt:{type:'p',cx:670,cy:268,w:150,h:60,label:'MILK TEMP',aria:'MILK TEMP button'},
+  mf:{type:'p',cx:860,cy:268,w:150,h:60,label:'MILK FOAM',aria:'MILK FOAM button'}
+};
+const BAR_TXT={mt:['WARM','IDEAL','HOT'],mf:['LOW','MED','HIGH']};
+function ariaName(id){return BTN_GEO[id]?BTN_GEO[id].label:id;}
+
+function iconFor(id,g){
+  const c=g.cx,y=g.cy;
+  if(id==='b1') return '<g class="ic" transform="translate(0 -14)"><path d="M'+(c-22)+' '+(y-10)+'h38v16a14 14 0 0 1-14 14h-10a14 14 0 0 1-14-14z"/><path d="M'+(c+16)+' '+(y-6)+'h5a7 7 0 0 1 0 14h-5"/></g><text x="'+c+'" y="'+(y+40)+'" text-anchor="middle" class="num">1</text>';
+  if(id==='b2') return '<g class="ic" transform="translate(0 -14)"><path d="M'+(c-22)+' '+(y-10)+'h38v16a14 14 0 0 1-14 14h-10a14 14 0 0 1-14-14z"/><path d="M'+(c+16)+' '+(y-6)+'h5a7 7 0 0 1 0 14h-5"/></g><text x="'+c+'" y="'+(y+40)+'" text-anchor="middle" class="num">2</text>';
+  if(id==='st') return '<g class="ic"><path d="M'+(c-18)+' '+(y-22)+'c10 6-10 12 0 18s-10 12 0 18"/><path d="M'+c+' '+(y-22)+'c10 6-10 12 0 18s-10 12 0 18"/><path d="M'+(c+18)+' '+(y-22)+'c10 6-10 12 0 18s-10 12 0 18"/></g>';
+  if(id==='mt') return '<g class="ic"><path d="M'+(c-8)+' '+(y-16)+'v22a8 8 0 1 0 8 0v-22a4 4 0 0 0-8 0z" transform="translate(4 0)"/></g>';
+  if(id==='mf') return '<g class="ic"><circle cx="'+(c-14)+'" cy="'+(y+6)+'" r="5"/><circle cx="'+(c+2)+'" cy="'+(y-6)+'" r="7"/><circle cx="'+(c+16)+'" cy="'+(y+6)+'" r="5"/></g>';
+  return '';
+}
+function btnMarkup(id){
+  const g=BTN_GEO[id];
+  if(g.type==='c'){
+    return '<g class="btn" data-id="'+id+'" role="button" tabindex="0" aria-label="'+g.aria+'"><circle class="bg" cx="'+g.cx+'" cy="'+g.cy+'" r="'+g.r+'"/>'+iconFor(id,g)+'</g>';
+  }
+  return '<g class="btn pill" data-id="'+id+'" role="button" tabindex="0" aria-label="'+g.aria+'"><rect class="bg" x="'+(g.cx-g.w/2)+'" y="'+(g.cy-g.h/2)+'" width="'+g.w+'" height="'+g.h+'" rx="30"/>'+iconFor(id,g)+'</g>';
+}
+function lightsMarkup(){
+  let h='';
+  ['b1','b2','st'].forEach(id=>{const g=BTN_GEO[id]; h+='<circle class="led off" data-k="'+id+'" cx="'+g.cx+'" cy="'+g.cy+'" r="'+(g.r+14)+'"/>';});
+  ['mt','mf'].forEach(id=>{
+    const g=BTN_GEO[id];
+    for(let lvl=3;lvl>=1;lvl--){
+      const y=62+(3-lvl)*50, x=g.cx-62;
+      h+='<g class="bar off" data-k="'+id+lvl+'" data-lvl="'+lvl+'" data-row="'+(3-lvl)+'"><rect x="'+x+'" y="'+y+'" width="124" height="36" rx="11"/><text x="'+g.cx+'" y="'+(y+25)+'" text-anchor="middle">'+BAR_TXT[id][lvl-1]+'</text></g>';
+    }
+  });
+  return h;
+}
+function hsMarkup(){
+  let h='';
+  ['b1','b2','st'].forEach(id=>{const g=BTN_GEO[id]; h+='<circle class="hs" tabindex="0" role="button" aria-label="'+g.label+' light" data-hs="'+id+'" cx="'+g.cx+'" cy="'+g.cy+'" r="'+(g.r+22)+'"/>';});
+  ['mt','mf'].forEach(id=>{const g=BTN_GEO[id]; h+='<rect class="hs" tabindex="0" role="button" aria-label="'+g.label+' lights" data-hs="'+id+'" x="'+(g.cx-80)+'" y="48" width="160" height="200" rx="16"/>';});
+  return h;
+}
+function replicaSVG(opts){
+  const labels=['b1','b2','st'].map(id=>{const g=BTN_GEO[id]; return '<text class="lab" x="'+g.cx+'" y="'+(g.cy+g.r+54)+'" text-anchor="middle">'+g.label+'</text>';}).join('')+
+    ['mt','mf'].map(id=>{const g=BTN_GEO[id]; return '<text class="lab" x="'+g.cx+'" y="'+(g.cy+54)+'" text-anchor="middle">'+g.label+'</text>';}).join('');
+  const tags=opts.map?['b1','b2','st','mt','mf'].map(id=>{const g=BTN_GEO[id]; const x=g.type==='c'?g.cx+g.r-6:g.cx+g.w/2-6, y=g.type==='c'?g.cy-g.r+6:g.cy-g.h/2+4; return '<circle class="tagdot" cx="'+x+'" cy="'+y+'" r="11"/>';}).join(''):'';
+  return '<svg class="rep'+(opts.map?' map':'')+'" viewBox="0 0 1000 400" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Breville Bambino Plus front panel (schematic)">'+
+    '<rect class="panel" x="12" y="12" width="976" height="376" rx="48"/>'+
+    '<line class="div" x1="560" y1="44" x2="560" y2="356"/>'+
+    lightsMarkup()+
+    ['b1','b2','st','mt','mf'].map(btnMarkup).join('')+labels+tags+(opts.lightTap?hsMarkup():'')+
+    '</svg>';
+}
+
+/* ---- display state ---- */
+function baseState(){
+  return {L:{b1:'on',b2:'on',st:'on'},mt:2,mf:2,bars:'normal'};
+}
+function applyPatch(s,p){
+  if(!p) return s;
+  if(p.L) s.L=Object.assign({},s.L,p.L);
+  ['mt','mf','bars'].forEach(k=>{if(p[k]!==undefined) s[k]=p[k];});
+  return s;
+}
+function mergeState(s,p){
+  const o={L:Object.assign({},s.L),mt:s.mt,mf:s.mf,bars:s.bars};
+  return applyPatch(o,p);
+}
+const OFFSTATE={L:{b1:'off',b2:'off',st:'off'},mt:0,mf:0,bars:'normal'};
+function stateOf(p){return mergeState(baseState(),p);}
+
+function lightRender(R,s){
+  ['b1','b2','st'].forEach(id=>{const e=R.q(id); if(e) e.setAttribute('class','led '+(s.L[id]||'off'));});
+  ['mt','mf'].forEach(id=>{
+    for(let lvl=1;lvl<=3;lvl++){
+      const e=R.q(id+lvl); if(!e) continue;
+      let c='off';
+      if(s.bars==='blocked') c='fl';
+      else if(s.bars==='sweep') c='sw';
+      else if(s[id]===lvl) c='on';
+      e.setAttribute('class','bar '+c+(c==='sw'?' r'+e.dataset.row:''));
+    }
+  });
+}
+
+/* ---- replica factory ---- */
+function createReplica(host,opts){
+  opts=opts||{};
+  host.innerHTML=replicaSVG(opts);
+  const svg=host.querySelector('svg'), cache={};
+  const R={svg,opts,state:null};
+  R.q=k=>cache[k]||(cache[k]=svg.querySelector('[data-k="'+k+'"]'));
+  R.render=s=>{R.state=s; lightRender(R,s);};
+  R.btn=id=>svg.querySelector('.btn[data-id="'+id+'"]');
+  R.hl=(main,soft)=>{
+    svg.querySelectorAll('.btn').forEach(b=>{b.classList.remove('hl','hl2');});
+    (main||[]).forEach(id=>{const b=R.btn(id); if(b) b.classList.add('hl');});
+    (soft||[]).forEach(id=>{const b=R.btn(id); if(b&&!b.classList.contains('hl')) b.classList.add('hl2');});
+  };
+  R.press=id=>{
+    const b=R.btn(id); if(!b) return;
+    b.classList.remove('pressed'); void b.getBoundingClientRect(); b.classList.add('pressed');
+    setTimeout(()=>b.classList.remove('pressed'),260);
+  };
+  R.shake=id=>{const b=R.btn(id)||svg; b.classList.remove('shake'); void b.getBoundingClientRect(); b.classList.add('shake'); setTimeout(()=>b.classList.remove('shake'),400);};
+  R.lcdSel=k=>{svg.querySelectorAll('.hs').forEach(h=>h.classList.toggle('sel',h.dataset.hs===k));};
+  let act=null;
+  svg.addEventListener('pointerdown',e=>{
+    const b=e.target.closest&&e.target.closest('.btn'); if(!b||!opts.onTap) return;
+    const id=b.dataset.id; R.press(id); act={id,t0:Date.now()};
+  });
+  window.addEventListener('pointerup',()=>{
+    if(!act) return; const a=act; act=null;
+    opts.onTap&&opts.onTap(a.id,Date.now()-a.t0);
+  });
+  window.addEventListener('pointercancel',()=>{act=null;});
+  svg.addEventListener('keydown',e=>{
+    if(e.key!=='Enter'&&e.key!==' ') return;
+    const b=e.target.closest&&e.target.closest('.btn'); const h=e.target.closest&&e.target.closest('.hs');
+    if(b&&opts.onTap){e.preventDefault(); R.press(b.dataset.id); opts.onTap(b.dataset.id,e.shiftKey?99999:0);}
+    else if(h){e.preventDefault(); opts.onLcd&&opts.onLcd(h.dataset.hs);}
+  });
+  svg.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('.hs'); if(h) opts.onLcd&&opts.onLcd(h.dataset.hs);});
+  R.render(opts.state||baseState());
+  return R;
+}
+
+/* ============ UTILS ============ */
+const $=(s,r)=> (r||document).querySelector(s);
+const $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v;}catch(e){return d;}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ICON={
+  power:'<path d="M12 3v9"/><path d="M6.4 6.6a8 8 0 1 0 11.2 0"/>',
+  cup:'<path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v2M12 3v2"/>',
+  size:'<path d="M12 3v18M7 8l5-5 5 5M7 16l5 5 5-5"/>',
+  drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+  milk:'<path d="M7 3h10l-1 4v13a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V7z"/><path d="M7 11h10"/>',
+  hot:'<path d="M8 4c3 3-3 4 0 8M13 4c3 3-3 4 0 8M3 16h18l-2 4H5z"/>',
+  clean:'<path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8zM18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/>',
+  scale:'<path d="M5 20h14M7 20V9l5-5 5 5v11"/><path d="M10 14h4"/>',
+  wand:'<path d="M5 20L17 8M15 6l3-3 3 3-3 3z"/><path d="M5 20l-1-4 4 1"/>',
+  reset:'<path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/>',
+  timer:'<path d="M10 2h4"/><path d="M12 14l3-3"/><circle cx="12" cy="14" r="8"/>',
+  x:'<path d="M18 6L6 18M6 6l12 12"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+  alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>',
+  help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  moon:'<path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10z"/>',
+  play:'<path d="M6 4l14 8-14 8z"/>'
+};
+const svgI=n=>'<svg viewBox="0 0 24 24">'+(ICON[n]||'')+'</svg>';
+
+/* ============ WALKTHROUGH SCRIPTS ============ */
+const fmtVal=(k,v)=>{ if(k==='mt') return LV.mt[v]; if(k==='mf') return LV.mf[v]; return String(v); };
+const ap=p=>s=>{applyPatch(s,p);};
+const OFF=OFFSTATE;
+const R_ALERT_CLEAN={L:{b1:'fa',b2:'fb',st:'on'}};
+const R_ALERT_DESC={L:{b1:'fa',st:'fa',b2:'fb'}};
+const R_DESC_RUN={L:{b1:'fl',st:'fl',b2:'off'}};
+const R_DESC_PAUSE={L:{b1:'on',st:'on',b2:'off'}};
+
+function mkBasics(){
+  return {id:'basics',title:'Everyday basics',sub:'Shot, milk, off',initial:mergeState(OFF),danger:false,
+    intro:'The machine has no power button. Switch it on at the power point, then use the buttons below.',
+    done:'That is the whole daily routine.',
+    steps:[
+      {title:'Turn it on',say:'Tap <b>1 CUP</b>, <b>2 CUP</b> or <b>STEAM</b>. All three light when the tank is seated and the machine is ready.',press:'b1',alt:['b2','st'],after:ap(baseState()),hint:'If the buttons stay dark after switching on, the tank may be low or not pushed fully down.'},
+      {title:'Prepare the coffee',say:'Dose and tamp the coffee (about 15–20 kg), trim with The Razor if you like, and lock the portafilter in. Put a cup under the spout.',noPress:true,next:'Ready'},
+      {title:'Pour a shot',say:'Tap <b>1 CUP</b> for a single (about 30 ml) or <b>2 CUP</b> for a double (about 60 ml). The button flashes while it pours and stops by itself.',press:'b1',alt:['b2'],during:ap({L:{b1:'on',b2:'on'}}),after:ap({})},
+      {title:'Lower the steam wand',say:'Fill the jug between MIN and MAX and lower the wand fully into the milk. If you press STEAM with the wand raised, the MILK lights run downward as a reminder.',noPress:true,during:ap({bars:'sweep'}),after:ap({bars:'normal'}),next:'Wand is lowered'},
+      {title:'Steam the milk',say:'Press <b>STEAM</b>. It flashes while the machine textures the milk, then stops by itself at your chosen temperature.',press:'st',after:ap({})},
+      {title:'Wipe the wand',say:'Wipe the wand with a damp cloth straight away. The machine purges the wand automatically when it goes back down.',noPress:true,next:'Done'},
+      {title:'Switch it off',say:'Press <b>1 CUP</b> and <b>STEAM</b> together. For cleaning, moving or storage, also switch off at the power point.',press:['b1','st'],after:s=>{Object.assign(s,mergeState(OFF));}}
+    ]};
+}
+
+function mkMilk(cfg){
+  cfg=cfg||{mt:2,mf:2};
+  const f1=(cfg.mt%3)+1, f2=(cfg.mf%3)+1;
+  const init=mergeState(baseState(),{mt:f1,mf:f2});
+  return {id:'milk',title:'Set milk temperature and foam',sub:'Remembered by the machine',initial:init,
+    intro:'Each press moves one level along. Press the glowing button until your level lights.',
+    done:'Saved. The machine will use these settings again next time.',
+    steps:[
+      {title:'Set the temperature: '+LV.mt[cfg.mt],say:'Press <b>MILK TEMP</b> until <b>'+LV.mt[cfg.mt]+'</b> is lit. The levels go Warm, Ideal, Hot, then back to Warm.',adjust:{key:'mt',opts:[1,2,3],target:cfg.mt,from:f1,btns:['mt'],auto:true}},
+      {title:'Set the foam: '+LV.mf[cfg.mf],say:'Press <b>MILK FOAM</b> until <b>'+LV.mf[cfg.mf]+'</b> is lit. The levels go Low, Medium, High, then back to Low.',adjust:{key:'mf',opts:[1,2,3],target:cfg.mf,from:f2,btns:['mf'],auto:true}}
+    ]};
+}
+
+function mkProg(cup){
+  const b='b'+cup, ml=cup===1?'30 ml':'60 ml', name=cup===1?'1 CUP':'2 CUP', other=cup===1?'b2':'b1';
+  return {id:'prog'+cup,title:'Program '+name,sub:'Set your shot size',initial:mergeState(baseState()),
+    intro:'The preset is about '+ml+'. Programming teaches the machine the size you want by letting you stop a real shot.',
+    done:'Saved. From now on '+name+' pours that size. To go back to the preset, use “Reset shot sizes”.',
+    steps:[
+      {title:'Get ready like a normal shot',say:'Dose and tamp as usual, lock the portafilter in and put your cup underneath.',noPress:true,next:'Ready'},
+      {title:'Enter programming',say:'Press and hold <b>1 CUP</b> and <b>2 CUP</b> together for about <b>2 seconds</b>, until both light and flash.',press:['b1','b2'],hold:2,after:ap({L:{b1:'fl',b2:'fl'}}),
+        hint:'In practice mode, tap both glowing buttons. On the machine, press them together and keep them down for 2 seconds.'},
+      {title:'Start the pour',say:'Press <b>'+name+'</b>. The shot starts pouring.',press:b,after:ap({L:{[b]:'fl',[other]:'off'}})},
+      {title:'Stop at your size',say:'Press <b>'+name+'</b> again when the cup has the amount you want. That volume is saved.',press:b,after:ap({L:{b1:'on',b2:'on',st:'on'}})},
+      {title:'Check it',say:'Tap <b>'+name+'</b> once more to confirm it pours the same amount (with fresh coffee in the basket).',press:b,after:ap({})}
+    ]};
+}
+function mkPre(){
+  return {id:'pre',title:'Manual pre-infusion',sub:'Hold, release, stop',initial:mergeState(baseState()),
+    intro:'Hold the button to soak the coffee gently before the full pour. You choose how long.',
+    done:'To go back to normal shots, just tap the button instead of holding it.',
+    steps:[
+      {title:'Prepare the shot',say:'Dose, tamp, lock in the portafilter and place a cup underneath.',noPress:true,next:'Ready'},
+      {title:'Hold 1 CUP (or 2 CUP)',say:'Press and <b>hold</b> <b>1 CUP</b> for the pre-infusion time you want (a few seconds is typical). Let go when you want the full pour to begin.',press:'b1',alt:['b2'],hold:3,
+        hint:'Breville does not say how long to hold. Start with about 3 seconds, then adjust by taste.',after:ap({L:{b1:'fl'}})},
+      {title:'Stop the shot',say:'Press the flashing button again when the cup has enough. A manual pour is not saved as your shot size.',press:'b1',alt:['b2'],after:ap({L:{b1:'on',b2:'on',st:'on'}})}
+    ]};
+}
+function mkHot(){
+  return {id:'hot',title:'Hot water',sub:'From the steam wand',initial:mergeState(baseState()),
+    intro:'Handy for tea or an americano.',done:'Done.',
+    steps:[
+      {title:'Position a cup and lift the wand',say:'Place a cup under the steam wand tip and lift the wand up out of its down position. Check your booklet’s hot water diagram if unsure where the water emerges.',noPress:true,next:'Ready'},
+      {title:'Start hot water',say:'Press <b>1 CUP</b> and <b>MILK FOAM</b> together while the machine is in ready mode.',press:['b1','mf'],after:ap({})},
+      {title:'Stop when you have enough',say:'Press <b>1 CUP</b> to stop the flow.',press:'b1',after:ap({})}
+    ]};
+}
+function mkReset(){
+  return {id:'reset',title:'Reset shot sizes',sub:'Back to about 30 and 60 ml',initial:mergeState(baseState()),
+    intro:'This only resets the programmed shot volumes. Milk settings are separate.',
+    done:'Shot sizes are back to the presets.',
+    steps:[
+      {title:'Switch off',say:'Press <b>1 CUP</b> and <b>STEAM</b> together. Breville says to hold them for 5 seconds here.',press:['b1','st'],hold:5,after:s=>{Object.assign(s,mergeState(OFF));}},
+      {title:'Enter reset',say:'Hold <b>1 CUP</b> and <b>2 CUP</b> together for <b>5 seconds</b> until both light.',press:['b1','b2'],hold:5,after:ap({L:{b1:'on',b2:'on'}}),
+        hint:'Pressing any other button at this point exits without resetting.'},
+      {title:'Confirm',say:'Tap <b>1 CUP</b> or <b>2 CUP</b>. The light flashes 3 times to confirm, then the machine returns to ready.',press:'b1',alt:['b2'],after:s=>{applyPatch(s,baseState());}}
+    ]};
+}
+
+function cleanCore(){
+  return [
+    {title:'Load the cleaning disc and tablet',say:'Put the <b>cleaning disc</b> in the filter basket, place one <b>cleaning tablet</b> on the disc, and lock the portafilter in.',noPress:true,next:'Done'},
+    {title:'Set up the tray, container and tank',say:'Empty the drip tray and put it back. Place a <b>2 L container</b> under the portafilter and the steam wand. Fill the tank to <b>MAX</b> and seat it.',noPress:true,next:'Done'}
+  ];
+}
+function mkClean(early){
+  const steps=[];
+  if(early){
+    steps.push({title:'Make sure it is off',say:'All lights should be dark. If the machine is on, press <b>1 CUP</b> and <b>STEAM</b> together first.',noPress:true,next:'It is off'});
+  } else {
+    steps.push({title:'You will see this',say:'<b>1 CUP</b> and <b>2 CUP</b> flash in turns. That means about 200 shots have been made since the last clean.',noPress:true,during:ap(R_ALERT_CLEAN),next:'Got it',
+      hint:'Not now? Press <b>STEAM</b> to skip. It will remind you again next time you switch on.'});
+  }
+  cleanCore().forEach(x=>steps.push(x));
+  if(early){
+    steps.push({title:'Enter cleaning mode',say:'With the machine <b>off</b>, hold <b>2 CUP</b> and <b>STEAM</b> together for <b>5 seconds</b>.',press:['b2','st'],hold:5,after:ap({L:{b1:'on',b2:'on',st:'off'}}),hint:'In practice mode, tap both glowing buttons. On the machine, keep them down for 5 seconds.'});
+  } else {
+    steps.push({title:'Enter cleaning mode',say:'Hold <b>1 CUP</b> and <b>2 CUP</b> together for <b>5 seconds</b>. Both stay lit.',press:['b1','b2'],hold:5,after:ap({L:{b1:'on',b2:'on',st:'on'}}),
+      hint:'Holding these two for only about 2 seconds starts shot programming instead. Keep holding until 5 seconds. If it will not start, switch off and use “Clean early” (hold 2 CUP + STEAM).'});
+  }
+  steps.push({title:'Start the cycle',say:'Tap <b>1 CUP</b> or <b>2 CUP</b>. The two lights flash in turns while it runs.',press:'b1',alt:['b2'],after:ap({L:{b1:'fa',b2:'fb',st:'off'}})});
+  steps.push({title:'Let it finish',say:'Wait for the cycle to end. The machine goes back to ready by itself. Do not remove the tank or portafilter while it runs.',noPress:true,next:'It has finished',after:s=>{applyPatch(s,baseState());}});
+  steps.push({title:'Rinse everything',say:'Remove and rinse the portafilter, cleaning disc, drip tray and container.',noPress:true,next:'Done'});
+  return {id:early?'cleanearly':'clean',title:early?'Clean early':'Cleaning cycle',sub:'Group head back-flush',initial:mergeState(early?OFF:baseState()),
+    intro:early?'You can run the cleaning cycle before the alert appears. Needs the disc and a tablet from the box.':'The machine asks for this after about 200 shots. It is separate from descaling.',
+    done:'Group head cleaned. The shot counter starts again.',steps};
+}
+
+function mkDescale(){
+  return {id:'descale',title:'Descale',sub:'About 30 to 40 minutes',initial:mergeState(baseState(),R_ALERT_DESC),
+    intro:'Run this when the machine asks for it. Use the descaler recommended for your machine and follow its packet for the amount.',
+    done:'Descaling complete. Run a shot of water through before making coffee if you like.',
+    steps:[
+      {title:'You will see this',say:'<b>1 CUP</b> and <b>STEAM</b> flash together, in turns with <b>2 CUP</b>, for about 15 seconds when you switch on.',noPress:true,during:ap(R_ALERT_DESC),next:'Got it',
+        hint:'Not now? Press any flashing button to dismiss it. It will come back.'},
+      {title:'Switch off and let it cool',say:'Press <b>1 CUP</b> and <b>STEAM</b> together, then let the machine cool.',press:['b1','st'],after:s=>{Object.assign(s,mergeState(OFF));}},
+      {title:'Prepare the tank and tray',say:'Take the <b>water filter</b> out of the tank if you have one fitted. Empty the drip tray and put it back. Fill the tank to the <b>DESCALE</b> line and add the descaling agent following its packet.',noPress:true,next:'Done'},
+      {title:'Put a container underneath',say:'Place a <b>2 L container</b> under the group head and the steam wand to catch the solution.',noPress:true,next:'Done'},
+      {title:'Enter descale mode',say:'With the machine <b>off</b>, hold <b>1 CUP</b> and <b>STEAM</b> together for <b>5 seconds</b>.',press:['b1','st'],hold:5,after:ap({L:{b1:'on',st:'on',b2:'off'}}),hint:'In practice mode, tap both glowing buttons. On the machine, keep them down for 5 seconds.'},
+      {title:'Start',say:'Tap <b>1 CUP</b> or <b>STEAM</b>. Both flash together while the solution runs through.',press:'b1',alt:['st'],after:ap(R_DESC_RUN)},
+      {title:'Wait for the first pause',say:'Leave it running. When the solution runs out the machine pauses by itself and both buttons light steadily. <b>Do not remove the tank</b> during descaling.',noPress:true,next:'It paused',after:ap(R_DESC_PAUSE)},
+      {title:'Refill and resume',say:'Empty the container and put it back. Fill the tank to <b>MAX</b> with fresh water and reseat it, then tap <b>1 CUP</b> or <b>STEAM</b> to start the rinse.',press:'b1',alt:['st'],after:ap(R_DESC_RUN)},
+      {title:'Wait for the rinse',say:'Let it finish. When it ends, the buttons flash in turns and the machine goes into standby.',noPress:true,next:'It finished',after:ap({L:{b1:'fa',st:'fb',b2:'off'}})},
+      {title:'Tidy up',say:'Empty the container. Rinse and dry the drip tray and the tank, put them back, and refit the water filter if you removed one.',noPress:true,next:'Done',after:s=>{applyPatch(s,baseState());}}
+    ]};
+}
+
+function mkWand(){
+  return {id:'wand',title:'Steam wand blocked',sub:'About 5 minutes',initial:mergeState(baseState(),{L:{st:'off'},bars:'blocked'}),
+    intro:'When the wand is blocked, STEAM goes dark and every MILK light flashes until you clear it.',
+    done:'Wand cleared. Texture some milk to check.',
+    steps:[
+      {title:'You will see this',say:'<b>STEAM</b> is dark and every <b>MILK TEMP</b> and <b>MILK FOAM</b> light is lit and flashing.',noPress:true,next:'Got it'},
+      {title:'Check the tip',say:'Look at the wand tip for dried milk. Wipe it with a damp cloth.',noPress:true,next:'Done'},
+      {title:'Purge it manually',say:'With the wand lowered, press and hold <b>STEAM</b> for <b>5 seconds</b>.',press:'st',hold:5,
+        hint:'If the lights stop flashing, you are finished. If they keep flashing, carry on.',after:ap({})},
+      {title:'Still flashing? Clear the tip',say:'Unscrew the tip and clear the holes with the <b>cleaning tool</b> (stored under the water tank). Rinse and dry the tip, and screw it back on.',noPress:true,next:'Done'},
+      {title:'Purge again',say:'Hold <b>STEAM</b> for 5 seconds again with the wand lowered.',press:'st',hold:5,after:s=>{applyPatch(s,{L:{st:'on'},bars:'normal'});}}
+    ]};
+}
+
+const TASKS=[
+  {id:'basics',icon:'cup',t:'Everyday basics',s:'On, shot, milk, off',g:'Daily'},
+  {id:'hot',icon:'hot',t:'Hot water',s:'1 CUP + MILK FOAM',g:'Daily'},
+  {id:'milk',icon:'milk',t:'Milk temperature and foam',s:'Warm, Ideal, Hot; Low to High',g:'Settings',builder:true},
+  {id:'prog1',icon:'size',t:'Program 1 CUP size',s:'Set your own single shot',g:'Settings'},
+  {id:'prog2',icon:'size',t:'Program 2 CUP size',s:'Set your own double shot',g:'Settings'},
+  {id:'pre',icon:'timer',t:'Manual pre-infusion',s:'Hold the button to soak',g:'Settings'},
+  {id:'reset',icon:'reset',t:'Reset shot sizes',s:'Back to the presets',g:'Settings'},
+  {id:'clean',icon:'clean',t:'Cleaning cycle',s:'After about 200 shots',g:'Care'},
+  {id:'cleanearly',icon:'clean',t:'Clean early',s:'Before the alert appears',g:'Care'},
+  {id:'descale',icon:'drop',t:'Descale',s:'When the machine asks',g:'Care'},
+  {id:'wand',icon:'wand',t:'Steam wand blocked',s:'Purge and clear the tip',g:'Care'}
+];
+const SCRIPTS={basics:mkBasics,hot:mkHot,milk:()=>mkMilk({mt:2,mf:2}),prog1:()=>mkProg(1),prog2:()=>mkProg(2),pre:mkPre,reset:mkReset,clean:()=>mkClean(false),cleanearly:()=>mkClean(true),descale:mkDescale,wand:mkWand};
+
+/* ============ PLAYER ============ */
+const Player=(function(){
+  let S=null,i=0,mode='try',live={},token=0,playing=false,rep=null,finished=false,got={};
+  const el=()=>$('#player');
+  const need=st=>!st||!st.press?[]:(Array.isArray(st.press)?st.press:[st.press]);
+  function baseAt(k){
+    const s=mergeState(S.initial,{});
+    for(let j=0;j<k;j++){const st=S.steps[j]; if(st.adjust) s[st.adjust.key]=st.adjust.target; if(st.after) st.after(s);}
+    return s;
+  }
+  function stateAt(k){
+    const s=baseAt(k), st=S.steps[k];
+    if(st){
+      if(st.adjust){
+        const key=st.adjust.key;
+        if(k in live) s[key]=live[k]; else if(st.adjust.from!==undefined) s[key]=st.adjust.from;
+      }
+      if(st.during) st.during(s);
+    }
+    return s;
+  }
+  function curVal(k){const st=S.steps[k]; return stateAt(k)[st.adjust.key];}
+  function mainBtns(st){
+    if(!st) return [[],[]];
+    if(st.adjust&&st.adjust.auto) return [st.adjust.btns,[]];
+    const n=need(st).filter(id=>!got[id]);
+    return [n,(st.alt||[]).concat([])];
+  }
+  function setLive(v){live[i]=v; draw(false);}
+  function adj(btnId){
+    const st=S.steps[i]; if(!st||!st.adjust) return false; const a=st.adjust;
+    if(a.btns.indexOf(btnId)<0) return false;
+    const dir=(a.btns.length>1&&a.btns[1]===btnId)?-1:1; const o=a.opts;
+    let idx=o.indexOf(curVal(i)); if(idx<0) idx=0; idx+=dir;
+    idx=a.clamp?Math.max(0,Math.min(o.length-1,idx)):(idx+o.length)%o.length;
+    setLive(o[idx]);
+    if(a.auto&&o[idx]===a.target){const at=i; setTimeout(()=>{if(i===at&&mode==='try')advance();},500);}
+    return true;
+  }
+  function hint(msg,cls){const h=$('#p-hint'); if(!h)return; h.className='hint '+(cls||'warn'); h.innerHTML=msg; h.hidden=false;}
+  function onTap(id,held){
+    if(mode!=='try'||i>=S.steps.length) return;
+    const st=S.steps[i];
+    if(st.adjust&&adj(id)) return;
+    const n=need(st), alt=st.alt||[];
+    if(n.length&&(n.indexOf(id)>-1||alt.indexOf(id)>-1)){
+      if(n.length>1){
+        if(n.indexOf(id)<0){rep.shake(id);return;}
+        got[id]=1; const left=n.filter(x=>!got[x]);
+        if(left.length){ rep.hl(left,[]); hint('Good. On the machine you press these together. Now tap <b>'+esc(left.map(ariaName).join(' + '))+'</b>.','ok'); return; }
+      } else if(st.hold&&held<st.hold*1000-200){
+        rep.shake(id); hint('Keep holding it for <b>'+st.hold+' seconds</b> before you let go.','warn'); return;
+      }
+      advance(); return;
+    }
+    rep.shake(id);
+    const want=n.length?n.filter(x=>!got[x]).map(ariaName).join(' + '):'the Next button below';
+    hint('Not that one. Now: <b>'+esc(want)+'</b>.','warn');
+  }
+  function advance(){
+    if(i<S.steps.length){i++;}
+    got={};
+    if(window.gsap){const c=$('#p-card'); gsap.fromTo(c,{y:14,opacity:.2},{y:0,opacity:1,duration:.35,ease:'power2.out'});}
+    draw(true);
+  }
+  function back(){ if(i>0){token++;playing=false;i=Math.min(i,S.steps.length)-1;delete live[i];finished=false;got={};draw(true);} }
+  function draw(full){
+    const total=S.steps.length;
+    $('#p-bar').style.width=(Math.min(i,total)/total*100)+'%';
+    if(i>=total){
+      rep.render(baseAt(total)); rep.hl([],[]);
+      $('#p-card').innerHTML='<div class="donebox"><div class="big">✅</div><h3>All done</h3><p>'+S.done+'</p>'+(S.after?'<div style="text-align:left;margin-top:10px">'+S.after+'</div>':'')+
+        '<div class="p-ctl" style="justify-content:center"><button class="btn" id="p-again">Do it again</button><button class="btn primary" id="p-fin">Close</button></div></div>';
+      $('#p-again').onclick=()=>open(S._factory?S._factory():S,mode,true); $('#p-fin').onclick=close;
+      if(!finished){finished=true; if(window.confetti&&!S.danger) confetti({particleCount:110,spread:70,origin:{y:.35},colors:['#8a4510','#d98a3d','#f2d3a8','#3b2314'],disableForReducedMotion:true});}
+      renderList(); return;
+    }
+    const st=S.steps[i], s=stateAt(i);
+    rep.render(s);
+    const mb=mainBtns(st); rep.hl(mb[0],mb[1]);
+    const a=st.adjust; let target='';
+    if(a){const cv=curVal(i); target='<div class="hint ok" style="margin-top:10px">Target: <b>'+esc(fmtVal(a.key,a.target))+'</b> &nbsp;·&nbsp; showing: <b>'+esc(fmtVal(a.key,cv))+'</b></div>';}
+    const multi=need(st).length>1;
+    const hold=st.hold?'<div class="hint" style="margin-top:10px">⏱ '+(multi?'Press together and hold for ':'Hold for ')+'<b>'+st.hold+' seconds</b>.</div>':(multi?'<div class="hint" style="margin-top:10px">Press these <b>together</b> on the machine.</div>':'');
+    const extra=st.hint?'<div class="hint '+(st.hintClass||'')+'">'+st.hint+'</div>':'';
+    const tryMode=mode==='try';
+    let ctl='<div class="p-ctl">';
+    ctl+='<button class="btn" id="p-back" '+(i===0?'disabled':'')+'>← Back</button><span class="spacer"></span>';
+    if(a&&!(a.auto&&curVal(i)===a.target)&&tryMode) ctl+='<button class="btn ghost" id="p-fill">Fill it in</button>';
+    if(!tryMode) ctl+='<button class="btn" id="p-pp">'+(playing?'Pause':'Play')+'</button>';
+    ctl+='<button class="btn '+(st.noPress?'primary':'')+'" id="p-next">'+(st.noPress?esc(st.next||'Next'):'Next →')+'</button></div>';
+    $('#p-card').innerHTML='<div class="num">Step '+(i+1)+' of '+total+'</div><h3>'+esc(st.title)+'</h3><div class="say">'+st.say+'</div>'+target+hold+extra+'<div class="hint warn" id="p-hint" hidden></div>'+
+      (tryMode&&!st.noPress&&i===0?'<div class="note" style="margin-top:8px">👆 Tap the glowing button on the panel above, just like the real thing.</div>':'')+ctl;
+    $('#p-back').onclick=back;
+    $('#p-next').onclick=()=>{if(playing)return; if(st.adjust&&!st.adjust.auto) {delete live[i];} advance();};
+    const f=$('#p-fill'); if(f) f.onclick=()=>{ live[i]=a.target; draw(false); if(a.auto) setTimeout(advance,350); };
+    const pp=$('#p-pp'); if(pp) pp.onclick=()=>{ if(playing){token++;playing=false;draw(false);} else play(); };
+    renderList();
+  }
+  function renderList(){
+    const ol=$('#p-list'); ol.innerHTML=S.steps.map((st,k)=>'<li class="'+(k===i?'cur':k<i?'done':'')+'">'+esc(st.title)+'</li>').join('');
+  }
+  async function play(){
+    const my=++token; playing=true; if(i>=S.steps.length){i=0;live={};finished=false;got={};} draw(false);
+    while(my===token&&i<S.steps.length){
+      const st=S.steps[i]; await sleep(1300); if(my!==token) return;
+      if(st.adjust){
+        const a=st.adjust,o=a.opts; let idx=o.indexOf(curVal(i)); if(idx<0)idx=0; const t=o.indexOf(a.target);
+        const n=o.length; const fwd=(t-idx+n)%n; const steps=fwd;
+        for(let k=0;k<steps&&my===token;k++){
+          idx=(idx+1)%n; rep.press(a.btns[0]); setLive(o[idx]); await sleep(750);
+        }
+        if(my!==token) return; await sleep(450);
+      }
+      const nn=need(st);
+      if(nn.length){ nn.forEach(id=>rep.press(id)); await sleep(st.hold?Math.min(st.hold*450,2200):500); }
+      else if(!st.adjust){ await sleep(2200); }
+      if(my!==token) return;
+      advance(); await sleep(500);
+    }
+    if(my===token){playing=false;}
+  }
+  function setMode(m){
+    mode=m; token++; playing=false;
+    $('#p-m-show').classList.toggle('on',m==='show'); $('#p-m-try').classList.toggle('on',m==='try');
+    if(i>=S.steps.length){i=0;finished=false;}
+    live={}; got={}; draw(false);
+    if(m==='show') play();
+  }
+  function open(script,m,keepOpen){
+    S=script; i=0; live={}; got={}; token++; playing=false; finished=false; mode=m||'try';
+    if(!rep){ rep=createReplica($('#p-replica'),{onTap}); }
+    $('#p-title').textContent=S.title; $('#p-sub').innerHTML=S.sub?S.sub:'';
+    $('#p-intro').innerHTML=S.intro||'';
+    $('#p-m-show').classList.toggle('on',mode==='show'); $('#p-m-try').classList.toggle('on',mode==='try');
+    el().classList.add('on'); el().removeAttribute('aria-hidden'); document.body.style.overflow='hidden';
+    $('.p-scroll',el()).scrollTop=0; draw(false);
+    if(mode==='show') play();
+  }
+  function close(){ token++; playing=false; el().classList.remove('on'); el().setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
+  function init(){
+    $('#p-close').onclick=close; $('#p-m-show').onclick=()=>setMode('show'); $('#p-m-try').onclick=()=>setMode('try');
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&el().classList.contains('on')) close();});
+  }
+  return {open,close,init,get active(){return el().classList.contains('on');},get state(){return {i,mode,S,got};},_adj:adj,_tap:onTap,_adv:()=>advance()};
+})();
+
+/* ============ APP ============ */
+let startRep=null, statusRep=null, curTab='start', fuseSearch=null, fuseTr=null, searchIndex=[];
+const toast=(m,ms)=>{const t=$('#toast'); t.textContent=m; t.classList.add('on'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('on'),ms||2600);};
+
+function showTab(name,noScroll){
+  curTab=name;
+  $$('.view').forEach(v=>v.classList.toggle('on',v.id==='view-'+name));
+  $$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===name?'true':'false'));
+  if(!noScroll) window.scrollTo({top:0,behavior:'instant' in window?'instant':'auto'});
+  const v=$('#view-'+name);
+  if(window.gsap&&v&&!matchMedia('(prefers-reduced-motion:reduce)').matches) gsap.fromTo(v,{opacity:0,y:10},{opacity:1,y:0,duration:.32,ease:'power2.out'});
+  try{history.replaceState(null,'','#'+name);}catch(e){}
+}
+
+function openSheet(html){
+  $('#sheet-body').innerHTML=html; $('#scrim').classList.add('on'); $('#sheet').classList.add('on'); $('#sheet').setAttribute('aria-hidden','false');
+  if(window.gsap&&!matchMedia('(prefers-reduced-motion:reduce)').matches) gsap.from('#sheet-body > *',{y:8,opacity:0,duration:.3,stagger:.04,delay:.08});
+}
+function closeSheet(){ $('#scrim').classList.remove('on'); $('#sheet').classList.remove('on'); $('#sheet').setAttribute('aria-hidden','true'); }
+function btnSheet(id){
+  const b=BTN_INFO[id]; if(!b) return;
+  let h='<div class="grab"></div><div class="row"><h3>'+b.name+'</h3></div>';
+  h+='<div class="kv"><div><small>What it does</small>'+b.does+'</div><div><small>Also good to know</small>'+b.home+'</div>'+(b.tip?'<div><small>Tip</small>'+b.tip+'</div>':'')+'</div>';
+  h+='<div class="row" style="margin-top:14px">'+(b.go?'<button class="btn primary" data-go="'+b.go+'">'+svgI('play')+' Show me how</button>':'')+'<button class="btn" id="sheet-close">Close</button></div>';
+  openSheet(h);
+  $('#sheet-close').onclick=closeSheet;
+  const g=$('[data-go]',$('#sheet')); if(g) g.onclick=()=>{closeSheet();launch(g.dataset.go,'show');};
+}
+function launch(id,mode){
+  if(id==='milk'&&mode==='builder'){ showTab('how'); const c=$('#builder'); if(c){c.open=true; c.scrollIntoView({behavior:'smooth',block:'start'});} return; }
+  const f=SCRIPTS[id]; if(!f) return; Player.open(f(),mode||'try');
+}
+
+/* ---- Start ---- */
+function buildStart(){
+  const tiles=[
+    {id:'lights',icon:'alert',t:'Lights are flashing',s:'What the patterns mean',cls:'t-warn'},
+    {id:'prog1',icon:'size',t:'Program a shot size',s:'Set your own 1 or 2 cup',cls:''},
+    {id:'clean',icon:'clean',t:'Cleaning cycle',s:'After about 200 shots',cls:''},
+    {id:'descale',icon:'drop',t:'Descale',s:'When the machine asks',cls:''}
+  ];
+  $('#tiles').innerHTML=tiles.map(t=>'<button class="tile '+t.cls+'" data-tile="'+t.id+'"><span class="ti">'+svgI(t.icon)+'</span><b>'+t.t+'</b><small>'+t.s+'</small></button>').join('');
+  $$('[data-tile]').forEach(b=>b.onclick=()=>{const id=b.dataset.tile; if(id==='lights'){showTab('status');} else launch(id,'try');});
+  startRep=createReplica($('#start-rep'),{map:true,onTap:id=>btnSheet(id),state:baseState()});
+}
+
+/* ---- search ---- */
+function buildSearchIndex(){
+  const kw={basics:'on off turn on turn off power shot steam milk daily',hot:'hot water tea americano',milk:'milk temperature foam warm ideal hot low medium high steam texturing',prog1:'program shot volume size single 1 cup',prog2:'program shot volume size double 2 cup',pre:'pre-infusion preinfusion soak hold',reset:'reset factory shot volume default',clean:'clean cleaning cycle backflush 200 shots disc tablet clean me',cleanearly:'clean early manual cleaning cycle backflush',descale:'descale descaling scale limescale decalcify',wand:'steam wand blocked clogged milk lights flashing purge'};
+  TASKS.forEach(t=>searchIndex.push({k:'guide',title:t.t,sub:t.s,kw:kw[t.id]||'',go:()=>launch(t.id,'try')}));
+  Object.keys(BTN_INFO).forEach(id=>{const b=BTN_INFO[id]; searchIndex.push({k:'button',title:b.name,sub:b.does.replace(/<[^>]+>/g,'').slice(0,90),kw:'button '+id,go:()=>{showTab('start',true);btnSheet(id);}});});
+  Object.keys(STATES).forEach(id=>{const s=STATES[id]; searchIndex.push({k:'lights',title:s.title,sub:s.label,kw:'light flashing flash pattern button status meaning '+s.label,go:()=>{showTab('status');selectState(id);}});});
+  TROUBLE.forEach((t,i)=>searchIndex.push({k:'fix',title:t.q,sub:t.a.slice(0,80),kw:'problem trouble fix '+t.q,go:()=>{showTab('help');const q=$('#tr-q');q.value=t.q;q.dispatchEvent(new Event('input'));$('#trouble').scrollIntoView({behavior:'smooth'});}}));
+  searchIndex.push({k:'help',title:'Dial in my shot',sub:'Too fast, too slow, no crema, bitter, sour',kw:'dial grind tamp crema taste sour bitter watery',go:()=>{showTab('help');$('#dial-card').open=true;$('#dial-card').scrollIntoView({behavior:'smooth'});}});
+  searchIndex.push({k:'help',title:'Button combinations',sub:'Every press-together shortcut in one table',kw:'combo combination shortcut hold together',go:()=>{showTab('help');}});
+  if(window.Fuse) fuseSearch=new Fuse(searchIndex,{keys:[{name:'title',weight:.5},{name:'kw',weight:.35},{name:'sub',weight:.15}],threshold:.38,ignoreLocation:true,minMatchCharLength:2});
+}
+function runSearch(q){
+  q=q.trim(); const box=$('#results'); if(!q){box.innerHTML='';return;}
+  let hits;
+  if(fuseSearch) hits=fuseSearch.search(q).slice(0,6).map(r=>r.item);
+  else{const t=q.toLowerCase().split(/\s+/); hits=searchIndex.filter(x=>t.every(w=>(x.title+' '+x.sub+' '+x.kw).toLowerCase().indexOf(w)>-1)).slice(0,6);}
+  box.innerHTML=hits.length?hits.map((h,i)=>'<button class="res" data-i="'+i+'"><span class="pill gray">'+h.k+'</span><span><b>'+esc(h.title)+'</b><small>'+esc(h.sub)+'</small></span></button>').join(''):'<div class="note">No match. Try “flashing”, “descale”, “shot size” or “steam”.</div>';
+  $$('.res',box).forEach(b=>b.onclick=()=>{hits[+b.dataset.i].go();});
+}
+
+/* ---- How to ---- */
+function buildHow(){
+  const groups=['Daily','Settings','Care'];
+  $('#tasks').innerHTML=groups.map(g=>'<div class="eyebrow" style="margin:14px 2px 6px">'+g+'</div><div class="tasks">'+TASKS.filter(t=>t.g===g).map(t=>
+    '<button class="task" data-task="'+t.id+'"><span class="ti">'+svgI(t.icon)+'</span><span><b>'+t.t+'</b><small>'+t.s+'</small></span><span class="spacer"></span><span class="pill gray">Try it</span></button>').join('')+'</div>').join('');
+  $$('[data-task]').forEach(b=>b.onclick=()=>{const id=b.dataset.task; if(id==='milk') launch('milk','builder'); else launch(id,'try');});
+  const run=m=>{const cfg={mt:+$('#f-mt').value,mf:+$('#f-mf').value}; Player.open(mkMilk(cfg),m);};
+  $('#b-go-show').onclick=()=>run('show'); $('#b-go-try').onclick=()=>run('try');
+}
+
+/* ---- Lights ---- */
+function selectState(id){
+  const s=STATES[id]; if(!s) return;
+  statusRep.render(mergeState(baseState(),s.patch)); statusRep.lcdSel(null);
+  $$('#state-chips .chip').forEach(c=>c.classList.toggle('sel',c.dataset.s===id));
+  const tl={g:'Fine',a:'Needs a little attention',r:'Needs action'}[s.light];
+  $('#state-info').innerHTML='<div class="light '+s.light+'"><span class="bulb"></span><div><b>'+s.title+' <span class="pill '+({g:'ok',a:'warn',r:'bad'}[s.light])+'">'+tl+'</span></b>'+s.d+'<div style="margin-top:8px"><b style="display:block">What to do</b>'+s.do+'</div>'+(s.go?'<div style="margin-top:10px"><button class="btn sm primary" data-go="'+s.go+'">'+svgI('play')+' Show me how</button></div>':'')+'</div></div>';
+  const g=$('#state-info [data-go]'); if(g) g.onclick=()=>launch(g.dataset.go,'show');
+  if(window.gsap) gsap.fromTo('#state-info',{y:8,opacity:.3},{y:0,opacity:1,duration:.3});
+}
+function lightTap(k){
+  const i=LIGHT_INFO[k]; if(!i) return; statusRep.lcdSel(k);
+  $('#state-chips').querySelectorAll('.chip').forEach(c=>c.classList.remove('sel'));
+  $('#state-info').innerHTML='<div class="light g"><span class="bulb"></span><div><b>'+i.t+'</b>'+i.d+'</div></div>';
+  if(window.gsap) gsap.fromTo('#state-info',{y:8,opacity:.3},{y:0,opacity:1,duration:.3});
+}
+function buildStatus(){
+  statusRep=createReplica($('#status-rep'),{lightTap:true,onLcd:lightTap,state:baseState()});
+  $('#state-chips').innerHTML=Object.keys(STATES).map(k=>'<button class="chip" data-s="'+k+'">'+STATES[k].label+'</button>').join('');
+  $$('#state-chips .chip').forEach(b=>b.onclick=()=>selectState(b.dataset.s));
+  $('#state-info').innerHTML='<div class="light g"><span class="bulb"></span><div><b>Tap a light, or pick a pattern above.</b>The panel shows how it looks, and whether you need to do anything.</div></div>';
+  $('#legend').innerHTML=LEGEND.map(r=>'<div class="legend-row"><span class="dot '+r[2]+'"></span><div><b>'+esc(r[0])+'</b><small>'+esc(r[1])+'</small></div></div>').join('');
+}
+
+/* ---- Help ---- */
+function buildHelp(){
+  $('#combo-rows').innerHTML=COMBOS.map(c=>'<tr><td><b>'+esc(c[0])+'</b></td><td>'+esc(c[1])+'</td></tr>').join('');
+  $('#srcs').innerHTML=SOURCES.map(s=>'<li>'+(s.u?'<a href="'+s.u+'" target="_blank" rel="noopener noreferrer">'+esc(s.t)+'</a>':esc(s.t))+'</li>').join('');
+  $('#b-print').onclick=()=>window.print();
+  // dial-in
+  $('#dial-chips').innerHTML=DIAL.map(d=>'<button class="chip" data-k="'+d.k+'">'+esc(d.l)+'</button>').join('');
+  $$('#dial-chips .chip').forEach(b=>b.onclick=()=>{
+    const d=DIAL.filter(x=>x.k===b.dataset.k)[0];
+    $$('#dial-chips .chip').forEach(c=>c.classList.toggle('sel',c===b));
+    $('#dial-out').innerHTML='<div class="hint ok"><b>Try, in this order:</b><ol style="margin:6px 0 0;padding-left:20px">'+d.a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>'+(d.g?'<p class="note" style="margin:8px 0 0">General barista guidance. Breville’s booklet does not cover taste.</p>':'')+'</div>';
+    if(window.gsap) gsap.fromTo('#dial-out',{y:8,opacity:.3},{y:0,opacity:1,duration:.3});
+  });
+  // troubleshooting
+  fuseTr=window.Fuse?new Fuse(TROUBLE,{keys:['q','a'],threshold:.35,ignoreLocation:true}):null;
+  const render=list=>{
+    $('#tr-list').innerHTML=list.length?list.map(c=>'<button class="code" aria-expanded="false"><div class="h"><span style="flex:1;text-align:left;font-weight:650">'+esc(c.q)+'</span><span class="pill '+c.s+'">'+({ok:'Normal',warn:'Fix it',bad:'Get help'}[c.s])+'</span></div><div class="b">'+esc(c.a)+'</div></button>').join(''):'<div class="note">No match. If something looks wrong and nothing here fits, switch off, unplug and call Breville.</div>';
+    $$('#tr-list .code').forEach(b=>b.onclick=()=>b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true'));
+  };
+  const q=$('#tr-q'); const apply=()=>{const v=q.value.trim(); render(v?(fuseTr?fuseTr.search(v).map(r=>r.item):TROUBLE.filter(c=>(c.q+' '+c.a).toLowerCase().indexOf(v.toLowerCase())>-1)):TROUBLE);};
+  q.addEventListener('input',apply); apply();
+}
+
+/* ---- theme + tour ---- */
+function setTheme(t){document.documentElement.setAttribute('data-theme',t); lsSet('es.theme',t); $('#b-theme').innerHTML=svgI(t==='dark'?'sun':'moon');}
+function tour(){
+  const d=window.driver&&window.driver.js&&window.driver.js.driver;
+  if(!d){toast('Tabs along the bottom: Start, How to, Lights, Help',4000);return;}
+  const dr=d({showProgress:true,allowClose:true,popoverClass:'ac-tour',steps:[
+    {element:'#search-in',popover:{title:'Search anything',description:'Type “flashing”, “descale”, “shot size” or “steam”.'}},
+    {element:'#tiles',popover:{title:'Quick jobs',description:'The four things you will most likely need.'}},
+    {element:'#start-rep',popover:{title:'Your panel',description:'Tap any button to see what it does and how it combines with others.'}},
+    {element:'#tab-how',popover:{title:'How to',description:'Step-by-step guides. “Show me” plays it; “Let me try” lets you tap the buttons.'}},
+    {element:'#tab-status',popover:{title:'Lights',description:'What every flashing pattern means, and when to act.'}},
+    {element:'#tab-help',popover:{title:'Help',description:'Dial in your shot, a table of button combinations, troubleshooting, and a printable cheat sheet.'}}
+  ]}); showTab('start'); setTimeout(()=>dr.drive(),150); lsSet('es.toured','1');
+}
+
+function init(){
+  setTheme(lsGet('es.theme',matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+  $('#b-theme').onclick=()=>setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
+  $('#b-tour').onclick=tour;
+  $$('.tab').forEach(t=>t.onclick=()=>showTab(t.dataset.tab));
+  $('#scrim').onclick=closeSheet;
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();});
+  buildStart(); buildSearchIndex(); buildHow(); buildStatus(); buildHelp(); Player.init();
+  $('#search-in').addEventListener('input',e=>runSearch(e.target.value));
+  const h=(location.hash||'').replace('#',''); showTab(['start','how','status','help'].indexOf(h)>-1?h:'start',true);
+  if(!lsGet('es.toured','')){ setTimeout(()=>{const busy=document.querySelector('.player.on,.sheet.on'); const onStart=document.querySelector('#view-start.on'); if(!busy&&onStart) toast('New here? Tap the ? at the top for a 30-second tour.',5000);},1200); lsSet('es.toured','1'); }
+  window.__ready=true;
+}
+window.addEventListener('DOMContentLoaded',init);
+
+
+</script>
+</body>
+</html>
